@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>img2threejs · Repositórios favoritos</title>
+<meta name="description" content="Skill para Claude Code, Codex, OpenCode e Hermes que reconstrói o objeto ou personagem de uma imagem como um modelo Three.js feito só de código (primitivas, shaders procedurais e geometria gerada), passo a passo, com revisão visual contra a referência, portões de qualidade e hierarquia pronta para animar.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>img2threejs</h1>
+    <p class="lead">Skill para Claude Code, Codex, OpenCode e Hermes que reconstrói o objeto ou personagem de uma imagem como um modelo Three.js feito só de código (primitivas, shaders procedurais e geometria gerada), passo a passo, com revisão visual contra a referência, portões de qualidade e hierarquia pronta para animar.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/img2threejs/img2threejs">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">img2threejs/img2threejs</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/img2threejs/img2threejs">img2threejs/img2threejs</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://img2threejs.io">Galeria de demos</a> · <a href="https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md">Instalação</a> · <a href="https://github.com/img2threejs/img2threejs/blob/main/docs/ARCHITECTURE.md">Arquitetura</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python (scripts), TypeScript (modelos gerados) e JavaScript (instalador)</dd></div>
+<div><dt>Licença</dt><dd>Apache-2.0</dd></div>
+<div><dt>Estrelas</dt><dd>~22k (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Você dá uma imagem de referência e o agente escreve uma função TypeScript que devolve um <code>THREE.Group</code> recriando aquele objeto. Não é fotogrametria nem extração de malha: não sai arquivo <code>.glb</code>, sai código legível e versionável.</p>
+<p>O trabalho é dividido em etapas (<code>blockout → structural → form → material → surface → lighting → interaction → optimization</code>). Scripts Python determinísticos validam a especificação e bloqueiam a geração quando ela está rasa; o modelo só gasta tokens olhando uma folha de comparação (referência ao lado do render) e decidindo se a etapa passa.</p>
+<p>O repositório já se chamou <code>hoainho/img2threejs</code>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Classifica o assunto como <code>object</code>, <code>character</code> ou <code>hybrid</code>, com trilha de anatomia para personagens (proporções, marcos faciais, pose) e quatro planos de corpo para criaturas.</li>
+<li>Inventário de detalhes obrigatório (brilho, chanfros, parafusos, gravações, desgaste) antes de gerar código, com portão <code>--strict-quality</code> que falha fechado.</li>
+<li>Pipeline de materiais: recorta cada região, analisa, escolhe um material do registro e só aceita depois de comparar com o render.</li>
+<li>Saída pronta para animar: pivôs, sockets e colisores em <code>root.userData.sculptRuntime</code>; em personagens, esqueleto e skinning em <code>root.userData.rig</code>.</li>
+<li>Opcionais: caminho de semelhança máxima para uma pessoa específica, escultura por silhuetas de várias vistas e reconstrução a partir de um GLB usado como régua.</li>
+<li>Fluxo retomável entre sessões (<code>forge/state.py</code> e <code>forge/next.py</code>).</li>
+<li>Scripts só com a biblioteca padrão do Python 3.10+, sem <code>pip install</code>.</li>
+<li>Plugins opcionais pelo <code>img2</code>: <code>character</code> (rig e animação), <code>cs2</code> (armas e skins de Counter-Strike 2), <code>img2glb</code>, <code>hello-cube</code> e <code>environment</code> (privado).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Node.js 18+, Git e Python 3.10+.</li>
+<li>Claude Code, Codex, OpenCode ou Hermes.</li>
+<li>macOS ou Linux. O instalador ainda não suporta Windows (os links de pasta exigem o Modo de Desenvolvedor e a skill espera <code>python3</code>).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">npx --yes img2threejs@latest install   # liga a skill em todo agente encontrado
+npx --yes img2threejs@latest doctor    # &quot;managed&quot; quer dizer instalado
+</code></pre>
+<p>Para instalar num agente só, use <code>--host claude</code> (ou <code>codex</code>, <code>opencode</code>, <code>hermes</code>). Para ver o que mudaria sem mudar nada, <code>--dry-run</code>. Depois, reinicie o agente.</p>
+<p>Plugins, só se precisar de um:</p>
+<pre><code class="language-bash">npx --yes @img2threejs/img2@latest install --yes
+npx --yes @img2threejs/img2@latest plugins
+npx --yes @img2threejs/img2@latest add cs2 --yes
+</code></pre>
+<p>Instalação manual, sem o CLI:</p>
+<pre><code class="language-bash">git clone https://github.com/img2threejs/img2threejs.git ~/src/img2threejs
+ln -sfn ~/src/img2threejs ~/.claude/skills/img2threejs
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No Claude Code, anexe a imagem ou informe o caminho:</p>
+<pre><code class="language-text">/img2threejs Rebuild the object in ./reference.png as a procedural Three.js model.
+Keep its proportions, silhouette and colours. Follow the quality gates.
+Report the output files, render-review evidence and any inferred regions.
+</code></pre>
+<p>Nos outros agentes, peça para usar a skill <code>img2threejs</code> com a imagem. Os scripts também rodam à mão, a partir da pasta da skill:</p>
+<pre><code class="language-bash">python3 forge/stage1_intake/probe_image.py &lt;imagem&gt;
+python3 forge/stage2_spec/new_pre_spec_assessment.py &quot;Nome&quot; --image &lt;imagem&gt; --out assessment.json
+python3 forge/stage2_spec/new_sculpt_spec.py &quot;Nome&quot; --image &lt;imagem&gt; --assessment assessment.json --out spec.json
+python3 forge/stage2_spec/validate_sculpt_spec.py spec.json --strict-quality
+python3 forge/stage3_build/generate_threejs_factory.py spec.json --out src/createObjectModel.ts
+</code></pre>
+<p>Reconstrução em várias sessões:</p>
+<pre><code class="language-bash">python3 forge/state.py init --reference &lt;imagem&gt; --profile character --spec object-sculpt-spec.json
+python3 forge/next.py --state .img2threejs/state.json
+</code></pre>
+<p>Atualizar: <code>npx --yes img2threejs@latest update --host &lt;agente&gt;</code>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Pôr um objeto 3D leve e animável num site ou jogo web a partir de uma foto ou ilustração, sem modelar no Blender.</li>
+<li>Gerar assets procedurais que ficam no repositório como código e passam por revisão de diff.</li>
+<li>Prototipar personagens estilizados ou criaturas para Three.js.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Uma imagem não mostra o lado de trás.</strong> O projeto avisa que espelha as faces visíveis e marca o que inferiu. Funciona melhor com objetos de superfície rígida; personagens saem estilizados, não fotorrealistas.</li>
+<li><strong>Consome muitos tokens.</strong> Cada etapa roda revisão visual e, às vezes, repete a análise. Para limitar o custo, peça esforço baixo e só o render de avaliação.</li>
+<li><strong>O <code>img2 install</code> mexe no seu Claude Code:</strong> se a pasta <code>~/.claude/</code> existe, ele adiciona <code>~/.img2</code> em <code>permissions.additionalDirectories</code> do <code>~/.claude/settings.json</code>. Faça backup do arquivo antes, se quiser poder voltar.</li>
+<li>O plugin <code>img2glb</code> gera a malha num serviço hospedado (TRELLIS), então a imagem sai do seu computador.</li>
+<li>Não há comando de desinstalação da skill: apague o link <code>img2threejs</code> de cada agente e a pasta <code>~/.img2threejs/</code>.</li>
+<li>Reconstruir personagens, armas ou skins de jogos e marcas não dá direito sobre eles.</li>
+<li>Relacionados no catálogo: <a href="threejs-skills.html">Three.js Skills</a>, <a href="webgl-animation-skills.html">WebGL Animation Skills</a> e <a href="../02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://img2threejs.io">Galeria de demos</a> · <a href="https://github.com/img2threejs/img2threejs-showcase">Código das demos</a></li>
+<li><a href="https://github.com/img2threejs/img2threejs/blob/main/docs/INSTALL.md">Instalação e solução de problemas</a></li>
+<li><a href="https://github.com/img2threejs/img2threejs/blob/main/docs/ARCHITECTURE.md">Arquitetura do pipeline</a> · <a href="https://github.com/img2threejs/img2threejs/blob/main/docs/TOKEN_COST.md">Custo em tokens</a></li>
+<li><a href="https://github.com/img2threejs/img2">Harness de plugins <code>img2</code></a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 05/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

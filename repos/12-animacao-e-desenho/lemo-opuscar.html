@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemo-Opuscar · Repositórios favoritos</title>
+<meta name="description" content="Plugin para Claude Code com 99 estilos de filme (aquarela, ukiyo-e, blueprint, pixel RPG, neon, satélite e outros): você escolhe um, conta a história e o agente dirige, desenha, compõe a trilha, narra e monta o vídeo inteiro em código, sem modelo de vídeo nem banco de imagens. Também cria estilos próprios.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>Lemo-Opuscar</h1>
+    <p class="lead">Plugin para Claude Code com 99 estilos de filme (aquarela, ukiyo-e, blueprint, pixel RPG, neon, satélite e outros): você escolhe um, conta a história e o agente dirige, desenha, compõe a trilha, narra e monta o vídeo inteiro em código, sem modelo de vídeo nem banco de imagens. Também cria estilos próprios.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/lemomo-ai/lemo-opuscar">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">lemomo-ai/lemo-opuscar</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/lemomo-ai/lemo-opuscar">lemomo-ai/lemo-opuscar</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://lemomo-ai.github.io/lemo-opuscar/">Galeria de estilos</a> · <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/styles/README.md">Índice de estilos</a></dd></div>
+<div><dt>Linguagem</dt><dd>JavaScript (renderização) e Python (áudio e ferramentas)</dd></div>
+<div><dt>Licença</dt><dd>Mista: código MIT; documentos e prompts de estilo CC BY-NC 4.0; filmes de demonstração CC BY 4.0 (veja Observações)</dd></div>
+<div><dt>Estrelas</dt><dd>~22k (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Uma biblioteca de estilos de vídeo para o agente de código. Cada estilo tem um <code>STYLE.md</code> (como ele se parece e soa) e um filme de demonstração feito só em código. O agente lê três guias e trabalha como um pequeno estúdio:</p>
+<ul>
+<li><code>DIRECTOR.md</code>: história, som, ritmo, câmera e autoverificação.</li>
+<li><code>TECHNIQUE.md</code>: renderização quadro a quadro, voz, música e mixagem.</li>
+<li><code>styles/&lt;estilo&gt;/STYLE.md</code>: o visual e o som do estilo escolhido.</li>
+</ul>
+<p>As imagens saem de páginas canvas e WebGL renderizadas quadro a quadro, a trilha é composta com bibliotecas de samples gratuitas e a narração vem de TTS. O FFmpeg monta o resultado. O autor é Lemomo (LemoLab).</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>99 estilos em 15 categorias: documentário e notícia, pintura, quadro e giz, artesanato tradicional, gravura, design gráfico, diagramas técnicos, desenho animado, games, película e VHS, telas e interfaces, luz e neon, 3D e miniatura, instrumentos (satélite, LiDAR, microscópio) e dados e mapas.</li>
+<li>Uma rodada só de perguntas no início: dúvidas sobre o tema, se você tem voz, música ou material próprio e se quer ver um storyboard antes.</li>
+<li>Narração offline com Kokoro por padrão; checagem da fala com Whisper.</li>
+<li>Saída padrão em 1920×1080 a 24 fps; outros tamanhos sob pedido, como vertical para redes.</li>
+<li><strong>Seu próprio estilo:</strong> adapte um estilo da biblioteca (cores da marca, logo, personagens) ou crie do zero a partir de uma descrição ou imagem. O agente mostra um quadro lado a lado com o original e um filme de 15 a 30 segundos antes de salvar em <code>~/lemo-my-styles/</code>.</li>
+<li>Filme de vitrine <em>OPUSCAR 98</em>, com os 98 vencedores do Oscar de melhor filme redesenhados, cada um com o seu prompt de estilo para reaproveitar.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Claude Code (Fable, Opus ou Sonnet; o autor recomenda <code>/effort high</code>). Outros modelos podem não reproduzir bem os estilos.</li>
+<li>Node.js 20+, ffmpeg 7+ e Python 3.11+ (ou <code>uv</code>). O Ubuntu 24.04 vem com ffmpeg 6.1, antigo demais. O agente instala o resto.</li>
+<li>Git. No Windows, o script de preparação roda no Git Bash.</li>
+<li>Três estilos (Manga Panels, Text Flash Cuts e Comic History Cartoon) precisam de um gerador de imagem seu, como o Codex CLI com uma conta que gere imagens.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Como plugin do Claude Code:</p>
+<pre><code class="language-sh">claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab
+</code></pre>
+<p>No primeiro uso, a skill baixa guias, ferramentas e estilos para <code>~/lemo-opuscar</code>. Cada filme fica numa pasta dentro da pasta onde você abriu o Claude Code.</p>
+<p>Ou clone o repositório (os filmes vão para <code>films/&lt;nome&gt;/</code>):</p>
+<pre><code class="language-sh">git clone https://github.com/lemomo-ai/lemo-opuscar.git
+cd lemo-opuscar
+claude
+</code></pre>
+<p>Pacotes extras de voz e música, a partir de um clone:</p>
+<pre><code class="language-sh">sh plugin/skills/lemo-opuscar/scripts/setup.sh deps voice music
+</code></pre>
+<p>Para outros agentes, copie <code>plugin/skills/lemo-opuscar/</code> para a pasta de skills deles.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Peça em uma frase, com o nome do estilo:</p>
+<pre><code class="language-text">Make a 45-second film in the watercolor style about the coffee farm my family runs. Warm female narrator.
+</code></pre>
+<p>Sem saber o que quer, digite só <code>/lemo-opuscar:lemo-opuscar</code>: ele pergunta o idioma e oferece filme num estilo da biblioteca, criar estilo próprio ou usar um salvo.</p>
+<p>Para criar um estilo:</p>
+<pre><code class="language-text">I want to change the Ukiyo-e style into my own version.
+</code></pre>
+<p>Atualizar e remover:</p>
+<pre><code class="language-sh">claude plugin marketplace update lemolab &amp;&amp; claude plugin update lemo-opuscar@lemolab
+claude plugin uninstall lemo-opuscar@lemolab
+</code></pre>
+<p>Depois de desinstalar, apague <code>~/lemo-opuscar</code>. Os seus estilos em <code>~/lemo-my-styles/</code> ficam até você apagar.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos explicativos, lançamentos de produto, notícias e clipes com um visual marcante, sem gerador de vídeo pago.</li>
+<li>Criar um estilo de marca para um canal e reaproveitar em vários vídeos.</li>
+<li>Estudar como fazer animação, trilha e mixagem só com código.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Cada filme leva de 30 a 60 minutos de agente e consome bastante token.</strong></li>
+<li><strong>Licença dos prompts mudou na 2.0.0:</strong> os <code>STYLE.md</code>, os guias e os prompts de imagem passaram a CC BY-NC 4.0, porque a biblioteca estava sendo revendida dentro de produtos pagos. Você pode usá-los para fazer filmes, inclusive comerciais e para clientes, mas não pode revendê-los nem colocá-los num produto ou serviço comercial sem licença paga. O código continua MIT e as versões antes da 2.0.0 mantêm a licença antiga.</li>
+<li>Os filmes que você faz são seus, inclusive para uso comercial, sem obrigação de crédito. Material de terceiros que entrar neles mantém a própria licença.</li>
+<li>Seis narrações das demos (Edge TTS e Doubao TTS) não podem ser reaproveitadas. O mascote Clawd e a interface do app do Claude desenhada no estilo Mascot Screencast também ficam fora da licença.</li>
+<li>A narração padrão (Kokoro) roda offline. O <code>tts_zh.py</code> usa o <code>edge-tts</code>, um serviço online da Microsoft.</li>
+<li>O plugin vem de um marketplace de terceiros (<code>lemolab</code>), que só se atualiza sozinho se você ligar a atualização automática em <code>/plugin</code>.</li>
+<li>O README não cita narração em português. Para voz em PT-BR, o <a href="../10-midia-e-modelos-ia/kokoro.html">Kokoro</a> e o <a href="../10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a> estão no catálogo.</li>
+<li>Relacionados no catálogo: <a href="claude-animated-shorts.html">Claude Animated Shorts</a>, <a href="../10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a>, <a href="../10-midia-e-modelos-ia/remotion.html">Remotion</a> e <a href="../11-referencias-e-listas/awesome-opus5-5-videos.html">Awesome Opus 5.5 Videos</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://lemomo-ai.github.io/lemo-opuscar/">Galeria de estilos</a> · <a href="https://lemomo-ai.github.io/lemo-opuscar/opuscar98/">OPUSCAR 98</a></li>
+<li><a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/DIRECTOR.md">Guia de direção</a> · <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/TECHNIQUE.md">Guia de técnica</a> · <a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/MY-STYLES.md">Estilos próprios</a></li>
+<li><a href="https://github.com/lemomo-ai/lemo-opuscar/blob/main/LICENSE">Licenças por arquivo</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 05/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

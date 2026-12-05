@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMotion (nexu-io) · Repositórios favoritos</title>
+<meta name="description" content="Estúdio de vídeo conduzido por agente de IA, alternativa open source ao Claude Motion e ao CapCut: recria um vídeo de referência com a sua marca em HTML/CSS/JS, edita no Studio e exporta MP4 para YouTube, Shorts, Reels e TikTok.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>OpenMotion (nexu-io)</h1>
+    <p class="lead">Estúdio de vídeo conduzido por agente de IA, alternativa open source ao Claude Motion e ao CapCut: recria um vídeo de referência com a sua marca em HTML/CSS/JS, edita no Studio e exporta MP4 para YouTube, Shorts, Reels e TikTok.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/nexu-io/openmotion">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">nexu-io/openmotion</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/nexu-io/openmotion">nexu-io/openmotion</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://open-design.ai/motion/">open-design.ai/motion</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (Node.js, React 19 no Studio)</dd></div>
+<div><dt>Licença</dt><dd>Apache-2.0</dd></div>
+<div><dt>Estrelas</dt><dd>~17k (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O OpenMotion é um estúdio de vídeo &quot;full-stack&quot; para agentes de IA, feito pelo time do <a href="https://github.com/nexu-io/open-design">OpenDesign</a>. Você envia um vídeo de referência (ou cola o link de um vídeo de rede social) e o seu agente quebra a referência em cenas, reconstrói as tomadas e transições em HTML, CSS e JavaScript com o seu brand kit e o seu texto, gera os assets que faltam e monta tudo numa timeline editável. O mesmo projeto abre no Studio (editor visual) e renderiza em MP4.</p>
+<p>A ideia central é <strong>vídeo como código</strong>: cenas, tipografia, layout, transições e timing são HTML/CSS/JS com GSAP, e filmagens, clipes gerados, imagens, música e narração entram como mídia dentro da composição. Editar no Studio e pedir uma mudança ao agente alteram o mesmo projeto, com checagem de revisão para que um pedido antigo não sobrescreva trabalho mais novo.</p>
+<p>O projeto é <strong>BYOA</strong> (traga o seu agente) e <strong>BYOK</strong> (traga as suas chaves): funciona com 22 agentes locais e usa as suas contas de provedores de mídia. O repositório se chamava <code>nexu-io/html-anything</code>; a aplicação antiga está no branch <code>legacy</code>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Recriação a partir de referência:</strong> o agente estuda gancho, ordem das tomadas, tipografia, transições e trilha da referência, e reconstrói com logo, UI, textos e CTA seus. Depois compara os mesmos momentos do original e do remake.</li>
+<li><strong>Motion.md:</strong> formato em Markdown para ordem das tomadas, timing, transições e assets substituíveis. Tem seção <strong>Brand Kit</strong> (identidade, voz, fatos aprovados do produto) e pode apontar para um <code>DESIGN.md</code>. A biblioteca online tem mais de 300 guias e templates por marca de referência, caso de uso e tipo de vídeo.</li>
+<li><strong>Studio:</strong> timeline, preview, legendas e tipografia animada, callouts, gráficos, importação de mídia, revisão de imagem por modelo com referência, versões e exportação MP4 mantendo o código-fonte.</li>
+<li><strong>Geração multimodal (BYOK) pelo Model Gateway:</strong> imagem (Codex Image, Nano Banana 2 via Atlas Cloud, FLUX Schnell via fal.ai), vídeo (Seedance 2.0 via Atlas Cloud, Wan 2.2 via fal.ai), música (Suno v4 via Atlas Cloud) e narração TTS (Kokoro via fal.ai). Atualizando o catálogo do fal.ai aparecem GPT Image 2.6, Nano Banana 2.1, FLUX.3, Seedance 2.5, Kling 4.0, Wan 3.0 e Eleven v4.</li>
+<li><strong>22 agentes:</strong> WorkBuddy, Codex CLI, Claude Code, OpenCode, Hermes, Antigravity, Gemini CLI, Grok Build, Kimi CLI, Cursor Agent, Qwen Code, Qoder CLI, GitHub Copilot, Pi, Kiro CLI, Kilo, Mistral Vibe, DeepSeek TUI, Reasonix, Aider, Devin e Trae CLI. Também há plugin no ChatGPT.</li>
+<li><strong>MCP:</strong> ferramentas <code>openmotion_*</code> para descobrir templates, criar e editar projetos, preview, importar e gerar mídia, versões de assets, ZIP de projeto, exportação, restauração de versão e cancelamento.</li>
+<li><strong>Importa projetos do HyperFrames</strong> (ZIP) para continuar editando.</li>
+<li><strong>Versões por formato:</strong> uma composição para cada proporção (vertical para Reels/Shorts/TikTok, horizontal para YouTube, quadrada para feed). Publicação direta nas redes e agendamento estão só no roadmap.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Caminho Cloud MCP (padrão):</strong> um agente com suporte a MCP via HTTP e uma conta OpenDesign (login OAuth 2.1).</li>
+<li><strong>Caminho local:</strong> Git, npm e <strong>Node.js 26.11.1</strong>; Chrome/Chromium e FFmpeg/FFprobe para preview e exportação.</li>
+<li>Opcional: chaves de API dos provedores de mídia (fal.ai, Atlas Cloud etc.).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="skill-principal-qualquer-agente">Skill principal (qualquer agente)</h3>
+<pre><code class="language-bash">npx skills add nexu-io/openmotion --skill openmotion
+</code></pre>
+<p>Depois peça ao agente: <strong>Use OpenMotion to connect Cloud MCP, then help me make a video.</strong> Instalar a skill só copia instruções; a conexão com o MCP é um passo separado.</p>
+<h3 id="cloud-mcp-no-claude-code">Cloud MCP no Claude Code</h3>
+<p>Endpoint hospedado em <code>https://app.open-design.ai/mcp</code>, com OAuth 2.1:</p>
+<pre><code class="language-bash">claude mcp add --transport http --scope user openmotion 'https://app.open-design.ai/mcp'
+claude mcp login openmotion   # abre o navegador para autorizar
+</code></pre>
+<p>Para outros clientes (Codex, Cursor, Claude Desktop, ChatGPT), veja o <a href="https://github.com/nexu-io/openmotion/blob/main/docs/install.md">guia de conexão</a>.</p>
+<h3 id="skills-especializadas">Skills especializadas</h3>
+<pre><code class="language-bash">npx skills add nexu-io/openmotion --list   # lista as skills disponíveis
+npx skills add nexu-io/openmotion --skill openmotion-director openmotion-production openmotion-template-to-video openmotion-recreate openmotion-video-to-template
+</code></pre>
+<h3 id="rodar-localmente-a-partir-do-codigo">Rodar localmente (a partir do código)</h3>
+<pre><code class="language-bash">git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/openmotion.git
+cd openmotion
+npm ci
+npm run build:studio
+npm start
+</code></pre>
+<p>Abra o <code>studioUrl</code> ou <code>previewUrl</code> mostrado na inicialização e vá em <strong>Template library</strong>. <code>MOTION_DATA_DIR</code> define a pasta de projetos; mantenha projetos e credenciais fora do checkout. Para self-host, veja <code>deploy/README.md</code>; há <a href="https://github.com/nexu-io/openmotion/blob/main/docs/test-packages.md">pacotes de teste para Windows</a>.</p>
+<h3 id="mcp-local-stdio-no-claude-code">MCP local (stdio) no Claude Code</h3>
+<p>Com o checkout local, configure o MCP manualmente e confira com <code>/mcp</code>:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;openmotion&quot;: {
+      &quot;command&quot;: &quot;/absolute/path/to/node&quot;,
+      &quot;args&quot;: [&quot;--experimental-strip-types&quot;, &quot;/absolute/openmotion/mcp.ts&quot;],
+      &quot;env&quot;: { &quot;MOTION_DATA_DIR&quot;: &quot;/absolute/openmotion-data&quot; }
+    }
+  }
+}
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">npm start      # sobe o app local (Studio + serviço)
+npm run mcp    # servidor MCP em stdio
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openmotion</code></td>
+<td>Setup, primeiro uso e escolha do fluxo</td>
+</tr>
+<tr>
+<td><code>openmotion-recreate</code></td>
+<td>Reconstruir um vídeo de referência e comparar</td>
+</tr>
+<tr>
+<td><code>openmotion-template-to-video</code></td>
+<td>Adaptar um template editável</td>
+</tr>
+<tr>
+<td><code>openmotion-director</code></td>
+<td>Filmes originais, narrativa, movimento, som e revisão criativa</td>
+</tr>
+<tr>
+<td><code>openmotion-video-to-template</code></td>
+<td>Gerar um template reutilizável</td>
+</tr>
+<tr>
+<td><code>openmotion-production</code></td>
+<td>Edições pontuais, preview, checagens e exportação</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exemplos de prompt do README:</p>
+<pre><code class="language-text">Use OpenMotion to recreate the template at this detail-page URL with my brand kit and copy. Keep the motion and pacing, then open the editable result in Studio for review.
+</code></pre>
+<pre><code class="language-text">Use OpenMotion to reverse-engineer the attached reference for our brand.
+
+Study: the opening hook, shot order, typography, transitions and sound cues.
+Keep: the product reveal and camera rhythm in the selected segment.
+Replace: the logo, UI, claims, copy and end card with our supplied materials.
+Generate: missing images, video, background music and TTS narration using
+our configured models, following our brand and approved script.
+
+Build an editable project. Open it in Studio and compare matching moments
+with the reference. Explain any remaining differences. After review,
+export an MP4 and retain the source for the next edit.
+</code></pre>
+<pre><code class="language-text">Keep the reveal we approved. Replace the middle scene with this screen recording, tighten the opening using these timecodes, and hold our final CTA for two more seconds.
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Refazer o estilo de um vídeo que você gostou (lançamento de produto, brand film, explicativo, talking head) com a sua marca e o seu roteiro.</li>
+<li>Produzir vídeos curtos verticais e horizontais com o Claude Code editando o código do vídeo e você revisando no Studio.</li>
+<li>Manter o vídeo editável depois de exportado, porque o projeto continua sendo HTML/CSS/JS.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>O caminho padrão é um serviço hospedado:</strong> o Cloud MCP roda em <code>app.open-design.ai</code> e exige conta OpenDesign com OAuth, então projetos e mídias passam pelo servidor deles. Para manter tudo na sua máquina, use o caminho local (que a documentação chama de &quot;legacy&quot;) ou o self-host. Avalie isso com dados de clientes (LGPD).</li>
+<li>O guia <code>docs/install.md</code> é escrito para o agente seguir e manda <strong>remover entradas MCP <code>openmotion</code> locais (stdio)</strong> antes de adicionar a de nuvem. Se você usa a versão local, não deixe o agente seguir esse guia sem conferir.</li>
+<li>O app é gratuito, mas os modelos de mídia são cobrados pelos provedores nas suas contas (BYOK).</li>
+<li>Recriar vídeos de terceiros pode esbarrar em direitos autorais e marcas; templates, mídias e fontes de terceiros mantêm as próprias licenças.</li>
+<li>Os vídeos de referência completos vêm por Git LFS só quando pedidos; o clone acima desliga o LFS para ficar leve.</li>
+<li>Exige Node.js 26.11.1 para rodar do código.</li>
+<li>Usa o <a href="hyperframes.html">HyperFrames</a> (versão fixada 0.9.7) como motor de composição e renderização, e o <a href="ffmpeg.html">FFmpeg</a> na exportação. Comparado ao <a href="openmontage.html">OpenMontage</a>, é mais focado em motion graphics editáveis a partir de referência e tem editor visual próprio; o OpenMontage cobre mais pipelines (documentário com filmagem real, podcast, dublagem). Não confundir com o <a href="yuan-manx-open-motion.html">OpenMotion do Yuan-ManX</a>, um runtime de motion design sem relação com este.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/nexu-io/openmotion#readme">README</a> (<a href="https://github.com/nexu-io/openmotion/blob/main/docs/README.zh-CN.md">简体中文</a>, <a href="https://github.com/nexu-io/openmotion/blob/main/docs/README.ja.md">日本語</a>)</li>
+<li><a href="https://github.com/nexu-io/openmotion/blob/main/docs/install.md">Guia de conexão Cloud MCP</a></li>
+<li><a href="https://open-design.ai/templates/">Biblioteca de templates</a></li>
+<li><a href="https://github.com/nexu-io/openmotion/blob/main/docs/motion-md.md">Formato Motion.md</a></li>
+<li><a href="https://github.com/nexu-io/openmotion/blob/main/docs/model-gateway.md">Model Gateway e provedores</a></li>
+<li><a href="https://github.com/nexu-io/openmotion/blob/main/docs/agent-adapters.md">Adaptadores de agentes</a></li>
+<li><a href="https://github.com/nexu-io/openmotion/releases">Releases</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 05/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

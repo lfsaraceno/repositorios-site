@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurídico Open · Repositórios favoritos</title>
+<meta name="description" content="Legislação brasileira versionada com busca local por artigo, referências verificáveis, servidor MCP e 9 skills jurídicas (tributário, trabalhista, civil, LGPD e outras) para criar agentes e bots jurídicos com fontes conferíveis.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>Jurídico Open</h1>
+    <p class="lead">Legislação brasileira versionada com busca local por artigo, referências verificáveis, servidor MCP e 9 skills jurídicas (tributário, trabalhista, civil, LGPD e outras) para criar agentes e bots jurídicos com fontes conferíveis.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/criptogus/juridico-open">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">criptogus/juridico-open</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/criptogus/juridico-open">criptogus/juridico-open</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/criptogus/juridico-open#readme">README</a> · <a href="https://github.com/criptogus/juridico-open/blob/main/LEGAL.md">Limites de uso</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT (código e skills); acervo segue as condições do <a href="https://github.com/ctresb/leis">ctresb/leis</a></dd></div>
+<div><dt>Estrelas</dt><dd>~120 (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Jurídico Open pega o acervo de leis do <a href="../11-referencias-e-listas/leis-brasil.html">Leis do Brasil (ctresb/leis)</a>, preservado como submódulo Git em <code>data/leis</code>, e acrescenta o que falta para um agente usá-lo com segurança: um índice SQLite com busca por dispositivo, leitura de artigos, proveniência de cada trecho e um verificador de citações.</p>
+<p>Cada resultado aponta o arquivo, o artigo e as linhas, junto com o commit do acervo, o hash SHA-256 e o link da fonte oficial. O comando <code>verify</code> confere se uma citação ainda bate com o texto e a revisão do checkout, o que ajuda a pegar referências inventadas por um modelo.</p>
+<p>Por cima disso vêm 9 skills (<code>SKILL.md</code>) por área do direito e um servidor MCP somente leitura para Claude Code, Cursor, Codex ou Antigravity. Não exige provedor de LLM e não envia documentos a serviços de IA.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Busca por dispositivo</strong> com filtros por tipo de norma, UF, ano, versão compilada e exclusão de revogadas; saída JSON/JSONL com <code>path</code>, <code>commit</code>, <code>sha256</code>, <code>source_url</code>, <code>article_number</code>, <code>line_start</code> e <code>line_end</code>.</li>
+<li><strong>Leitura de artigo</strong> pelo índice ou direto do corpus Git, inclusive por intervalo de linhas.</li>
+<li><strong>Verificação de citações</strong> (<code>verify</code>), uma a uma ou em lote, com código de saída 1 se alguma falhar.</li>
+<li><strong>Servidor MCP (<code>stdio</code>)</strong> somente leitura: <code>search_laws</code>, <code>read_law</code>, <code>verify_citation</code>, <code>corpus_status</code>, com aliases em português (<code>buscar_legislacao</code>, <code>ler_artigo</code>, <code>verificar_referencia</code>).</li>
+<li><strong>9 skills:</strong> pesquisa jurídica, tributário, trabalhista, civil, societário, consumidor, administrativo, previdenciário e proteção de dados.</li>
+<li><strong>Índice pronto para baixar</strong> (Constituição, federal e jurisprudência do recorte publicado) ou presets de amostra (~180 KB) e essencial (códigos + súmulas), com estado opcional.</li>
+<li><strong>Sincronização diária</strong> com o acervo de origem via GitHub Actions, abrindo PR sem merge automático.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Python 3.11+</strong>.</li>
+<li>Para montar o próprio índice: <strong>Git</strong> e <strong>SQLite com FTS5</strong>.</li>
+<li>Acervo completo: o upstream ocupa cerca de 8 GB na métrica do GitHub (01/12/2026), mais o checkout e o índice. Reserve espaço extra.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="pelo-pacote-sem-clonar-o-acervo">Pelo pacote, sem clonar o acervo</h3>
+<pre><code class="language-sh">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install https://github.com/criptogus/juridico-open/releases/download/v0.3.1/juridico_open-0.3.1-py3-none-any.whl
+juridico-open download-index      # baixa o índice pronto e confere checksum e schema
+</code></pre>
+<p><strong>Windows:</strong> o README só mostra a ativação do venv no estilo Unix (<code>. .venv/bin/activate</code>). No PowerShell, o equivalente padrão do Python é <code>.venv\Scripts\Activate.ps1</code>.</p>
+<h3 id="a-partir-do-codigo-com-amostra">A partir do código, com amostra</h3>
+<pre><code class="language-sh">git clone https://github.com/criptogus/juridico-open.git
+cd juridico-open
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+
+juridico-open fetch --preset amostra              # amostra mínima (~180 KB)
+juridico-open fetch --preset essencial            # códigos essenciais + súmulas
+juridico-open fetch --preset essencial --uf SP    # combina com um estado
+</code></pre>
+<h3 id="acervo-completo">Acervo completo</h3>
+<pre><code class="language-sh">git clone --recurse-submodules https://github.com/criptogus/juridico-open.git
+# ou, num checkout sparse existente:
+git -C data/leis sparse-checkout disable
+juridico-open index --corpus data/leis --output .cache/index.sqlite --progress
+</code></pre>
+<h3 id="servidor-mcp">Servidor MCP</h3>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;juridico-open&quot;: {
+      &quot;command&quot;: &quot;juridico-open&quot;,
+      &quot;args&quot;: [&quot;mcp&quot;, &quot;--corpus&quot;, &quot;data/leis&quot;, &quot;--index&quot;, &quot;.cache/index.sqlite&quot;]
+    }
+  }
+}
+</code></pre>
+<p>Só com o índice baixado: <code>juridico-open mcp --index .cache/index.sqlite</code> (busca e leitura funcionam; verificação exige o corpus).</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-sh"># busca por termos (palavras unidas por AND)
+juridico-open search --query 'proteção dados pessoais' --limit 3
+# filtros
+juridico-open search --index .cache/index.sqlite --query 'jornada' --uf SP --ano 2017
+juridico-open search --index .cache/index.sqlite --query 'jornada' --excluir-revogadas
+# modo de busca e prefixo de caminho
+juridico-open search --index .cache/index.sqlite --query 'jornada' --mode phrase --path federal/
+
+# lê um artigo (LGPD, art. 11) pelo índice
+juridico-open read --index .cache/index.sqlite --path federal/leis-ordinarias/2018/lei-13709-2018-08-14.md --article 11
+# lê direto do corpus Git, conferindo o checkout
+juridico-open read --corpus data/leis --path constituicao.md --article 5
+
+# verifica uma citação salva em JSON (ou um lote com --references)
+juridico-open verify --corpus data/leis --reference .cache/reference.json
+
+# informações do índice
+juridico-open info --index .cache/index.sqlite
+
+# lista ou copia as skills para o agente
+juridico-open skills
+juridico-open skills --copy ~/.codex/skills
+</code></pre>
+<p>Para o Claude Code, copie a pasta da skill desejada (<code>skills/&lt;area&gt;/</code>) para o diretório de skills do agente. Exemplos de prompt:</p>
+<ul>
+<li>&quot;Use a skill trabalhista: quais artigos da CLT tratam de jornada e horas extras? Cite arquivo e linhas.&quot;</li>
+<li>&quot;Verifique se as citações deste parecer existem no acervo e batem com o texto.&quot;</li>
+</ul>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Montar um agente ou bot jurídico que cite leis com fonte, artigo e linha, e confira as próprias citações.</li>
+<li>Pesquisar legislação federal localmente, sem depender de busca na web.</li>
+<li>Dar ao Claude Code ou ao Cursor acesso somente leitura à legislação via MCP.</li>
+<li>Complementar a auditoria de LGPD das <a href="lgpd-skills.html">LGPD Skills</a> com o texto da lei; as LGPD Skills focam em implementar controles no código, o Jurídico Open em pesquisar e citar normas.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Não é consultoria jurídica:</strong> não substitui advogado com inscrição na OAB. Quem criar bot para atender terceiros deve definir supervisão profissional e observar o Provimento 205/2021 da OAB. Leia o <a href="https://github.com/criptogus/juridico-open/blob/main/LEGAL.md">LEGAL.md</a>.</li>
+<li><strong>Cobertura e vigência não garantidas:</strong> cobre só o que existe na origem; textos convertidos e OCR podem ter erros. <code>verified: true</code> comprova integridade do texto, não vigência nem interpretação. <code>--excluir-revogadas</code> depende do metadado <code>revogada</code>.</li>
+<li><strong>Índice pronto limitado:</strong> não inclui estados, municípios nem reguladores. A primeira versão não extrai texto de anexos PDF/imagem.</li>
+<li><strong>Schema do índice:</strong> o README cita schema 3 e, numa seção posterior, schema 4; índices de versões anteriores precisam ser reconstruídos. O README também avisa que a publicação do índice pronto e do pacote no PyPI depende de workflows ainda não garantidos.</li>
+<li><strong>Projeto muito novo:</strong> criado em 01/12/2026 (v0.3.1).</li>
+<li><strong>Licença do acervo:</strong> o MIT vale para o código e as skills; o acervo mantém as condições do ctresb/leis (ver NOTICE).</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/criptogus/juridico-open#readme">README</a></li>
+<li><a href="https://github.com/criptogus/juridico-open/blob/main/LEGAL.md">Limites de uso (LEGAL.md)</a></li>
+<li><a href="https://github.com/criptogus/juridico-open/tree/main/skills">Skills</a></li>
+<li><a href="https://github.com/criptogus/juridico-open/releases">Releases</a></li>
+<li><a href="https://github.com/criptogus/juridico-open/blob/main/docs/sync.md">Sincronização</a> · <a href="https://github.com/criptogus/juridico-open/blob/main/docs/validation.md">Validação</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 05/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

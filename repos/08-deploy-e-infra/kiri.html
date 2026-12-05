@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiri · Repositórios favoritos</title>
+<meta name="description" content="Runtime de containers leve em Rust para macOS, Windows e Linux: substitui o Docker Desktop, funciona com docker, Compose e buildx e traz Kubernetes, máquinas Linux, domínios locais e links públicos.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#08-deploy-e-infra"><span aria-hidden="true">🚀</span> Deploy e infra</a>
+    </nav>
+    <h1>Kiri</h1>
+    <p class="lead">Runtime de containers leve em Rust para macOS, Windows e Linux: substitui o Docker Desktop, funciona com <code>docker</code>, Compose e buildx e traz Kubernetes, máquinas Linux, domínios locais e links públicos.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/libracoder/kiri">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">libracoder/kiri</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/libracoder/kiri">libracoder/kiri</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://runkiri.com">runkiri.com</a> · <a href="https://docs.runkiri.com">docs.runkiri.com</a></dd></div>
+<div><dt>Linguagem</dt><dd>Rust</dd></div>
+<div><dt>Licença</dt><dd>Apache 2.0 (kernel convidado Linux em GPL-2.0; nome e logo não cobertos)</dd></div>
+<div><dt>Estrelas</dt><dd>~16k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Kiri é um substituto leve do Docker Desktop. Ele roda os containers numa única VM Linux pequena (no Linux, direto no kernel) e fala a Docker Engine API, então o <code>docker</code> CLI, o Compose e o buildx que você já usa continuam funcionando: basta escolher o contexto <code>kiri</code>. O nome vem da palavra igbo <em>ntakịrị</em>, &quot;pequeno&quot;.</p>
+<p>A arquitetura é enxuta: a VM usa um kernel próprio de 10 MB e o PID 1 é um agente em Rust de cerca de 900 KB, que cria cada container com um único <code>clone3</code> em namespaces e um cgroup. Não há runc, shim nem dockerd. A VM dorme depois de 60 s ociosa, o daemon fica em cerca de 15 MB e acorda em cerca de 0,15 s.</p>
+<p>Além de containers, ele sobe um cluster Kubernetes de um nó com um comando, cria máquinas Linux com seu usuário e sua pasta home, dá domínios locais <code>*.kiri.local</code> com HTTPS e publica portas locais na internet com <code>kiri share</code>. Tem janela nativa (containers, imagens, volumes e redes) em 42 idiomas e item na barra de menus.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Compatível com Docker:</strong> ciclo de vida completo de containers, imagens, volumes, redes, <code>build</code>/<code>buildx build</code> via BuildKit e <code>compose up/down/ps/logs/exec</code>. Imagens amd64 rodam via Rosetta no Apple silicon.</li>
+<li><strong>Rápido:</strong> no macOS, um container sobe e sai em cerca de 2,5 ms pela Docker API (o README cita ~80x mais rápido que o Docker Desktop). No Linux, 3,4x mais rápido que o Docker Engine para iniciar.</li>
+<li><strong>Domínios locais:</strong> <code>http://&lt;nome&gt;.kiri.local</code> para cada container e <code>&lt;serviço&gt;.&lt;projeto&gt;.kiri.local</code> no Compose, com HTTPS de uma autoridade certificadora própria.</li>
+<li><strong>Kubernetes:</strong> <code>kiri k8s start</code> sobe um k3s de um nó em cerca de 20 s, como contexto <code>kiri</code> do kubectl; serviços LoadBalancer saem em <code>localhost</code>.</li>
+<li><strong>Máquinas Linux:</strong> <code>kiri machine create dev --distro ubuntu</code>, com seu usuário, sudo, home no mesmo caminho e systemd opcional.</li>
+<li><strong>Compartilhar:</strong> <code>kiri share 3000</code> coloca uma porta local ou um container na internet com link público.</li>
+<li><strong>Importação:</strong> <code>kiri import</code> traz imagens, volumes e containers do OrbStack ou do Docker Desktop.</li>
+<li><strong>Extras:</strong> dispositivos USB para containers (beta), devolução de memória ociosa (balloon), autoatualização com checagem de SHA-256 e assinatura, <code>kiri doctor</code> para diagnóstico.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>macOS</strong> 14 ou superior (Apple silicon ou Intel).</li>
+<li><strong>Windows</strong> 10 ou 11 com <strong>WSL 2</strong> (x86-64 ou Arm).</li>
+<li><strong>Linux</strong> (Ubuntu, Fedora, NixOS e outros).</li>
+<li>O <code>docker</code> CLI para usar os comandos padrão (o DMG principal do macOS já inclui docker CLI, Compose e buildx).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="macos-homebrew">macOS (Homebrew)</h3>
+<pre><code class="language-bash">brew install --cask libracoder/kiri/kiri   # app de desktop em /Applications
+# ou CLI + daemon como serviço, sem janela:
+brew install libracoder/kiri/kiri &amp;&amp; brew services start kiri &amp;&amp; kiri setup
+</code></pre>
+<h3 id="instaladores">Instaladores</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Como obter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS 14+</td>
+<td><code>.dmg</code> em <a href="https://runkiri.com/releases/">runkiri.com/releases</a> ou Homebrew (acima)</td>
+</tr>
+<tr>
+<td><strong>Windows 10/11</strong></td>
+<td><code>.msi</code> em <a href="https://runkiri.com/releases/">runkiri.com/releases</a> (roda via WSL 2)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>.deb</code> ou <code>.rpm</code> em <a href="https://runkiri.com/releases/">runkiri.com/releases</a>, ou o flake Nix <code>github:libracoder/kiri</code> (<code>services.kiri.enable = true;</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na primeira abertura, o Kiri cria o contexto Docker <code>kiri</code>. Teste:</p>
+<pre><code class="language-bash">docker --context kiri run --rm alpine echo hello
+</code></pre>
+<p><strong>Windows:</strong> o motor roda numa distro WSL 2 e o <code>kiri-win.exe</code> expõe a API no named pipe <code>npipe:////./pipe/kiri</code>, sem mexer nas configurações de rede do WSL ou do Windows. Para registry com certificado corporativo, confie na raiz no Windows (<code>certutil -user -addstore Root ca.cer</code>); o Kiri copia o repositório de certificados para o motor em até um minuto.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">docker context use kiri                       # usa o Kiri como padrão no docker CLI
+docker --context kiri compose up -d           # Compose normal, apontando para o Kiri
+</code></pre>
+<p>Os comandos do Docker também existem como <code>kiri &lt;comando&gt;</code> e sempre apontam para o Kiri:</p>
+<pre><code class="language-bash">kiri run -d --name web -p 8080:80 nginx       # depois abra http://web.kiri.local
+kiri ps                                       # lista containers
+kiri logs -f web                              # acompanha os logs
+kiri exec -it web sh                          # shell dentro do container
+kiri build -t myapp .                         # build da imagem
+</code></pre>
+<p>Comandos próprios do Kiri:</p>
+<pre><code class="language-bash">kiri k8s start                                # cluster Kubernetes de um nó (stop | status | delete)
+kiri machine create dev --distro ubuntu       # cria máquina Linux
+kiri machine shell dev                        # entra na máquina
+kiri share 3000                               # publica a porta 3000 na internet
+kiri import                                   # importa do OrbStack ou do Docker Desktop
+kiri domains                                  # portas em que os domínios locais respondem
+kiri usb list                                 # dispositivos USB (beta); attach/detach DEVICE
+kiri doctor                                   # verifica cada parte e diz o que rodar se falhar
+kiri diag report                              # gera relatório para enviar com um bug
+kiri bench --network bridge --runs 30         # mede o início de containers na sua máquina
+kiri update --check                           # verifica nova versão
+kiri ui                                       # abre a janela
+</code></pre>
+<p><code>--json</code> imprime uma linha de JSON para scripts em vários comandos (<code>k8s status</code>, <code>machine list</code>, <code>doctor</code> etc.).</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Trocar o Docker Desktop por algo mais leve e gratuito para uso comercial, mantendo o <code>docker</code> CLI e o Compose.</li>
+<li>Desenvolver no Windows (via WSL 2) ou no Mac com containers que sobem rápido e uma VM que dorme quando ociosa.</li>
+<li>Testar apps localmente com domínio <code>*.kiri.local</code> e HTTPS, ou mostrar um app rodando para alguém com <code>kiri share</code>.</li>
+<li>Subir um Kubernetes local ou uma máquina Linux de desenvolvimento sem ferramenta extra.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Projeto muito novo:</strong> criado em nov/2026, versão 0.3.0 no fim do mês. Ganhou ~16k estrelas em um mês, mas ainda é jovem; confira a lista de problemas conhecidos em <a href="https://github.com/libracoder/kiri/blob/main/docs/features.md#known-issues">docs/features.md</a> antes de usar em fluxos críticos.</li>
+<li><strong><code>kiri share</code> expõe portas na internet:</strong> cuidado com o que publica (painéis sem senha, bancos de dados, dados pessoais sujeitos à LGPD).</li>
+<li><strong>Desempenho de rede:</strong> tráfego em volume por porta publicada é mais lento que no Docker Engine (relay em espaço de usuário). Bom para apps web, perceptível em transferências grandes.</li>
+<li><strong>Licença:</strong> código em Apache 2.0, kernel convidado Linux em GPL-2.0. O nome &quot;Kiri&quot; e o logo não estão cobertos pela licença: forks precisam usar outro nome e logo.</li>
+<li><strong>Comparação do README:</strong> Docker Desktop é pago para empresas maiores e o OrbStack é pago e só para macOS; o Kiri é gratuito e roda nos três sistemas.</li>
+<li><strong>Roadmap:</strong> suporte ao <a href="coolify.html">Coolify</a> previsto para a 0.4.0.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/libracoder/kiri#readme">README</a></li>
+<li><a href="https://docs.runkiri.com">Documentação</a></li>
+<li><a href="https://runkiri.com/releases/">Downloads</a></li>
+<li><a href="https://github.com/libracoder/kiri/blob/main/docs/features.md">Recursos e problemas conhecidos</a></li>
+<li><a href="https://github.com/libracoder/kiri/blob/main/ROADMAP.md">Roadmap</a></li>
+<li><a href="https://github.com/libracoder/kiri/releases">Releases</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#08-deploy-e-infra">Deploy e infra</a></h2>
+    <ul>
+<li><a href="../../repos/08-deploy-e-infra/caprover.html">CapRover</a></li>
+<li><a href="../../repos/08-deploy-e-infra/coolify.html">Coolify</a></li>
+<li><a href="../../repos/08-deploy-e-infra/floci.html">Floci</a></li>
+<li><a href="../../repos/08-deploy-e-infra/setup-orion.html">SetupOrion</a></li>
+<li><a href="../../repos/08-deploy-e-infra/slim.html">SlimToolkit (Slim, ex-DockerSlim)</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 05/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>
