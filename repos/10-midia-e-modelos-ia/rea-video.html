@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rea-video · Repositórios favoritos</title>
+<meta name="description" content="Engenharia reversa de vídeos, plano a plano: diz se cada trecho foi filmado, gerado por IA ou feito em código, e como refazer. Entrega um relatório e um pacote no formato aberto VIDEO.md para agentes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>rea-video</h1>
+    <p class="lead">Engenharia reversa de vídeos, plano a plano: diz se cada trecho foi filmado, gerado por IA ou feito em código, e como refazer. Entrega um relatório e um pacote no formato aberto VIDEO.md para agentes.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/JuneYaooo/rea-video">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">JuneYaooo/rea-video</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/JuneYaooo/rea-video">JuneYaooo/rea-video</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://www.reavideo.ai">reavideo.ai</a> · <a href="https://videomd.github.io/videomd/">Formato VIDEO.md</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>Apache-2.0</dd></div>
+<div><dt>Estrelas</dt><dd>~17k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O rea-video é uma ferramenta de linha de comando, pensada para agentes (Claude Code, Codex e outros), que desmonta um vídeo pronto. Ela corta o vídeo em planos e separa o áudio em voz, música e efeitos. Depois, para cada plano, decide se é filmagem real, vídeo de IA, avatar, 3D, animação feita em código ou gravação de tela.</p>
+<p>A decisão se baseia em evidência medida: cadência de quadros, ruído do sensor, movimento da imagem e etiquetas de conteúdo gerado por IA nos metadados. Também olha mãos, texto e física, e escuta BPM e tom. Evidência dura vale mais que &quot;parece&quot;. Quando há conflito, o agente confere visualmente.</p>
+<p>Cada análise gera duas saídas:</p>
+<ul>
+<li><strong>Relatório</strong> (<code>report.html</code> ou PDF), para você ler.</li>
+<li><strong>VIDEO.md</strong>, em camadas, para a IA ler só o que precisa, gastando menos tokens.</li>
+</ul>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Filmagem real:</strong> posições de câmera, enquadramento, movimentos, iluminação (12 esquemas com lista de equipamento) e correção de cor.</li>
+<li><strong>Vídeo de IA:</strong> evidências, prompt reconstruído por plano, como agrupar em gerações e qual modelo usar.</li>
+<li><strong>Avatar, 3D e animação:</strong> quais planos são avatar, e se compensa gerar com modelo de vídeo ou renderizar com código (Blender, Three.js).</li>
+<li><strong>Código e templates:</strong> texto, layout e tempo das animações, prontos para refazer como projeto Remotion.</li>
+<li><strong>Legendas:</strong> início e fim de cada linha (exporta SRT e ASS), cor, contorno e entrada do texto.</li>
+<li><strong>Edição e áudio:</strong> onde estão os cortes e se batem com a música, voz humana ou de IA, BPM da música e posição de cada efeito sonoro.</li>
+<li><strong>Vídeos de mágica:</strong> acha o momento do truque quadro a quadro, com trecho em câmera lenta.</li>
+<li><strong>Plano de refação:</strong> ajustado ao modelo de vídeo que você escolher (padrão: MiniMax H3).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Python 3.10+.</li>
+<li>ffmpeg.</li>
+<li>Um agente que rode comandos (Claude Code, Codex etc.).</li>
+<li>Opcional: chave de um modelo que entende vídeo (Gemini ou Doubao). Melhora a precisão em vídeos recomprimidos e gera o prompt de cada plano. O custo é o do serviço.</li>
+<li>Os modelos de separação de áudio (UVR MDX-Net e BandIt v2) são baixados no primeiro uso.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>O jeito pensado pelo projeto é pedir ao agente:</p>
+<pre><code class="language-text">Install https://github.com/JuneYaooo/rea-video, then break down this video: /path/to/video.mp4
+</code></pre>
+<p>O agente instala o CLI, aprende o fluxo e roda tudo.</p>
+<p>Também dá para instalar como plugin, o que adiciona a skill ao agente:</p>
+<pre><code class="language-bash"># Claude Code
+claude plugin marketplace add JuneYaooo/rea-video
+claude plugin install rea-video@rea-video
+
+# Codex
+codex plugin marketplace add JuneYaooo/rea-video
+codex plugin add rea-video@rea-video
+</code></pre>
+<p>O CLI ainda é instalado pelo agente na primeira análise. O README não traz instruções específicas para Windows.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>O uso normal é em linguagem natural, pelo agente. Para relatórios, ajuda e mensagens em inglês:</p>
+<pre><code class="language-bash">rea-video prefs lang en
+</code></pre>
+<p>O relatório sai no idioma do seu pedido (chinês ou inglês). O VIDEO.md fica na pasta de saída (por exemplo, <code>out/ref/VIDEO.md</code>). Outras ferramentas podem validar o pacote:</p>
+<pre><code class="language-bash">pip install videomd
+videomd check out/ref
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Entender como um anúncio, vídeo de produto ou clipe foi feito antes de produzir algo parecido.</li>
+<li>Descobrir quais planos de um vídeo são IA e quais são filmagem real.</li>
+<li>Gerar um roteiro de refação: plano de filmagem, prompts por plano e animações em Remotion.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Direitos autorais:</strong> o próprio projeto diz que serve para estudar estrutura, ritmo e técnica. A refação deve usar material com direitos seus. Não reaproveite filmagem, música, personagens ou imagem de pessoas de terceiros.</li>
+<li><strong>Precisão:</strong> o projeto mede de 98% a 99,6% de acerto em arquivos originais só com as ferramentas. Em vídeos baixados de plataformas, que são recomprimidos, cai para cerca de 89% sem verificação visual.</li>
+<li>As tabelas de capacidade dos modelos, os resultados de avaliação e a skill do agente estão em chinês.</li>
+<li>O autor avisa que não lançou nenhuma criptomoeda. Tokens com o nome do projeto são golpe.</li>
+<li><strong>Refação automática:</strong> fica a cargo do projeto irmão <a href="https://github.com/JuneYaooo/capsule-cinema">capsule-cinema</a>, que gera os planos de IA com modelos pagos depois de uma simulação gratuita.</li>
+<li>Relacionadas no catálogo: o <a href="hyperframes.html">HyperFrames</a> tem a skill <code>/reverse-any-video</code>, que recria vídeos como projeto editável (plano Pro). O <a href="remotion.html">Remotion</a> é o destino sugerido para os planos feitos em código.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/JuneYaooo/rea-video">README do projeto</a></li>
+<li><a href="https://github.com/JuneYaooo/rea-video/blob/main/i18n/README_pt.md">README em português</a></li>
+<li><a href="https://github.com/JuneYaooo/rea-video/blob/main/docs/en/workflow.md">Fluxo completo (inglês)</a></li>
+<li><a href="https://videomd.github.io/videomd/">Especificação VIDEO.md</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

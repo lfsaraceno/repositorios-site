@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>react-postprocessing · Repositórios favoritos</title>
+<meta name="description" content="Efeitos de pós-processamento (bloom, profundidade de campo, ruído, vinheta e outros) para cenas 3D em react-three-fiber, como componentes React, sobre a biblioteca postprocessing.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#03-design-e-ui"><span aria-hidden="true">🎨</span> Design e UI</a>
+    </nav>
+    <h1>react-postprocessing</h1>
+    <p class="lead">Efeitos de pós-processamento (bloom, profundidade de campo, ruído, vinheta e outros) para cenas 3D em react-three-fiber, como componentes React, sobre a biblioteca postprocessing.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/pmndrs/react-postprocessing">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">pmndrs/react-postprocessing</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/pmndrs/react-postprocessing">pmndrs/react-postprocessing</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://docs.pmnd.rs/react-postprocessing">Documentação</a> · <a href="https://pmndrs.github.io/postprocessing/public/docs/">Docs do postprocessing</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~1,9k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O react-postprocessing é um wrapper da biblioteca <a href="https://github.com/pmndrs/postprocessing">postprocessing</a> para o <a href="https://github.com/pmndrs/react-three-fiber">@react-three/fiber</a> (three.js em React). Você coloca um <code>&lt;EffectComposer&gt;</code> dentro do <code>&lt;Canvas&gt;</code> e lista os efeitos como componentes, sem escrever centenas de linhas de configuração de passes.</p>
+<p>A vantagem sobre os passes de exemplo do three.js é desempenho: o postprocessing junta automaticamente qualquer combinação de efeitos num único <code>EffectPass</code>, reduzindo operações de render, e usa um triângulo de tela cheia em vez de um quad. Vem com correção de gama e MSAA do WebGL2 ligado por padrão, para bordas sem serrilhado.</p>
+<p>Faz parte do ecossistema pmndrs (o mesmo do react-three-fiber, drei e zustand).</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Efeitos como componentes React: <code>Bloom</code>, <code>DepthOfField</code>, <code>Noise</code>, <code>Vignette</code> e outros.</li>
+<li>Junção automática de efeitos num passe só, com função de mistura própria por efeito.</li>
+<li>MSAA (antisserrilhado) do WebGL2 por padrão e correção de gama embutida.</li>
+<li>Demos clicáveis com o código completo.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Projeto React com <a href="https://github.com/pmndrs/react-three-fiber">@react-three/fiber</a> (three.js).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">npm install @react-three/postprocessing
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplo do README combinando quatro efeitos (<a href="https://pmndrs.github.io/examples/bubbles">demo ao vivo</a>):</p>
+<pre><code class="language-jsx">import { Bloom, DepthOfField, EffectComposer, Noise, Vignette } from '@react-three/postprocessing'
+import { Canvas } from '@react-three/fiber'
+
+function App() {
+  return (
+    &lt;Canvas&gt;
+      {/* conteúdo normal da cena aqui */}
+      &lt;EffectComposer&gt;
+        &lt;DepthOfField focusDistance={0} focalLength={0.02} bokehScale={2} height={480} /&gt;
+        &lt;Bloom luminanceThreshold={0} luminanceSmoothing={0.9} height={300} /&gt;
+        &lt;Noise opacity={0.02} /&gt;
+        &lt;Vignette eskil={false} offset={0.1} darkness={1.1} /&gt;
+      &lt;/EffectComposer&gt;
+    &lt;/Canvas&gt;
+  )
+}
+</code></pre>
+<p>Exemplo de prompt para um agente: &quot;Adicione bloom suave e vinheta à cena 3D do hero (react-three-fiber) usando @react-three/postprocessing.&quot;</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Dar acabamento cinematográfico (brilho, desfoque de profundidade, grão) a cenas 3D em sites React.</li>
+<li>Heros e landing pages com three.js que precisam de efeitos sem perder desempenho.</li>
+<li>Junto com <a href="three-quarks.html">three.quarks</a> (partículas) e as <a href="../12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a> para o agente montar a cena.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>O próprio README avisa que ainda não é feito para orquestração complexa de efeitos; serve bem para uma cadeia de efeitos direta.</li>
+<li>Só funciona dentro do react-three-fiber; em three.js puro, use a biblioteca postprocessing diretamente.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/pmndrs/react-postprocessing#readme">README</a></li>
+<li><a href="https://docs.pmnd.rs/react-postprocessing">Documentação</a></li>
+<li><a href="https://github.com/pmndrs/postprocessing">postprocessing (biblioteca base)</a></li>
+<li><a href="https://www.npmjs.com/package/@react-three/postprocessing">Pacote npm</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#03-design-e-ui">Design e UI</a></h2>
+    <ul>
+<li><a href="../../repos/03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a></li>
+<li><a href="../../repos/03-design-e-ui/anatomy.html">Anatomy</a></li>
+<li><a href="../../repos/03-design-e-ui/awesome-design-md.html">Awesome DESIGN.md</a></li>
+<li><a href="../../repos/03-design-e-ui/emil-kowalski-skills.html">Emil Kowalski Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/gsap.html">GSAP</a></li>
+<li><a href="../../repos/03-design-e-ui/hallmark.html">Hallmark</a></li>
+<li><a href="../../repos/03-design-e-ui/imagegen-skills.html">Imagegen Skills (Image to Code)</a></li>
+<li><a href="../../repos/03-design-e-ui/impeccable.html">Impeccable</a></li>
+<li><a href="../../repos/03-design-e-ui/interface-skills.html">Interface Skills (jakubkrehel/skills)</a></li>
+<li><a href="../../repos/03-design-e-ui/lottie-web.html">Lottie (lottie-web)</a></li>
+<li><a href="../../repos/03-design-e-ui/magic-mcp.html">Magic MCP (agora 21st MCP)</a></li>
+<li><a href="../../repos/03-design-e-ui/motion.html">Motion</a></li>
+<li><a href="../../repos/03-design-e-ui/stitch-skills.html">Stitch Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/svg-js.html">SVG.js</a></li>
+<li><a href="../../repos/03-design-e-ui/taste-skill.html">Taste Skill</a></li>
+<li><a href="../../repos/03-design-e-ui/theatre-js.html">Theatre.js</a></li>
+<li><a href="../../repos/03-design-e-ui/three-quarks.html">three.quarks</a></li>
+<li><a href="../../repos/03-design-e-ui/tweakpane.html">Tweakpane</a></li>
+<li><a href="../../repos/03-design-e-ui/ui-ux-pro-max-skill.html">UI UX Pro Max</a></li>
+<li><a href="../../repos/03-design-e-ui/unslop.html">Unslop</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

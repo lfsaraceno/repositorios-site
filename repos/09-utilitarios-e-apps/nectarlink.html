@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NectarLink · Repositórios favoritos</title>
+<meta name="description" content="Une celular Android e PC (Windows, Linux e Mac em prévia) num app só: notificações, SMS e chats do WhatsApp, chamadas, área de transferência, arquivos, fotos, espelhamento de tela, apps do celular em janelas, celular como webcam e acesso para agentes de IA via MCP. Local, criptografado, sem conta e sem nuvem.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>NectarLink</h1>
+    <p class="lead">Une celular Android e PC (Windows, Linux e Mac em prévia) num app só: notificações, SMS e chats do WhatsApp, chamadas, área de transferência, arquivos, fotos, espelhamento de tela, apps do celular em janelas, celular como webcam e acesso para agentes de IA via MCP. Local, criptografado, sem conta e sem nuvem.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/thtbee/nectarlink">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">thtbee/nectarlink</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/thtbee/nectarlink">thtbee/nectarlink</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/thtbee/nectarlink/blob/main/docs/guide/README.md">Guia do usuário</a></dd></div>
+<div><dt>Linguagem</dt><dd>Rust (núcleo e desktop em Qt Quick), Kotlin (Android)</dd></div>
+<div><dt>Licença</dt><dd>GPL-3.0-or-later (apps e CLI), MPL-2.0 (núcleo), CC BY 4.0 (documentação)</dd></div>
+<div><dt>Estrelas</dt><dd>~9,1k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O NectarLink é uma alternativa gratuita e open source ao Phone Link da Microsoft. O autor juntou num app só o que usava em três: Phone Link (notificações e mensagens), KDE Connect (área de transferência) e LocalSend (arquivos). E acrescentou bastante coisa.</p>
+<p>Os aparelhos conversam direto pela rede local, por cabo USB ou pelo Tailscale, sem servidor e sem conta. As conexões usam QUIC com TLS 1.3 e chaves trocadas no pareamento. Cada recurso tem um interruptor próprio por aparelho, e os sensíveis vêm desligados.</p>
+<p>O projeto é novo (criado em out/2026, versão 0.1.6), mas a interface já está em português do Brasil.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Notificações</strong> no PC, com resposta, ações e botão para copiar códigos de verificação.</li>
+<li><strong>Mensagens:</strong> SMS, MMS, RCS, WhatsApp, Telegram, Signal e outros numa caixa só, com resposta e envio de fotos.</li>
+<li><strong>Chamadas:</strong> atender, recusar, ligar e ver o histórico pelo PC.</li>
+<li><strong>Área de transferência</strong> nos dois sentidos, com histórico criptografado opcional. Senhas de gerenciadores não são enviadas sem você ativar.</li>
+<li><strong>Arquivos e pastas</strong> na velocidade do Wi-Fi, com &quot;Enviar para&quot; no Explorador, armazenamento do celular no Explorador e pastas sincronizadas. Funciona também com aparelhos LocalSend.</li>
+<li><strong>Fotos:</strong> galeria no PC e backup automático por ano e mês, sem apagar nada.</li>
+<li><strong>Espelhamento</strong> a até 120 quadros por segundo com som, captura e gravação de tela.</li>
+<li><strong>Apps do celular em janelas próprias</strong> no PC, com ícone na barra de tarefas.</li>
+<li><strong>Celular como controle do PC:</strong> touchpad, teclado, ditado, passador de slides, a tela do PC no celular e um painel de botões estilo Stream Deck (inclui OBS).</li>
+<li><strong>Câmera e som:</strong> celular como webcam (Zoom, Teams, Meet, OBS; no Windows exige Windows 11), foto ou scan direto para a área de transferência do PC, celular como microfone ou alto-falante.</li>
+<li><strong>Agentes de IA:</strong> servidor MCP e CLI (<code>nectarlink-agent</code>) para assistentes no PC lerem notificações e mensagens, enviarem arquivos e controlarem mídia, com permissões por agente.</li>
+<li>Linha do tempo pesquisável, paleta de comandos (<code>Ctrl+Alt+Space</code>), &quot;Doutor de conexão&quot; e cinco temas.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Windows:</strong> Windows 10 (2004+) ou 11, 64 bits. Há instalador separado para Windows 11 em ARM.</li>
+<li><strong>Mac (prévia):</strong> macOS 14+, Apple Silicon.</li>
+<li><strong>Linux:</strong> Ubuntu 24.04+, Debian 13 ou Fedora 40+, 64 bits.</li>
+<li><strong>Android:</strong> 8.0 ou superior.</li>
+<li>Celular e PC na mesma rede (ou cabo USB com <code>adb</code>, ou Tailscale).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="windows">Windows</h3>
+<p>Baixe o instalador <code>Nectarlink-&lt;versão&gt;-x64-setup.exe</code> na <a href="https://github.com/thtbee/nectarlink/releases/latest">página de Releases</a> e rode.</p>
+<p>O instalador ainda não é assinado: o SmartScreen pode avisar na primeira vez. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</p>
+<h3 id="android">Android</h3>
+<p>Baixe o <code>Nectarlink-&lt;versão&gt;-android.apk</code> na mesma página e instale. O Android vai pedir permissão para instalar apps do navegador ou do gerenciador de arquivos.</p>
+<p>Em alguns países o Google Play Protect bloqueia o APK sem botão &quot;Instalar mesmo assim&quot;. Nesse caso, pause a verificação do Play Protect só durante a instalação e reative depois, ou instale pelo PC com <code>adb install</code>.</p>
+<h3 id="linux">Linux</h3>
+<pre><code class="language-bash">curl -fsSL https://github.com/thtbee/nectarlink/releases/latest/download/install.sh | sh
+</code></pre>
+<p>O script escolhe o pacote certo (.deb, .rpm ou .tar.gz), confere o SHA-256 e configura webcam, controle e firewall só para a rede local. Também há pacotes avulsos na página de Releases. Para remover tudo, troque o <code>sh</code> final por <code>sh -s -- --uninstall</code>.</p>
+<p>Os apps se atualizam sozinhos pelo GitHub Releases e conferem cada download pelo SHA-256.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ol>
+<li>Instale no PC e no celular.</li>
+<li>Na configuração inicial, o PC mostra um QR code. Escaneie com o app NectarLink ou com a câmera do celular. Outra opção: escolha o PC na lista do celular e confira o código de 6 dígitos.</li>
+<li>Ligue só os recursos que quer compartilhar.</li>
+<li>Opcional: ative uma vez a <strong>Depuração sem fio</strong> pelo app do celular. Ela libera apps do celular em janelas, toque real e sincronização da área de transferência em segundo plano, sem root.</li>
+</ol>
+<h3 id="agentes-de-ia-mcp">Agentes de IA (MCP)</h3>
+<p>Os nomes abaixo estão como na documentação, em inglês. Com a interface em português, podem aparecer traduzidos.</p>
+<ol>
+<li>No PC, abra <strong>Settings › AI agents</strong> e ative <strong>Let AI agents use NectarLink</strong>.</li>
+<li>Em <strong>Add an agent</strong>, dê um nome e escolha o nível: <strong>Read only</strong> (só lê) ou <strong>Everyday</strong> (também envia mensagens e arquivos e controla mídia).</li>
+<li>Clique em <strong>Create</strong> e depois em <strong>Copy prompt</strong>. Cole o prompt no seu agente: ele se configura sozinho, e o prompt não contém token nem chave. <strong>Set up by hand</strong> mostra a configuração MCP manual.</li>
+</ol>
+<p>Só agentes rodando no próprio PC conseguem se conectar.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Substituir Phone Link, KDE Connect e LocalSend por um app só.</li>
+<li>Responder WhatsApp e SMS e atender chamadas sem tirar o celular do bolso.</li>
+<li>Usar o celular como webcam ou microfone em reuniões e no OBS.</li>
+<li>Deixar um agente de IA ler notificações e mandar arquivos para o celular, com confirmação.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Projeto jovem:</strong> versão 0.1.x, com poucos meses de vida. O Mac está em prévia, e a webcam ainda não funciona nele.</li>
+<li><strong>Instaladores não assinados:</strong> baixe só da página oficial de Releases. Existem forks e espelhos com o mesmo nome no GitHub.</li>
+<li><strong>Agentes de IA:</strong>
+<ul>
+<li>Tudo o que um agente lê (mensagens, notificações, contatos) vai para o provedor de IA dele. Mensagens de clientes ou de terceiros entram na LGPD: use <strong>Read only</strong> e libere só o necessário.</li>
+<li>Enviar mensagem, ligar e apagar sempre abrem uma janela de confirmação, com <strong>Negar</strong> como padrão. Leia antes de permitir: mensagens podem trazer texto feito para enganar a IA.</li>
+</ul>
+</li>
+<li><strong>Internet:</strong> o app só sai da rede local para checar atualizações, enviar uma contagem anônima diária (as duas desligáveis), mandar relatórios de erro que você escolher e, se você ativar, usar o relay criptografado de &quot;conexão por dados móveis&quot;.</li>
+<li>O ditado por voz usa o reconhecimento do próprio celular, que pode enviar o áudio ao provedor dele.</li>
+<li>No Linux, as chaves de pareamento por enquanto são protegidas só por permissões de arquivo.</li>
+<li>Relacionados no catálogo:
+<ul>
+<li><a href="scrcpy.html">scrcpy</a> só espelha e controla o Android, sem app no celular.</li>
+<li><a href="twindesk.html">TwinDesk</a> tem proposta parecida e também une vários computadores.</li>
+<li><a href="phonebox.html">Phonebox</a> transforma um celular antigo em painel de mesa para o PC.</li>
+</ul>
+</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/thtbee/nectarlink">README do projeto</a></li>
+<li><a href="https://github.com/thtbee/nectarlink/releases/latest">Releases (downloads)</a></li>
+<li><a href="https://github.com/thtbee/nectarlink/blob/main/docs/guide/README.md">Guia do usuário</a></li>
+<li><a href="https://github.com/thtbee/nectarlink/blob/main/docs/guide/ai-agents.md">Agentes de IA</a></li>
+<li><a href="https://github.com/thtbee/nectarlink/blob/main/docs/guide/troubleshooting.md">Solução de problemas</a></li>
+<li><a href="https://github.com/thtbee/nectarlink/blob/main/docs/guide/privacy-and-security.md">Privacidade e segurança</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

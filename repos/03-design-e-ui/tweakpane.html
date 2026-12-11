@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tweakpane · Repositórios favoritos</title>
+<meta name="description" content="Painel compacto em JavaScript, sem dependências, para ajustar parâmetros ao vivo (números, cores, pontos 2D/3D) e monitorar valores; muito usado em creative coding, three.js e animação. Sucessor do dat.GUI.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#03-design-e-ui"><span aria-hidden="true">🎨</span> Design e UI</a>
+    </nav>
+    <h1>Tweakpane</h1>
+    <p class="lead">Painel compacto em JavaScript, sem dependências, para ajustar parâmetros ao vivo (números, cores, pontos 2D/3D) e monitorar valores; muito usado em creative coding, three.js e animação. Sucessor do dat.GUI.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/cocopon/tweakpane">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">cocopon/tweakpane</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/cocopon/tweakpane">cocopon/tweakpane</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://tweakpane.github.io/docs/">Documentação</a> · <a href="https://www.figma.com/community/file/1324202557355874089">Design Kit no Figma</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~4,9k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Tweakpane é uma biblioteca de painel para afinar parâmetros enquanto a página roda: você liga propriedades de um objeto a controles (slider, seletor de cor, checkbox, ponto 2D/3D) e vê o efeito na hora. Também mostra valores só para leitura, como gráficos de FPS ou de uma variável.</p>
+<p>Foi inspirado no <a href="https://github.com/dataarts/dat.gui">dat.GUI</a> e tem um guia de migração para quem vem dele. O design é limpo, não tem dependências e aceita plugins e temas. É uma ferramenta de desenvolvimento: serve para achar o valor certo de uma animação, shader ou cena e depois fixar no código.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Bindings de entrada:</strong> número, texto, booleano, cor e pontos 2D/3D/4D.</li>
+<li><strong>Bindings de leitura (monitor):</strong> número, texto e booleano.</li>
+<li><strong>Componentes de UI:</strong> pastas, abas, botões e separadores.</li>
+<li><strong>Temas</strong> personalizáveis e <strong>plugins</strong> (com Design Kit no Figma para criar os seus).</li>
+<li>Suporte a celular, tipos TypeScript e <strong>importação/exportação em JSON</strong> dos valores.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Navegador moderno. A versão 4 é só ES modules; para CommonJS, use a 3.x.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Pelo npm (da <a href="https://tweakpane.github.io/docs/getting-started/">documentação</a>):</p>
+<pre><code class="language-bash">npm install --save tweakpane
+npm install --save-dev @tweakpane/core   # tipos para desenvolver em TypeScript
+</code></pre>
+<p>Ou direto do CDN numa página:</p>
+<pre><code class="language-html">&lt;script type=&quot;module&quot;&gt;
+  import {Pane} from 'https://cdn.jsdelivr.net/npm/tweakpane@4.0.5/dist/tweakpane.min.js';
+  // ...
+&lt;/script&gt;
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-js">import {Pane} from 'tweakpane';
+
+const pane = new Pane();   // cria o painel; depois adicione bindings, pastas e botões
+</code></pre>
+<p>Os bindings, pastas e botões estão na documentação (<a href="https://tweakpane.github.io/docs/input-bindings/">Input bindings</a>, <a href="https://tweakpane.github.io/docs/ui-components/">UI components</a>).</p>
+<p>Exemplo de prompt para um agente: &quot;Adicione um painel Tweakpane para ajustar a velocidade, a cor e o tamanho das partículas desta cena three.js, e um botão para exportar os valores em JSON.&quot;</p>
+<p>Para compilar e ver a documentação localmente a partir do código:</p>
+<pre><code class="language-bash">npm ci
+npm run setup
+cd packages/tweakpane
+npm start   # abre a documentação em http://localhost:8080/
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Ajustar ao vivo valores de animações, shaders e cenas 3D enquanto desenvolve.</li>
+<li>Protótipos de creative coding e demos interativas com controles.</li>
+<li>Junto com <a href="three-quarks.html">three.quarks</a>, <a href="react-postprocessing.html">react-postprocessing</a> ou <a href="gsap.html">GSAP</a> para afinar parâmetros antes de fixar no código.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>Do jeito que vem, é ferramenta de desenvolvimento; lembre de remover ou esconder o painel em produção.</li>
+<li>A versão 4 mudou para ES modules; projetos CommonJS precisam da 3.x.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://tweakpane.github.io/docs/">Documentação</a></li>
+<li><a href="https://tweakpane.github.io/docs/getting-started/">Getting Started</a></li>
+<li><a href="https://tweakpane.github.io/docs/plugins/">Plugins</a></li>
+<li><a href="https://tweakpane.github.io/docs/migration/#datgui">Migração do dat.GUI</a></li>
+<li><a href="https://www.figma.com/community/file/1324202557355874089">Design Kit (Figma)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#03-design-e-ui">Design e UI</a></h2>
+    <ul>
+<li><a href="../../repos/03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a></li>
+<li><a href="../../repos/03-design-e-ui/anatomy.html">Anatomy</a></li>
+<li><a href="../../repos/03-design-e-ui/awesome-design-md.html">Awesome DESIGN.md</a></li>
+<li><a href="../../repos/03-design-e-ui/emil-kowalski-skills.html">Emil Kowalski Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/gsap.html">GSAP</a></li>
+<li><a href="../../repos/03-design-e-ui/hallmark.html">Hallmark</a></li>
+<li><a href="../../repos/03-design-e-ui/imagegen-skills.html">Imagegen Skills (Image to Code)</a></li>
+<li><a href="../../repos/03-design-e-ui/impeccable.html">Impeccable</a></li>
+<li><a href="../../repos/03-design-e-ui/interface-skills.html">Interface Skills (jakubkrehel/skills)</a></li>
+<li><a href="../../repos/03-design-e-ui/lottie-web.html">Lottie (lottie-web)</a></li>
+<li><a href="../../repos/03-design-e-ui/magic-mcp.html">Magic MCP (agora 21st MCP)</a></li>
+<li><a href="../../repos/03-design-e-ui/motion.html">Motion</a></li>
+<li><a href="../../repos/03-design-e-ui/react-postprocessing.html">react-postprocessing</a></li>
+<li><a href="../../repos/03-design-e-ui/stitch-skills.html">Stitch Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/svg-js.html">SVG.js</a></li>
+<li><a href="../../repos/03-design-e-ui/taste-skill.html">Taste Skill</a></li>
+<li><a href="../../repos/03-design-e-ui/theatre-js.html">Theatre.js</a></li>
+<li><a href="../../repos/03-design-e-ui/three-quarks.html">three.quarks</a></li>
+<li><a href="../../repos/03-design-e-ui/ui-ux-pro-max-skill.html">UI UX Pro Max</a></li>
+<li><a href="../../repos/03-design-e-ui/unslop.html">Unslop</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

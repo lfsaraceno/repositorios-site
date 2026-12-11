@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordly · Repositórios favoritos</title>
+<meta name="description" content="Gravador e editor de tela gratuito para vídeos de demonstração e tutoriais: zoom automático onde o mouse age, cursor suavizado, bolha de webcam, fundos estilizados e linha do tempo, exportando MP4 ou GIF. Para Windows, macOS e Linux.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Recordly</h1>
+    <p class="lead">Gravador e editor de tela gratuito para vídeos de demonstração e tutoriais: zoom automático onde o mouse age, cursor suavizado, bolha de webcam, fundos estilizados e linha do tempo, exportando MP4 ou GIF. Para Windows, macOS e Linux.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/webadderallorg/Recordly">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">webadderallorg/Recordly</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/webadderallorg/Recordly">webadderallorg/Recordly</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://recordly.dev">recordly.dev</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (Electron e PixiJS)</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0 (os binários oficiais trazem termos próprios em <code>licenses/LICENSE.md</code>)</dd></div>
+<div><dt>Estrelas</dt><dd>~38k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Recordly é um app de desktop que grava a tela e já edita o vídeo com efeitos de apresentação. Em vez de mandar a gravação bruta para um motion designer só para pôr zoom, cursor bonito e fundo, você faz tudo no mesmo programa, de graça.</p>
+<p>Começou como fork do <a href="https://github.com/siddharthvaddem/openscreen">OpenScreen</a>, mas mais de 80% do código já mudou.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Gravação:</strong>
+<ul>
+<li>grava a tela inteira ou uma janela, com microfone e áudio do sistema;</li>
+<li>durante a gravação, <code>Ctrl+Alt+Z</code> marca um zoom no ponteiro (<code>Cmd+Option+Z</code> no macOS).</li>
+</ul>
+</li>
+<li><strong>Linha do tempo:</strong>
+<ul>
+<li>cortes, zooms manuais e sugeridos pelo movimento do cursor;</li>
+<li>trechos acelerados ou lentos;</li>
+<li>anotações de texto, imagem e formas;</li>
+<li>faixas de áudio extras e recorte do quadro.</li>
+</ul>
+</li>
+<li><strong>Cursor:</strong> tamanho, suavização, motion blur, &quot;quique&quot; no clique e modo loop para GIFs.</li>
+<li><strong>Webcam:</strong> bolha sobreposta com posição, tamanho, espelhamento, bordas arredondadas, sombra e escala que acompanha o zoom.</li>
+<li><strong>Moldura:</strong> papéis de parede, cores, gradientes, desfoque, margens, cantos arredondados, sombras e proporções prontas.</li>
+<li><strong>Exportação:</strong> MP4 ou GIF, com qualidade, taxa de quadros, loop e tamanho ajustáveis.</li>
+<li><strong>Projetos:</strong> salva e reabre projetos <code>.recordly</code> com o estado da edição.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Versão mínima</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>10 20H1 (build 19041)</td>
+<td>Necessária para a captura nativa (WGC) e para esconder o cursor real</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>14 (Sonoma)</td>
+<td>Necessária para capturar áudio e microfone</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Distros modernas</td>
+<td>Áudio do sistema geralmente exige PipeWire</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="instalacao">Instalação</h2>
+<p>Baixe da <a href="https://github.com/webadderallorg/Recordly/releases">página de releases</a>. A versão estável é a <strong>v1.4.0</strong> (set/2026). A 2.0 está em beta (<code>v2.0.0-beta.3</code>, dez/2026).</p>
+<p><strong>Windows:</strong> instalador <code>Recordly-windows-x64.exe</code>. Se a release trouxer <code>Recordly-windows-x64.zip</code>, extraia o arquivo inteiro e abra o <code>Recordly.exe</code> da pasta.</p>
+<p><strong>macOS:</strong> <code>Recordly-arm64.dmg</code> (Apple Silicon) ou <code>Recordly-x64.dmg</code> (Intel).</p>
+<p><strong>Linux:</strong> AppImage, ou pelo AUR no Arch e Manjaro:</p>
+<pre><code class="language-sh">chmod +x ./Recordly-linux-x64.AppImage
+./Recordly-linux-x64.AppImage
+
+yay -S recordly-bin   # Arch/Manjaro
+</code></pre>
+<p>A release traz <code>SHA256SUMS.txt</code> para conferir os arquivos.</p>
+<p><strong>Pelo código</strong> (Windows precisa do Visual Studio 2022 ou Build Tools com C++ e CMake):</p>
+<pre><code class="language-sh">git clone https://github.com/webadderallorg/Recordly.git
+cd Recordly
+npm install
+npm run dev          # roda em modo de desenvolvimento
+npm run build:win    # gera o pacote para Windows (há build:mac e build:linux)
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ol>
+<li>Abra o Recordly e escolha a tela ou a janela.</li>
+<li>Escolha microfone e áudio do sistema e comece a gravar.</li>
+<li>Ao parar, o editor abre sozinho.</li>
+<li>Adicione cortes, zooms, velocidade, anotações, webcam e a moldura.</li>
+<li>Exporte em MP4 ou GIF.</li>
+</ol>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos de demonstração de produto, tutoriais e onboarding de SaaS.</li>
+<li>GIFs curtos para landing pages, documentação e redes sociais.</li>
+<li>Para gravação com link compartilhável na hora, no estilo Loom, veja o <a href="cap.html">Cap</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Linux:</strong> o cursor real não pode ser escondido, então o vídeo pode mostrar dois cursores (o real e o estilizado).</li>
+<li><strong>Windows antes do build 19041:</strong> a gravação cai num modo alternativo e o cursor real pode aparecer.</li>
+<li><strong>Ubuntu 24.04+:</strong> o AppImage pode fechar com erro de sandbox (<code>setuid_sandbox_host.cc</code>). O README explica a opção <code>--no-sandbox</code>, mas avisa que ela reduz o isolamento e só deve ser usada como paliativo, com um build confiável das releases.</li>
+<li><strong>Licença AGPL-3.0:</strong> modificar e oferecer como serviço online exige publicar o código.</li>
+<li>Gravações de tela podem mostrar dados de clientes; use contas de teste ou dados anonimizados (LGPD).</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://recordly.dev">Site oficial</a></li>
+<li><a href="https://github.com/webadderallorg/Recordly/releases">Releases</a></li>
+<li><a href="https://github.com/webadderallorg/Recordly/issues">Issues</a></li>
+<li><a href="https://aur.archlinux.org/packages/recordly-bin">Pacote no AUR</a></li>
+<li><a href="https://github.com/siddharthvaddem/openscreen">OpenScreen (projeto de origem)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

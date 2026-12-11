@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhisperX · Repositórios favoritos</title>
+<meta name="description" content="Transcrição de fala rápida (até 70x tempo real) baseada no Whisper, com timestamps precisos por palavra via alinhamento fonético (wav2vec2) e identificação de quem está falando (diarização com pyannote). CLI e biblioteca Python.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>WhisperX</h1>
+    <p class="lead">Transcrição de fala rápida (até 70x tempo real) baseada no Whisper, com timestamps precisos por palavra via alinhamento fonético (wav2vec2) e identificação de quem está falando (diarização com pyannote). CLI e biblioteca Python.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/m-bain/whisperX">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">m-bain/whisperX</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/m-bain/whisperX">m-bain/whisperX</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/m-bain/whisperX#readme">README</a> · <a href="https://arxiv.org/abs/2303.00747">Artigo</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>BSD-2-Clause (modelo de diarização em CC-BY-4.0)</dd></div>
+<div><dt>Estrelas</dt><dd>~27k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O <a href="whisper.html">Whisper</a> da OpenAI transcreve muito bem, mas os timestamps são por frase, não por palavra, e podem errar vários segundos; ele também não processa em lote. O WhisperX resolve isso: transcreve em lote com o backend faster-whisper (até 70x tempo real com o large-v2) e depois <strong>alinha cada palavra</strong> ao áudio com um modelo fonético (wav2vec2), gerando tempos precisos palavra a palavra.</p>
+<p>Antes de transcrever, um detector de voz (VAD) corta os trechos com fala, o que reduz alucinações e permite o lote sem perder qualidade. Opcionalmente, a diarização do pyannote marca <strong>qual falante</strong> disse cada trecho. Em 2026 ganhou o lote com contexto (<code>--interleaved_context</code>), que melhora pontuação e nomes próprios em áudios longos.</p>
+<p>O projeto saiu de uma pesquisa da Universidade de Oxford (INTERSPEECH 2023) e ficou em 1º lugar no desafio de transcrição Ego4d.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Transcrição em lote</strong> com faster-whisper: até 70x tempo real; large-v2 com menos de 8 GB de GPU (<code>beam_size=5</code>).</li>
+<li><strong>Timestamps por palavra</strong> via alinhamento forçado com wav2vec2.</li>
+<li><strong>Diarização</strong> (rótulos de falante) com pyannote-audio, com mínimo e máximo de falantes.</li>
+<li><strong>VAD</strong> antes da transcrição: menos alucinação e lote sem piora na taxa de erro.</li>
+<li><strong>Contexto entre segmentos</strong> (<code>--interleaved_context</code>) para áudio longo.</li>
+<li><strong>Vários idiomas:</strong> modelos de alinhamento padrão para en, fr, de, es e it via torchaudio e muitos outros via Hugging Face.</li>
+<li>Legendas <code>.srt</code> com destaque de palavras (<code>--highlight_words True</code>).</li>
+<li>Alinhamento acelerado de 30x a 100x com Numba (opcional).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Python e <strong>ffmpeg</strong> (o README remete às instruções de setup do Whisper da OpenAI, que podem pedir também Rust).</li>
+<li>Para GPU: <strong>CUDA toolkit 12.8</strong> instalado antes do WhisperX (Linux ou Windows). Sem GPU, roda na CPU com <code>--compute_type int8</code>.</li>
+<li>Para diarização: <strong>token de leitura do Hugging Face</strong> e aceite dos termos do modelo <a href="https://huggingface.co/pyannote/speaker-diarization-community-1">speaker-diarization-community-1</a>.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">pip install whisperx                 # recomendado (PyPI)
+uvx whisperx                         # ou via uvx
+pip install &quot;whisperx[fast]&quot;         # opcional: alinhamento acelerado com Numba
+</code></pre>
+<p>Do GitHub ou para desenvolver:</p>
+<pre><code class="language-bash">uvx git+https://github.com/m-bain/whisperX.git
+git clone https://github.com/m-bain/whisperX.git
+cd whisperX
+uv sync --all-extras --dev
+</code></pre>
+<p><strong>Windows:</strong> instale o CUDA toolkit 12.8 pelo <a href="https://developer.nvidia.com/cuda-12-8-1-download-archive">download da NVIDIA</a> antes do WhisperX se for usar GPU.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash"># transcreve com os parâmetros padrão
+whisperx path/to/audio.wav
+
+# modelo maior e alinhamento grande, para timestamps mais precisos
+whisperx path/to/audio.wav --model large-v2 --align_model WAV2VEC2_ASR_LARGE_LV60K_960H --batch_size 4
+
+# com rótulos de falante e palavras destacadas no .srt (exige --hf_token)
+whisperx path/to/audio.wav --model large-v2 --diarize --highlight_words True
+
+# na CPU (inclusive no Mac)
+whisperx path/to/audio.wav --compute_type int8 --device cpu
+
+# contexto entre segmentos, melhor em áudio longo
+whisperx path/to/audio.wav --model large-v2 --interleaved_context
+
+# outro idioma: informe o código e use o modelo large
+whisperx --model large-v2 --language de path/to/audio.wav
+</code></pre>
+<p>Para pouca memória de GPU: <code>--batch_size 4</code>, <code>--model base</code> ou <code>--compute_type int8</code> (os dois últimos podem reduzir a qualidade).</p>
+<p>Em Python, o fluxo é: <code>whisperx.load_model(...)</code> e <code>model.transcribe(...)</code>, depois <code>whisperx.load_align_model(...)</code> e <code>whisperx.align(...)</code>, e por fim <code>DiarizationPipeline</code> e <code>whisperx.assign_word_speakers(...)</code> (exemplo completo no README).</p>
+<p>Exemplo de prompt para um agente: &quot;Transcreva entrevista.mp3 com WhisperX em português, com dois falantes, e gere um .srt com timestamps por palavra para as legendas do vídeo.&quot;</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Legendas palavra a palavra para vídeos curtos (estilo karaokê) e sincronia de animação com a fala.</li>
+<li>Transcrever reuniões, entrevistas e podcasts identificando quem falou.</li>
+<li>Pipelines de transcrição em lote com GPU.</li>
+</ul>
+<p>Para só transcrever sem tempos por palavra, o <a href="whisper.html">Whisper</a> original basta. Para sincronizar com música em vez de fala, veja <a href="librosa.html">librosa</a>.</p>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Diarização</strong> exige conta e token do Hugging Face e aceite dos termos do modelo do pyannote (CC-BY-4.0). O próprio README diz que a diarização &quot;está longe de perfeita&quot;.</li>
+<li>Palavras sem caracteres no dicionário do modelo de alinhamento (como &quot;2014.&quot; ou &quot;£13.60&quot;) ficam sem tempo.</li>
+<li>Fala sobreposta não é bem tratada. Cada idioma precisa de um modelo wav2vec2 próprio; confira a lista em <code>alignment.py</code>.</li>
+<li><strong>Dados pessoais (LGPD):</strong> áudios de reuniões e entrevistas, e a identificação de falantes, envolvem dados pessoais e possivelmente biométricos (voz).</li>
+<li>O README abre com um patrocínio (Recall.ai, API de transcrição paga), que não faz parte do projeto.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/m-bain/whisperX#readme">README</a></li>
+<li><a href="https://github.com/m-bain/whisperX/blob/main/EXAMPLES.md">Exemplos em outros idiomas</a></li>
+<li><a href="https://arxiv.org/abs/2303.00747">Artigo (INTERSPEECH 2023)</a></li>
+<li><a href="https://replicate.com/victor-upmeet/whisperx">Demos no Replicate</a></li>
+<li><a href="https://huggingface.co/pyannote/speaker-diarization-community-1">Modelo de diarização (pyannote)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

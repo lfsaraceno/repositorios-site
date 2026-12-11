@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Motion Design Styles (mg-styles-15) · Repositórios favoritos</title>
+<meta name="description" content="15 filmes de motion design de 10 segundos, um por estilo (frame a frame, isométrico, flat, 3D, HUD, synthwave, pixel art e outros), todos feitos pelo Claude escrevendo código, com o prompt completo, as notas de estilo e o código-fonte de cada um.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>15 Motion Design Styles (mg-styles-15)</h1>
+    <p class="lead">15 filmes de motion design de 10 segundos, um por estilo (frame a frame, isométrico, flat, 3D, HUD, synthwave, pixel art e outros), todos feitos pelo Claude escrevendo código, com o prompt completo, as notas de estilo e o código-fonte de cada um.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Vincentwei1021/mg-styles-15">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Vincentwei1021/mg-styles-15</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Vincentwei1021/mg-styles-15">Vincentwei1021/mg-styles-15</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://vincentwei1021.github.io/mg-styles-15/">Vitrine com os 15 filmes</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python + JavaScript (SVG, Canvas, WebGL, Three.js)</dd></div>
+<div><dt>Licença</dt><dd>MIT (arquivos de terceiros com licenças próprias)</dd></div>
+<div><dt>Estrelas</dt><dd>~4,7k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>É uma coleção de referência, não uma skill instalável. Cada um dos 15 filmes foi feito pelo Claude Opus 5.5 escrevendo código a partir de um único prompt: imagem, animação, música e efeitos sonoros. Não há geração de imagem nem de vídeo: a imagem é SVG, Canvas, WebGL e Three.js (Blender no filme 3D), e a trilha é sintetizada por um <code>audio.py</code> com 103 amostras de instrumentos.</p>
+<p>Cada filme é uma página web que desenha o quadro de qualquer instante (<code>window.renderAt(t)</code>). Um renderizador captura cada quadro no Chrome headless e o ffmpeg junta imagem e som num MP4 de 10 segundos exatos. Cada filme passou por duas rodadas de revisão com uma segunda IA usando uma rubrica; as notas finais ficaram entre 7,57 e 8,21.</p>
+<p>O repositório publica tudo: o filme, as notas do estilo, o prompt completo e o código. A ideia é assistir, copiar o prompt e fazer o seu filme.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>15 estilos:</strong> Frame-by-Frame / Line Boil, Isométrico 2.5D, Flat Vector, Line Art, 3D Render (look C4D/Blender), Shape Morph, Sticker Explainer, Cyberpunk HUD / FUI, Colagem, Aurora e Glassmorphism, Bauhaus geométrico, Synthwave / VHS 80s, Pixel Art, Liquid Motion e legendas de programa de variedades (9:16).</li>
+<li><strong>Prompt completo por estilo</strong> em <code>prompts/</code> (prompts em inglês; instruções e notas de estilo em chinês).</li>
+<li><strong>Código de cada filme</strong> em <code>demos/&lt;nome&gt;/</code>: <code>index.html</code> e JS, <code>audio.py</code>, <code>cues.json</code> (folha de tempos) e scripts dos próprios assets.</li>
+<li><strong>Renderizador reutilizável</strong> <code>harness/render.mjs</code> e prévia com scrub em <code>harness/preview.html</code>.</li>
+<li><strong>mgaudio</strong> (<code>lib/audio/</code>): toolkit que sintetiza música e efeitos, com as amostras usadas.</li>
+<li><strong><code>rubric.md</code></strong> (prompt de revisão por uma segunda IA) e <strong><code>template.md</code></strong> (modelo para escrever um estilo novo).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Node.js 22.12+</strong> e <strong>Google Chrome</strong> (fora do macOS, informe o caminho em <code>MG_CHROME=&lt;caminho&gt;</code>).</li>
+<li><strong>ffmpeg</strong>.</li>
+<li><strong>Python 3.11+</strong> para as trilhas (<code>pip install -r requirements.txt</code>).</li>
+<li><strong>Blender</strong> só para o filme 3D.</li>
+<li>As fontes não estão no repositório; a lista está em <code>assets/fonts/README.md</code>.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Não há instalação como skill. Para rodar o código:</p>
+<pre><code class="language-bash"># na raiz do repositório
+npm install
+pip install -r requirements.txt
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<h3 id="fazer-um-filme-a-partir-de-um-prompt">Fazer um filme a partir de um prompt</h3>
+<ol>
+<li>Abra o Claude Code (ou outro agente que escreve código e roda comandos) numa pasta vazia, com Node, Chrome e ffmpeg instalados.</li>
+<li>Abra um arquivo de <code>prompts/</code> e envie o bloco do prompt inteiro.</li>
+<li>Para personalizar, troque só a seção <code>Creative seed</code> (história, marca, texto, cores) ou mude <code>Output</code> para vertical 1080×1920. Mantenha <code>Signature features</code>: é o que torna o estilo reconhecível.</li>
+<li>Para melhorar, peça a uma segunda IA que revise o filme com o <code>rubric.md</code> e cole a revisão de volta.</li>
+<li>Para criar um estilo novo, preencha as quatro seções do <code>template.md</code>.</li>
+</ol>
+<p>Para poupar trabalho, aponte o agente para <code>harness/render.mjs</code> (render) e <code>lib/audio</code> (trilha).</p>
+<h3 id="rodar-um-filme-do-repositorio">Rodar um filme do repositório</h3>
+<pre><code class="language-bash">python3 demos/01-flat-vector/audio.py          # gera a trilha em demos/01-flat-vector/out/audio.wav
+node harness/render.mjs demos/01-flat-vector   # renderiza os quadros em demos/01-flat-vector/out/video.mp4
+python3 -m http.server 8000                    # prévia: http://localhost:8000/harness/preview.html?demo=01-flat-vector
+</code></pre>
+<p>Sirva sempre a partir da raiz: os caminhos dentro dos filmes (<code>/assets/...</code>, <code>/node_modules/...</code>) são relativos a ela.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Escolher um estilo visual para um vídeo de produto vendo o resultado pronto, e copiar o prompt.</li>
+<li>Aprender como montar vídeo 100 % em código (render determinístico por <code>renderAt(t)</code> + trilha sintetizada).</li>
+<li>Base de prompts para skills de motion como <a href="huashu-art-motion.html">Huashu Art Motion</a>, <a href="motion-design-skill.html">Motion Design Skill</a> ou <a href="cinetic.html">cinetic</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>O mesmo prompt gera um filme diferente a cada vez.</strong> Os originais passaram por várias iterações; uma rodada só raramente chega ao mesmo acabamento.</li>
+<li><strong>Fontes fora do repositório:</strong> sem elas, o navegador usa fontes do sistema e a tipografia muda.</li>
+<li>Use só assets licenciados para uso comercial (CC0, OFL etc.); os prompts já pedem isso.</li>
+<li>O repositório é grande: o site tem cerca de 575 MB, 420 MB deles em vídeo.</li>
+<li>Licença: código, prompts e filmes em MIT. Amostras, HDRI, texturas e fotos são CC0 ou domínio público; contornos de glifos seguem a SIL OFL.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://vincentwei1021.github.io/mg-styles-15/">Vitrine com os 15 filmes</a></li>
+<li><a href="https://github.com/Vincentwei1021/mg-styles-15#readme">README</a> · <a href="https://github.com/Vincentwei1021/mg-styles-15/blob/main/README.zh-CN.md">README em chinês</a></li>
+<li><a href="https://github.com/Vincentwei1021/mg-styles-15/tree/main/prompts">Prompts</a></li>
+<li><a href="https://github.com/Vincentwei1021/mg-styles-15/blob/main/rubric.md">Rubrica de revisão</a> · <a href="https://github.com/Vincentwei1021/mg-styles-15/blob/main/template.md">Template de estilo</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

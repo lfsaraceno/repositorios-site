@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG.js · Repositórios favoritos</title>
+<meta name="description" content="Biblioteca JavaScript leve e sem dependências para criar, manipular e animar SVG no navegador, com sintaxe encadeada e plugins para arrastar, filtros, formas e zoom.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#03-design-e-ui"><span aria-hidden="true">🎨</span> Design e UI</a>
+    </nav>
+    <h1>SVG.js</h1>
+    <p class="lead">Biblioteca JavaScript leve e sem dependências para criar, manipular e animar SVG no navegador, com sintaxe encadeada e plugins para arrastar, filtros, formas e zoom.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/svgdotjs/svg.js">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">svgdotjs/svg.js</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/svgdotjs/svg.js">svgdotjs/svg.js</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://svgjs.dev">svgjs.dev</a> · <a href="https://svgjs.dev/docs/3.0/">Documentação 3.x</a></dd></div>
+<div><dt>Linguagem</dt><dd>JavaScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~12k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O SVG.js desenha e anima SVG por código, sem precisar montar o XML na mão. Você cria uma área de desenho, adiciona formas e encadeia métodos para mudar cor, posição e tamanho, com ou sem animação.</p>
+<p>Não tem dependências. A versão no npm é a <strong>3.2.8</strong>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Criação de formas (retângulo, círculo, caminho, texto) e manipulação de atributos.</li>
+<li>Animação com <code>animate()</code> encadeado.</li>
+<li>Sem dependências.</li>
+<li>Plugins oficiais e da comunidade: <code>svg.draggable.js</code>, <code>svg.filter.js</code>, <code>svg.easing.js</code>, <code>svg.panzoom.js</code>, <code>svg.select.js</code>, <code>svg.shapes.js</code>, <code>svg.path.js</code>, <code>svg.topath.js</code>, <code>svg.topoly.js</code>, <code>svg.math.js</code>, <code>svg.colorat.js</code>, <code>ngx-svg</code> (Angular).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Um navegador; para usar com bundler, Node.js e npm ou Yarn.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-sh">npm install @svgdotjs/svg.js
+# ou
+yarn add @svgdotjs/svg.js
+</code></pre>
+<p>Também está nas CDNs <a href="https://cdnjs.com/libraries/svg.js">cdnjs</a>, <a href="https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js">jsDelivr</a> e <a href="https://unpkg.com/@svgdotjs/svg.js">unpkg</a>. Exemplo da documentação:</p>
+<pre><code class="language-html">&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@svgdotjs/svg.js@3.0/dist/svg.min.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplo mínimo da documentação:</p>
+<pre><code class="language-js">import { SVG } from '@svgdotjs/svg.js'
+
+var draw = SVG().addTo('body').size(300, 300)
+var rect = draw.rect(100, 100).attr({ fill: '#f06' })
+</code></pre>
+<p>Animação, como no exemplo do site:</p>
+<pre><code class="language-js">draw.rect(100, 100).animate().fill('#f03').move(100, 100)
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Gráficos, diagramas e ilustrações SVG gerados por código.</li>
+<li>Animações SVG simples em sites, sem biblioteca pesada.</li>
+<li>Interfaces com elementos SVG arrastáveis ou com zoom (via plugins).</li>
+<li>Para animação com editor visual, veja o <a href="theatre-js.html">Theatre.js</a>. Para animações vindas do After Effects, o <a href="lottie-web.html">lottie-web</a>. Para motion graphics em SVG sem código, o <a href="../10-midia-e-modelos-ia/friction.html">Friction</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>A documentação tem seletor de versão (2.7, 3.0, 3.1, 3.2). A 2.x é incompatível com a 3.x; confira a versão ao seguir exemplos antigos.</li>
+<li>No npm, o pacote atual é <code>@svgdotjs/svg.js</code>, não o antigo <code>svg.js</code>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://svgjs.dev">Site oficial</a></li>
+<li><a href="https://svgjs.dev/docs/3.0/">Documentação 3.x</a></li>
+<li><a href="https://www.npmjs.com/package/@svgdotjs/svg.js">Pacote no npm</a></li>
+<li><a href="https://github.com/svgdotjs/svg.js/releases">Releases</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#03-design-e-ui">Design e UI</a></h2>
+    <ul>
+<li><a href="../../repos/03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a></li>
+<li><a href="../../repos/03-design-e-ui/anatomy.html">Anatomy</a></li>
+<li><a href="../../repos/03-design-e-ui/awesome-design-md.html">Awesome DESIGN.md</a></li>
+<li><a href="../../repos/03-design-e-ui/emil-kowalski-skills.html">Emil Kowalski Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/gsap.html">GSAP</a></li>
+<li><a href="../../repos/03-design-e-ui/hallmark.html">Hallmark</a></li>
+<li><a href="../../repos/03-design-e-ui/imagegen-skills.html">Imagegen Skills (Image to Code)</a></li>
+<li><a href="../../repos/03-design-e-ui/impeccable.html">Impeccable</a></li>
+<li><a href="../../repos/03-design-e-ui/interface-skills.html">Interface Skills (jakubkrehel/skills)</a></li>
+<li><a href="../../repos/03-design-e-ui/lottie-web.html">Lottie (lottie-web)</a></li>
+<li><a href="../../repos/03-design-e-ui/magic-mcp.html">Magic MCP (agora 21st MCP)</a></li>
+<li><a href="../../repos/03-design-e-ui/motion.html">Motion</a></li>
+<li><a href="../../repos/03-design-e-ui/react-postprocessing.html">react-postprocessing</a></li>
+<li><a href="../../repos/03-design-e-ui/stitch-skills.html">Stitch Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/taste-skill.html">Taste Skill</a></li>
+<li><a href="../../repos/03-design-e-ui/theatre-js.html">Theatre.js</a></li>
+<li><a href="../../repos/03-design-e-ui/three-quarks.html">three.quarks</a></li>
+<li><a href="../../repos/03-design-e-ui/tweakpane.html">Tweakpane</a></li>
+<li><a href="../../repos/03-design-e-ui/ui-ux-pro-max-skill.html">UI UX Pro Max</a></li>
+<li><a href="../../repos/03-design-e-ui/unslop.html">Unslop</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

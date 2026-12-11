@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theatre.js · Repositórios favoritos</title>
+<meta name="description" content="Biblioteca JavaScript de motion design para a web, com editor visual de linha do tempo no navegador: anima objetos 3D do three.js, HTML, SVG e qualquer variável JavaScript, por código ou visualmente.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#03-design-e-ui"><span aria-hidden="true">🎨</span> Design e UI</a>
+    </nav>
+    <h1>Theatre.js</h1>
+    <p class="lead">Biblioteca JavaScript de motion design para a web, com editor visual de linha do tempo no navegador: anima objetos 3D do three.js, HTML, SVG e qualquer variável JavaScript, por código ou visualmente.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/theatre-js/theatre">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">theatre-js/theatre</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/theatre-js/theatre">theatre-js/theatre</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://www.theatrejs.com">theatrejs.com</a> · <a href="https://www.theatrejs.com/docs">Documentação</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>Apache-2.0 (<code>@theatre/core</code>) e AGPL-3.0 (<code>@theatre/studio</code>)</dd></div>
+<div><dt>Estrelas</dt><dd>~13,3k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Theatre.js é uma biblioteca de animação para motion graphics detalhados na web. Ela tem duas partes:</p>
+<ul>
+<li><strong><code>@theatre/core</code>:</strong> toca as animações no seu site. É o que vai para produção.</li>
+<li><strong><code>@theatre/studio</code>:</strong> editor visual que aparece sobre a página durante o desenvolvimento. Nele você ajusta quadros-chave e curvas, como em um programa de animação.</li>
+</ul>
+<p>Você declara no código quais propriedades podem ser animadas. Depois, anima essas propriedades no editor.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Anima objetos 3D do three.js e de outras bibliotecas 3D.</li>
+<li>Anima HTML e SVG, com React ou outras bibliotecas.</li>
+<li>Microinterações e arte generativa interativa.</li>
+<li>Anima qualquer variável JavaScript.</li>
+<li>Integração com React Three Fiber (<code>@theatre/r3f</code>).</li>
+<li>Editor de linha do tempo e curvas no navegador.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Node.js e npm para usar os pacotes, ou só um navegador para a versão via CDN.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Pacotes no npm (versão <strong>0.7.2</strong>, a última publicada):</p>
+<pre><code class="language-sh">npm install @theatre/core @theatre/studio
+npm install @theatre/r3f        # opcional, para React Three Fiber
+</code></pre>
+<p>A documentação também ensina a usar sem npm, carregando o pacote <code>@theatre/browser-bundles</code> por CDN.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplo do guia de HTML/SVG da documentação:</p>
+<pre><code class="language-js">const project = core.getProject('HTML Animation Tutorial')
+const sheet = project.sheet('Sheet 1')
+const obj = sheet.object('Heading 1', {
+  y: 0,
+  opacity: core.types.number(1, { range: [0, 1] }),
+})
+
+studio.initialize() // abre o editor visual sobre a página
+</code></pre>
+<p>Em produção, carregue só o core e toque a sequência:</p>
+<pre><code class="language-js">project.ready.then(() =&gt; sheet.sequence.play({ iterationCount: Infinity, range: [0, 6] }))
+</code></pre>
+<p>Guias da documentação: <a href="https://www.theatrejs.com/docs">com React Three Fiber, com three.js e com HTML/SVG</a>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Animações 3D na web que precisam de ajuste fino visual, com three.js ou React Three Fiber.</li>
+<li>Páginas e microinterações com movimento coreografado.</li>
+<li>Combina com as <a href="../12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a>. Para animação em React sem editor, veja o <a href="motion.html">Motion</a>. Para animações exportadas do After Effects, o <a href="lottie-web.html">lottie-web</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Repositório parado desde ago/2024.</strong> O README diz que o desenvolvimento da 1.0 foi movido &quot;temporariamente&quot; para um repositório privado. O último pacote no npm é de mai/2024. Avalie o risco antes de usar em projeto novo.</li>
+<li><strong>Licença dupla:</strong> o studio é AGPL-3.0, mas só roda durante o desenvolvimento. O bundle final leva só o <code>@theatre/core</code>, que é Apache-2.0.</li>
+<li>Algumas páginas antigas da documentação retornam 404.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://www.theatrejs.com">Site oficial</a></li>
+<li><a href="https://www.theatrejs.com/docs">Documentação</a></li>
+<li><a href="https://www.theatrejs.com/docs/latest/getting-started/with-html-svg">Guia com HTML/SVG</a></li>
+<li><a href="https://www.youtube.com/channel/UCsp9XOCs8v2twyq5kMLzS2Q">Tutoriais em vídeo (YouTube)</a></li>
+<li><a href="https://github.com/theatre-js/theatre-docs/">Repositório da documentação</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#03-design-e-ui">Design e UI</a></h2>
+    <ul>
+<li><a href="../../repos/03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a></li>
+<li><a href="../../repos/03-design-e-ui/anatomy.html">Anatomy</a></li>
+<li><a href="../../repos/03-design-e-ui/awesome-design-md.html">Awesome DESIGN.md</a></li>
+<li><a href="../../repos/03-design-e-ui/emil-kowalski-skills.html">Emil Kowalski Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/gsap.html">GSAP</a></li>
+<li><a href="../../repos/03-design-e-ui/hallmark.html">Hallmark</a></li>
+<li><a href="../../repos/03-design-e-ui/imagegen-skills.html">Imagegen Skills (Image to Code)</a></li>
+<li><a href="../../repos/03-design-e-ui/impeccable.html">Impeccable</a></li>
+<li><a href="../../repos/03-design-e-ui/interface-skills.html">Interface Skills (jakubkrehel/skills)</a></li>
+<li><a href="../../repos/03-design-e-ui/lottie-web.html">Lottie (lottie-web)</a></li>
+<li><a href="../../repos/03-design-e-ui/magic-mcp.html">Magic MCP (agora 21st MCP)</a></li>
+<li><a href="../../repos/03-design-e-ui/motion.html">Motion</a></li>
+<li><a href="../../repos/03-design-e-ui/react-postprocessing.html">react-postprocessing</a></li>
+<li><a href="../../repos/03-design-e-ui/stitch-skills.html">Stitch Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/svg-js.html">SVG.js</a></li>
+<li><a href="../../repos/03-design-e-ui/taste-skill.html">Taste Skill</a></li>
+<li><a href="../../repos/03-design-e-ui/three-quarks.html">three.quarks</a></li>
+<li><a href="../../repos/03-design-e-ui/tweakpane.html">Tweakpane</a></li>
+<li><a href="../../repos/03-design-e-ui/ui-ux-pro-max-skill.html">UI UX Pro Max</a></li>
+<li><a href="../../repos/03-design-e-ui/unslop.html">Unslop</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

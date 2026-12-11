@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandDraw Skill · Repositórios favoritos</title>
+<meta name="description" content="Skill para agentes que gera vídeos de animação desenhada à mão (quadro branco, explicativos, educativos) a partir de um JSON: traços SVG e textos animados renderizados com Remotion em MP4, com narração opcional grátis via Edge TTS.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>HandDraw Skill</h1>
+    <p class="lead">Skill para agentes que gera vídeos de animação desenhada à mão (quadro branco, explicativos, educativos) a partir de um JSON: traços SVG e textos animados renderizados com Remotion em MP4, com narração opcional grátis via Edge TTS.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/ToBeWin/HandDraw-Skill">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">ToBeWin/HandDraw-Skill</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/ToBeWin/HandDraw-Skill">ToBeWin/HandDraw-Skill</a></dd></div>
+<div><dt>Site / Docs</dt><dd>— (documentação no README, no <code>SKILL.md</code> e em <code>references/</code>)</dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (Node.js) + Python para o áudio</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>35 (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O HandDraw é um motor de animação de quadro branco feito para ser usado por um agente de código. Em vez de gerar vídeo com modelo de IA, o agente escreve um projeto em uma <strong>DSL de animação em JSON</strong> (<code>project.json</code>), valida e renderiza. Os traços em SVG e os textos ganham animação pelo Remotion, e o resultado sai em MP4. O render é <strong>determinístico</strong>: o mesmo JSON gera sempre o mesmo vídeo.</p>
+<p>O fluxo do <code>SKILL.md</code> é: dividir o pedido em cenas curtas com uma ideia visual cada, montar o <code>project.json</code>, usar só SVGs locais de traço (nada de imagem raster nem text-to-video), validar, renderizar e conferir se o MP4 tem vídeo e, quando pedida, a faixa de áudio.</p>
+<p>Para vídeos curtos com histórias chinesas (provérbios, história, contos infantis) com capa, narração com várias vozes via Qwen3 local, legendas e trilha licenciada, o autor indica o projeto irmão <a href="https://github.com/ToBeWin/narrated-handdrawn-story-video">narrated-handdrawn-story-video</a>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>DSL em JSON:</strong> tempos em segundos, frames derivados do <code>fps</code>, cada objeto com animação explícita na timeline.</li>
+<li><strong>Animações da versão 1:</strong> <code>draw</code> (desenha o traço SVG), <code>write</code> (revela texto; não segue a ordem real dos traços da escrita), <code>move</code>, <code>rotate</code>, <code>scale</code>, <code>fade</code> e <code>highlight</code>.</li>
+<li><strong>Narração opcional</strong> com Edge TTS gratuito e mixagem com FFmpeg, sem chave de API nem conta.</li>
+<li><strong>CLI</strong> <code>scripts/handdraw.mjs</code> com <code>validate</code> e <code>render</code>, e checagem do ambiente.</li>
+<li><strong>Instaladores</strong> para OpenClaw e Hermes.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Node.js 20+.</li>
+<li>FFmpeg.</li>
+<li>Python 3 com <code>edge-tts</code> (só para narração) e acesso à internet para o Edge TTS.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">git clone https://github.com/ToBeWin/HandDraw-Skill.git
+cd HandDraw-Skill
+npm install
+npm run build
+node scripts/check-environment.mjs   # confere se falta alguma dependência
+</code></pre>
+<p>Narração (opcional), uma vez:</p>
+<pre><code class="language-bash">python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r packages/audio/requirements.txt
+</code></pre>
+<p>No Windows o executável do venv fica em <code>.venv\Scripts\</code> em vez de <code>.venv/bin/</code>.</p>
+<p>O README não traz instalação específica para o Claude Code: o <code>SKILL.md</code> está na raiz do repositório. Para outros agentes:</p>
+<pre><code class="language-bash">bash scripts/install-openclaw.sh      # OpenClaw
+bash scripts/install-hermes.sh        # Hermes (instala em ~/.hermes/skills/video/handdraw-skill)
+bash scripts/sync-agent-installs.sh   # atualiza as cópias instaladas depois de mudar o projeto
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">node scripts/handdraw.mjs validate examples/photosynthesis/project.json   # valida a DSL
+node scripts/handdraw.mjs render examples/photosynthesis/project.json --output out/photosynthesis.mp4 --assets examples/photosynthesis/assets   # renderiza o MP4
+</code></pre>
+<p>No Hermes, invoque com <code>/handdraw-skill</code> ou peça em linguagem natural um vídeo explicativo desenhado à mão. A skill é acionada por pedidos de vídeo desenhado à mão, animação de quadro branco, explicativo com SVG animado ou vídeo de animação programática.</p>
+<p>Regras da DSL:</p>
+<ul>
+<li>No máximo oito objetos por cena; cenas de 3 a 8 segundos.</li>
+<li>SVGs locais, orientados a path/line, numa pasta <code>assets/</code> ao lado do projeto; nada de URLs externas.</li>
+<li>Sem duração pedida, o alvo é 30 segundos.</li>
+</ul>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos explicativos curtos no estilo quadro branco (aula, processo, conceito) com resultado reproduzível.</li>
+<li>Quando você já tem ou consegue desenhar SVGs de traço e quer animá-los sem modelo de vídeo.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>Projeto pequeno (35 estrelas, versão 0.1.0) e sem commits desde 26/08/2026.</li>
+<li>O Edge TTS usa o serviço de voz online da Microsoft sem conta; é gratuito, mas não é uma API oficial com garantia de funcionamento ou de termos de uso.</li>
+<li>O <code>write</code> é uma revelação do texto, não uma simulação real de caligrafia.</li>
+<li>Alternativas no catálogo: o <a href="whiteboard-video-skill.html">Whiteboard Video</a> faz o mesmo tipo de vídeo com um marcador desenhando no ritmo da narração; o <a href="line-art-animation.html">Line Art Animation</a> anima traço de nanquim em SVG na web; o HandDraw usa as mesmas bases das <a href="remotion-skills.html">skills do Remotion</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/ToBeWin/HandDraw-Skill#readme">README</a></li>
+<li><a href="https://github.com/ToBeWin/HandDraw-Skill/blob/main/SKILL.md">SKILL.md</a></li>
+<li><a href="https://github.com/ToBeWin/HandDraw-Skill/blob/main/references/dsl.md">Referência da DSL</a></li>
+<li><a href="https://github.com/ToBeWin/HandDraw-Skill/blob/main/references/agent-installation.md">Instalação em outros agentes</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

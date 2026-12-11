@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>librosa · Repositórios favoritos</title>
+<meta name="description" content="Biblioteca Python de referência para análise de áudio e música: carrega áudio, detecta batidas e andamento, extrai espectrogramas, cromas e MFCCs. Base de sistemas de recuperação de informação musical (MIR).">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>librosa</h1>
+    <p class="lead">Biblioteca Python de referência para análise de áudio e música: carrega áudio, detecta batidas e andamento, extrai espectrogramas, cromas e MFCCs. Base de sistemas de recuperação de informação musical (MIR).</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/librosa/librosa">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">librosa/librosa</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/librosa/librosa">librosa/librosa</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://librosa.org/">librosa.org</a> · <a href="https://librosa.org/doc/">Documentação</a> · <a href="https://librosa.org/doc/latest/auto_tutorials">Tutoriais</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>ISC</dd></div>
+<div><dt>Estrelas</dt><dd>~9,8k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O librosa é a biblioteca Python mais usada para processamento de sinais de áudio e música. Traz os algoritmos básicos para construir sistemas de recuperação de informação musical (MIR): carregar e reamostrar áudio, calcular espectrogramas, detectar batidas e andamento, extrair características como croma e MFCC, separar componentes harmônicos e percussivos.</p>
+<p>Existe desde 2012, faz parte do ecossistema científico do Python e é citado em pesquisa acadêmica. Na prática de vídeo e motion design, serve para <strong>sincronizar animação com música</strong>: achar os tempos das batidas e usá-los como marcas de corte ou de movimento.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Carregamento de áudio em vários formatos, com reamostragem.</li>
+<li>Detecção de batidas e estimativa de andamento (BPM).</li>
+<li>Espectrogramas (STFT, mel, CQT), croma, MFCC e outras características.</li>
+<li>Detecção de onsets (início de notas e impactos).</li>
+<li>Separação harmônica/percussiva e efeitos como time-stretch e pitch-shift.</li>
+<li>Arquivos de exemplo embutidos (<code>librosa.example</code>) para testar.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Python 3 (versões suportadas na documentação).</li>
+<li>Dependências opcionais e configuração avançada no guia de instalação da documentação.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">pip install librosa                          # PyPI
+conda install -c conda-forge librosa         # Anaconda
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplo do tutorial da documentação: detectar as batidas de uma música.</p>
+<pre><code class="language-python">import librosa
+
+filename = librosa.example('nutcracker')                    # arquivo de exemplo
+y, sr = librosa.load(filename)                              # sinal e taxa de amostragem
+tempo, beat_frames = librosa.beat.beat_track(y=y, sr=sr)    # andamento e quadros das batidas
+beat_times = librosa.frames_to_time(beat_frames, sr=sr)     # batidas em segundos
+</code></pre>
+<pre><code class="language-python">librosa.cite()   # link DOI da versão em uso (0.10.2+)
+</code></pre>
+<p>Exemplo de prompt para um agente: &quot;Use librosa para achar os tempos das batidas de musica.mp3 e gere um JSON com os segundos, para sincronizar os cortes do vídeo Remotion.&quot;</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Sincronizar animações, cortes ou legendas com as batidas de uma trilha.</li>
+<li>Analisar músicas (andamento, tonalidade, energia) em projetos de dados ou MIR.</li>
+<li>Pré-processar áudio para modelos de aprendizado de máquina.</li>
+</ul>
+<p>Para transcrever fala, veja <a href="whisperx.html">WhisperX</a> ou <a href="whisper.html">Whisper</a>; para cortar e converter arquivos de áudio, o <a href="ffmpeg.html">FFmpeg</a>.</p>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>É biblioteca de análise, não editor de áudio: para gravar ou mixar, use outra ferramenta.</li>
+<li>Para trabalhos acadêmicos, o projeto pede citação da versão usada (DOI no Zenodo) e, para o design da biblioteca, do artigo da SciPy 2015.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://librosa.org/doc/">Documentação</a></li>
+<li><a href="https://librosa.org/doc/latest/auto_tutorials">Tutoriais</a></li>
+<li><a href="https://librosa.org/doc/latest/api">Referência da API</a></li>
+<li><a href="https://librosa.org/doc/latest/changelog.html">Changelog</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

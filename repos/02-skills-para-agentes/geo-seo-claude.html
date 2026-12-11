@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO-SEO Claude · Repositórios favoritos</title>
+<meta name="description" content="Skill para o Claude Code focada em GEO (otimização para buscas por IA como ChatGPT, Perplexity, Gemini e AI Overviews), com SEO tradicional como base: auditoria com 5 subagentes, nota de 0 a 100 e relatórios em PDF para clientes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>GEO-SEO Claude</h1>
+    <p class="lead">Skill para o Claude Code focada em GEO (otimização para buscas por IA como ChatGPT, Perplexity, Gemini e AI Overviews), com SEO tradicional como base: auditoria com 5 subagentes, nota de 0 a 100 e relatórios em PDF para clientes.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/zubair-trabzada/geo-seo-claude">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">zubair-trabzada/geo-seo-claude</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/zubair-trabzada/geo-seo-claude">zubair-trabzada/geo-seo-claude</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://www.skool.com/aiworkshop">skool.com/aiworkshop</a> (comunidade do autor)</dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~12k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O GEO-SEO Claude é um conjunto de skills para o Claude Code que audita sites pensando primeiro em GEO (Generative Engine Optimization): o quanto o conteúdo está pronto para ser citado por assistentes de IA. O SEO tradicional (técnico, conteúdo, schema) entra como base.</p>
+<p>O comando principal, <code>/geo audit</code>, busca a página inicial, detecta o tipo de negócio, lê o sitemap e dispara 5 subagentes em paralelo. Eles analisam visibilidade em IA, plataformas, SEO técnico, conteúdo (E-E-A-T) e schema. No fim sai uma nota GEO de 0 a 100 e um plano de ação priorizado.</p>
+<p>O projeto tem 13 sub-skills, incluindo um &quot;CRM leve&quot; para prospectar clientes, gerar propostas e acompanhar a evolução mês a mês. É voltado a agências e consultores que vendem serviço de GEO.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Nota de citabilidade: avalia blocos de texto pela chance de serem citados por IA.</li>
+<li>Checagem do <code>robots.txt</code> para mais de 14 robôs de IA (GPTBot, ClaudeBot, PerplexityBot etc.).</li>
+<li>Varredura de menções à marca em YouTube, Reddit, Wikipedia, LinkedIn e outras plataformas.</li>
+<li>Análise e geração de <code>llms.txt</code>.</li>
+<li>Recomendações por plataforma (ChatGPT, Perplexity, Google AI Overviews).</li>
+<li>Modelos de JSON-LD (organização, negócio local, artigo, SaaS, produto, site).</li>
+<li>Relatórios em Markdown ou PDF com gráficos, prontos para entregar ao cliente.</li>
+<li>Pipeline de prospects, propostas automáticas e relatórios mensais de evolução.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Claude Code.</li>
+<li>Python 3.10+ e Git.</li>
+<li>Opcional: <a href="https://docs.astral.sh/uv/">uv</a>, que deixa a instalação das dependências mais rápida.</li>
+<li>Opcional: Playwright, para capturas de tela.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="linux-macos">Linux/macOS</h3>
+<pre><code class="language-bash">git clone https://github.com/zubair-trabzada/geo-seo-claude.git
+cd geo-seo-claude
+./install.sh
+</code></pre>
+<p>O README também oferece a instalação em uma linha com <code>curl ... | bash</code>. Prefira o <code>git clone</code>, que deixa você ler o script antes de rodar.</p>
+<h3 id="windows">Windows</h3>
+<p>Use o <strong>Git Bash</strong> (vem com o <a href="https://git-scm.com/downloads">Git for Windows</a>). O README avisa para não usar PowerShell nem o Prompt de Comando.</p>
+<pre><code class="language-bash">git clone https://github.com/zubair-trabzada/geo-seo-claude.git
+cd geo-seo-claude
+./install-win.sh
+</code></pre>
+<p>As dependências Python ficam num ambiente isolado em <code>~/.claude/skills/geo/.venv/</code>. O Python do sistema não é alterado.</p>
+<h3 id="desinstalar">Desinstalar</h3>
+<pre><code class="language-bash">./uninstall.sh
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No Claude Code:</p>
+<pre><code class="language-text">/geo audit &lt;url&gt;         # auditoria completa GEO + SEO com subagentes paralelos
+/geo quick &lt;url&gt;         # retrato rápido de visibilidade em IA (60 segundos)
+/geo citability &lt;url&gt;    # nota de prontidão para citação por IA
+/geo crawlers &lt;url&gt;      # acesso dos robôs de IA (robots.txt)
+/geo llmstxt &lt;url&gt;       # analisa ou gera llms.txt
+/geo brands &lt;url&gt;        # menções à marca em plataformas citadas por IA
+/geo platforms &lt;url&gt;     # otimização por plataforma
+/geo schema &lt;url&gt;        # análise e geração de dados estruturados
+/geo technical &lt;url&gt;     # auditoria de SEO técnico
+/geo content &lt;url&gt;       # qualidade de conteúdo e E-E-A-T
+/geo report &lt;url&gt;        # relatório para cliente em Markdown
+/geo report-pdf          # relatório em PDF com gráficos
+</code></pre>
+<p>Também há <code>/geo prospect</code>, <code>/geo proposal</code> e <code>/geo compare</code> para a parte comercial.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Medir se um site aparece (ou pode aparecer) em respostas de ChatGPT, Perplexity e AI Overviews.</li>
+<li>Gerar <code>llms.txt</code>, ajustar <code>robots.txt</code> para robôs de IA e completar schema.</li>
+<li>Montar um serviço de GEO para clientes, com relatório e proposta.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Dados de prospects:</strong> <code>/geo prospect</code>, <code>/geo proposal</code> e <code>/geo compare</code> guardam dados de clientes em <code>~/.geo-prospects/</code>. O desinstalador não apaga essa pasta. Se ela tiver dados de pessoas, a LGPD se aplica.</li>
+<li>O README traz números de mercado (crescimento de tráfego vindo de IA, conversão etc.) sem fonte. Trate como argumento de venda, não como dado verificado.</li>
+<li>O link do site leva à comunidade paga do autor. A skill em si é MIT e gratuita.</li>
+<li>Relacionadas no catálogo: o <a href="claude-seo.html">Claude SEO</a> é mais profundo em SEO técnico e também cobre GEO. O <a href="geo-optimizer.html">GEO Optimizer</a> é outra skill dedicada a GEO. As <a href="marketingskills.html">Marketing Skills</a> têm a skill <code>ai-seo</code> dentro de um pacote de marketing mais amplo.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/zubair-trabzada/geo-seo-claude">README do projeto</a></li>
+<li><a href="https://github.com/zubair-trabzada/geo-seo-claude/blob/main/install-win.sh">Instalador para Windows</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/email-marketing-bible.html">Email Marketing Bible</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/higgsfield-skills.html">Higgsfield Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/juridico-open.html">Jurídico Open</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-ads.html">Paid Ads (Claude Ads)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/story-loop-skill.html">Story Loop</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid Ads (Claude Ads) · Repositórios favoritos</title>
+<meta name="description" content="Plugin gratuito para o Claude Code, Codex e claude.ai que audita contas de anúncios pagos em 12 plataformas (Google, Meta, TikTok, LinkedIn e outras): diagnósticos de desperdício e orçamento em Python, notas com evidência e somente leitura por padrão.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>Paid Ads (Claude Ads)</h1>
+    <p class="lead">Plugin gratuito para o Claude Code, Codex e claude.ai que audita contas de anúncios pagos em 12 plataformas (Google, Meta, TikTok, LinkedIn e outras): diagnósticos de desperdício e orçamento em Python, notas com evidência e somente leitura por padrão.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/AgriciDaniel/claude-ads">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">AgriciDaniel/claude-ads</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/AgriciDaniel/claude-ads">AgriciDaniel/claude-ads</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://www.skool.com/ai-marketing-hub-pro">skool.com/ai-marketing-hub-pro</a> (comunidade do autor)</dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~11,6k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Paid Ads (antes chamado Claude Ads) é um plugin de operações de mídia paga para agentes de IA. Você entrega exportações da conta de anúncios (CSV da interface do Google Ads ou do Meta Ads, JSON de GAQL ou outra exportação estruturada). Ele roda diagnósticos determinísticos em Python e só depois escreve a análise.</p>
+<p>O resultado diz o que funciona, o que está quebrado e o que corrigir primeiro. Cada checagem termina em <code>pass</code>, <code>fail</code>, <code>unknown</code> ou <code>not_applicable</code>. Quando falta dado, a resposta é &quot;desconhecido&quot;, sem chute.</p>
+<p>É do mesmo autor do <a href="claude-seo.html">Claude SEO</a>. Por padrão é somente leitura: não altera a conta de anúncios sem aprovação explícita, prévia das mudanças e checagem de reversão.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Diagnósticos de desperdício, N-gramas de termos de busca, SKUs &quot;zumbis&quot; do Shopping, mix de canais do PMax, fadiga de criativos no Meta e parcela de impressões perdida por orçamento.</li>
+<li>Contas: MER, nCAC, ROAS de equilíbrio, CPA, LTV:CAC e ritmo de gasto (<code>/ads math</code>).</li>
+<li>Nota de saúde para Google Ads e Meta Ads, com 17 controles baseados em fontes e exigência de pelo menos 60% de cobertura de evidência.</li>
+<li>TikTok, LinkedIn, Microsoft, YouTube, Reddit, Pinterest, Snapchat, Apple e Amazon: auditoria estruturada, sem nota composta. X Ads: só orientação.</li>
+<li>Planejamento de canais e orçamento, conceitos de campanha, textos e briefings de criativos.</li>
+<li>Exportação de CSV para o Google Ads Editor, revisada antes de aplicar.</li>
+<li>Relatórios em Markdown, HTML ou PDF.</li>
+<li>Cockpit opcional: bancada local no terminal para inspecionar uma auditoria já feita.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Claude Code, Codex, claude.ai ou outro host de Agent Skills.</li>
+<li>Para os diagnósticos em Python: CPython 3.11 a 3.13. No Windows, só <code>amd64</code>. Em Mac Intel, as dependências gerenciadas não instalam (use <code>--no-deps</code>).</li>
+<li>Exportações das contas de anúncios. <strong>Não cole chaves de API nem tokens no chat</strong>, como o próprio README pede.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="plugin-do-claude-code-recomendado">Plugin do Claude Code (recomendado)</h3>
+<pre><code class="language-text">/plugin install paid-ads --marketplace agricidaniel/claude-ads
+</code></pre>
+<p>Se você já tinha adicionado esse marketplace antes (por exemplo, na v2), rode primeiro <code>claude plugin marketplace update ai-marketing-hub-claude-ads</code>. Senão a instalação falha com <code>Plugin paid-ads not found</code>.</p>
+<p>Para ter também as ferramentas Python locais:</p>
+<pre><code class="language-bash">git clone https://github.com/AgriciDaniel/claude-ads.git
+cd claude-ads
+bash install.sh --deps-only
+</code></pre>
+<h3 id="windows-powershell-5-1-ou-7-instalacao-avulsa">Windows (PowerShell 5.1+ ou 7+), instalação avulsa</h3>
+<pre><code class="language-powershell">git clone https://github.com/AgriciDaniel/claude-ads.git
+Set-Location claude-ads
+.\install.ps1 -Source local
+</code></pre>
+<p>Caminhos de perfil com espaços ou parênteses são suportados. Para instalar só as skills, sem Python, use <code>-NoDeps</code>.</p>
+<h3 id="claude-ai">claude.ai</h3>
+<p>Baixe o <code>paid-ads-3.0.0-claude-ai-skill.zip</code> na página de Releases e envie em <strong>Skills</strong>. Esse ZIP tem só Markdown, sem scripts Python. Contas em lote no chat dependem do <code>diagnose_portable.py</code>, que vem no arquivo completo da release.</p>
+<h3 id="desinstalar">Desinstalar</h3>
+<pre><code class="language-bash">bash uninstall.sh --target=claude
+</code></pre>
+<p>No PowerShell: <code>.\uninstall.ps1 -Target claude</code>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No plugin do Claude Code os comandos são <code>/paid-ads:ads ...</code>. Na instalação avulsa, <code>/ads ...</code> (no Codex, <code>$ads</code>).</p>
+<pre><code class="language-text">/ads setup                 # perfil do cliente: modelo de negócio, meta, gasto, plataformas, regras de aprovação
+/ads audit google          # auditoria (também: meta, all ou outra plataforma)
+/ads math                  # MER, nCAC, ROAS, CPA, ritmo de gasto
+/ads plan                  # plano de canais, orçamento e mensuração
+/ads create                # conceitos, textos e briefings de criativos
+/ads generate              # gera imagens a partir de um briefing validado
+/ads launch --draft        # rascunho de mudanças, sem tocar na conta
+/ads optimize --draft      # melhorias com evidência, sem tocar na conta
+/ads experiment            # desenho ou leitura de teste controlado
+/ads monitor               # ritmo, entrega, rastreamento, fadiga e políticas
+/ads report                # relatório em Markdown, HTML ou PDF
+/ads next                  # o bloqueio de maior prioridade
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Auditar contas de Google Ads e Meta Ads de clientes a partir de exportações.</li>
+<li>Achar desperdício de verba e calcular MER, CAC e ROAS de equilíbrio sem planilha.</li>
+<li>Preparar mudanças de campanha como rascunho para revisão humana.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Mudou de nome na v3:</strong> o plugin agora é <code>paid-ads</code>, e os comandos passaram de <code>/claude-ads:*</code> para <code>/paid-ads:*</code>. Quem está na v2 continua funcionando até 2027-03-01. Depois disso, é preciso fixar a tag <code>v2.1.1</code>.</li>
+<li><code>marketplace remove</code> desinstala todos os plugins daquele marketplace e apaga as opções salvas.</li>
+<li>O README recomenda não usar <code>curl | bash</code>. Prefira o plugin ou uma release verificada com <code>SHA256SUMS</code>.</li>
+<li><strong>Dados:</strong> exportações de contas têm gasto e desempenho de clientes. Elas vão para o modelo como qualquer arquivo no agente.</li>
+<li>Relacionadas no catálogo: as <a href="marketingskills.html">Marketing Skills</a> têm a skill <code>ads</code> dentro de um pacote de marketing mais amplo.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/AgriciDaniel/claude-ads">README do projeto</a></li>
+<li><a href="https://github.com/AgriciDaniel/claude-ads/releases">Releases</a></li>
+<li><a href="https://github.com/AgriciDaniel/claude-ads/blob/main/docs/cockpit/user-guide.md">Guia do Cockpit</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/email-marketing-bible.html">Email Marketing Bible</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-seo-claude.html">GEO-SEO Claude</a></li>
+<li><a href="../../repos/02-skills-para-agentes/higgsfield-skills.html">Higgsfield Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/juridico-open.html">Jurídico Open</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/story-loop-skill.html">Story Loop</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

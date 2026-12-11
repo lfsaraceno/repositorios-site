@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natron · Repositórios favoritos</title>
+<meta name="description" content="Programa gratuito de composição de vídeo baseado em nós, parecido com After Effects, Nuke e Fusion: rotoscopia, rastreamento, keying, plugins OpenFX e renderização por linha de comando.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>Natron</h1>
+    <p class="lead">Programa gratuito de composição de vídeo baseado em nós, parecido com After Effects, Nuke e Fusion: rotoscopia, rastreamento, keying, plugins OpenFX e renderização por linha de comando.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/NatronGitHub/Natron">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">NatronGitHub/Natron</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/NatronGitHub/Natron">NatronGitHub/Natron</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://natrongithub.github.io">natrongithub.github.io</a> · <a href="https://natron.readthedocs.io/">Documentação</a></dd></div>
+<div><dt>Linguagem</dt><dd>C++ (Qt) e Python</dd></div>
+<div><dt>Licença</dt><dd>GPL-2.0-or-later (os binários são distribuídos como GPL-3.0)</dd></div>
+<div><dt>Estrelas</dt><dd>~5,8k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Natron é um compositor de vídeo: junta camadas de imagem e vídeo, aplica efeitos, recorta, rastreia movimento e gera o resultado final. Em vez de camadas empilhadas, usa um grafo de nós, como o Nuke.</p>
+<p>Roda em Windows, macOS e Linux. É mantido por voluntários, e o projeto procura desenvolvedores.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Pipeline de cor linear em ponto flutuante de 32 bits, com gestão de cor pelo OpenColorIO.</li>
+<li>Dezenas de formatos (H264, DNxHR, EXR, DPX, TIFF, JPG, PNG) via OpenImageIO e FFmpeg.</li>
+<li>Plugins OpenFX gratuitos e comerciais (RE:Vision, Boris FX/Sapphire, Neat Video). Quatro pacotes vêm junto: openfx-io, openfx-misc, openfx-arena e openfx-gmic.</li>
+<li>Rotoscopia, rotopintura e rastreamento.</li>
+<li>Editor de curvas e dope sheet para animar efeitos.</li>
+<li>Cache em RAM e disco para reprodução em tempo real e renderização em proxy (resolução menor).</li>
+<li>Renderização sem interface (linha de comando), para scripts e render farms.</li>
+<li>Scripts em Python: expressões, parâmetros personalizados, grupos de nós e extensões da interface com PySide.</li>
+<li>Arquivos de EXR com várias camadas e canais.</li>
+<li>Salvamento automático e renderização em processo separado (uma falha não derruba a outra).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Versão estável 2.5.0:</strong> Windows 8.1, 10 ou 11 de 64 bits, segundo o site.</li>
+<li>O visualizador precisa de OpenGL 2.0 com algumas extensões, presentes em quase toda placa ou GPU integrada dos últimos 15 anos.</li>
+<li>Driver de vídeo fraco: no Windows, marque o componente <strong>&quot;OpenGL Software Renderer (FOR LEGACY HARDWARE ONLY)&quot;</strong> no instalador (fica bem mais lento). No Linux, defina <code>LIBGL_ALWAYS_SOFTWARE=1</code>.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>A versão estável é a <strong>2.5.0</strong> (nov/2022). A <strong>2.6</strong> ainda está em alfa (<code>v2.6.0-alpha1</code>), e o README atual já descreve os requisitos dela.</p>
+<p><strong>Windows:</strong> baixe <code>Natron-2.5.0-Windows-x86_64.zip</code> nas <a href="https://github.com/NatronGitHub/Natron/releases">releases</a> ou no <a href="https://natrongithub.github.io/#download">site</a>. O ZIP traz o instalador e a versão portátil.</p>
+<p><strong>macOS:</strong> <code>.dmg</code> nas releases.</p>
+<p><strong>Linux:</strong> <code>.tgz</code> nas releases ou pelo Flatpak:</p>
+<pre><code class="language-sh">flatpak install fr.natron.Natron
+</code></pre>
+<p>Também há snapshots semanais (<code>natron-weekly</code>), com as últimas correções, mas instáveis.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ol>
+<li>Importe as mídias com nós de leitura (Read).</li>
+<li>Ligue nós de efeito, máscara, rastreamento e mesclagem no grafo.</li>
+<li>Veja o resultado no visualizador, com cache para tocar em tempo real.</li>
+<li>Renderize com um nó de escrita (Write), pela interface ou sem interface na linha de comando.</li>
+</ol>
+<p>O <a href="https://natron.readthedocs.io/">guia do usuário</a> cobre a instalação e cada nó.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Composição de efeitos visuais, chroma key, rotoscopia e rastreamento sem licença paga.</li>
+<li>Pós-produção com fluxo em nós, no estilo Nuke.</li>
+<li>Renderização em lote por script.</li>
+<li>Para edição de vídeo em linha do tempo, veja o <a href="opencut.html">OpenCut</a>. Para converter e cortar arquivos, o <a href="ffmpeg.html">FFmpeg</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Ritmo lento:</strong> a última versão estável é de 2022. O desenvolvimento continua (2.6 alfa, Qt 6 na branch RB-2.7), mas depende de poucos voluntários.</li>
+<li>Os binários incluem componentes GPL-3.0, LGPL-3.0 e Apache-2.0, por isso são distribuídos como GPL-3.0.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://natrongithub.github.io">Site oficial</a></li>
+<li><a href="https://natron.readthedocs.io/">Documentação</a></li>
+<li><a href="https://github.com/NatronGitHub/Natron/releases">Releases</a></li>
+<li><a href="https://discuss.pixls.us/c/software/natron">Fórum (pixls.us)</a></li>
+<li><a href="https://github.com/NatronGitHub/natron-plugins">Plugins da comunidade</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

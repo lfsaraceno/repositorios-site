@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corvo NFS-e · Repositórios favoritos</title>
+<meta name="description" content="API REST e servidor MCP open source para emitir notas fiscais brasileiras (NFS-e nacional em produção; NF-e e NFC-e em teste), com foco em MEI e Simples Nacional: cálculo de tributos, webhooks, importação de planilha, SDKs em 9 linguagens e self-hosted ou nuvem.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Corvo NFS-e</h1>
+    <p class="lead">API REST e servidor MCP open source para emitir notas fiscais brasileiras (NFS-e nacional em produção; NF-e e NFC-e em teste), com foco em MEI e Simples Nacional: cálculo de tributos, webhooks, importação de planilha, SDKs em 9 linguagens e self-hosted ou nuvem.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/corvo-technology/corvo-nfse">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">corvo-technology/corvo-nfse</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/corvo-technology/corvo-nfse">corvo-technology/corvo-nfse</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://corvo.tech">corvo.tech</a> · <a href="https://corvo.tech/pt/docs/sdks">SDKs</a> · <a href="https://corvo.tech/openapi.json">OpenAPI</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (NestJS + Next.js)</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0-only</dd></div>
+<div><dt>Estrelas</dt><dd>~450 (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Corvo é uma API para colocar a emissão de notas fiscais eletrônicas dentro do seu produto (SaaS, ERP, backend) ou nas mãos de um agente de IA. O foco é <strong>MEI e Simples Nacional</strong>, e o centro é a <strong>NFS-e no padrão nacional</strong> (Sefin). A NF-e (modelo 55) e a NFC-e (modelo 65) usam as mesmas rotas, mas por enquanto só em homologação.</p>
+<p>Ele cadastra as empresas emissoras, guarda os certificados A1 criptografados, calcula ISS, retenções e IBS/CBS antes de emitir, processa cada nota numa fila em segundo plano, guarda PDF e XML e avisa cada mudança de status por webhook assinado. A API responde <code>202</code> na hora; o worker classifica o serviço, calcula os tributos, monta e assina a DPS e envia ao sistema nacional.</p>
+<p>O painel web e os agentes (Claude Code, Cursor, Codex e outros) usam a mesma API. Roda no seu servidor com Docker Compose (sem cobrança nem limite de plano) ou na nuvem deles, com planos pagos e créditos por nota.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Emissão assíncrona e idempotente</strong> com <code>Idempotency-Key</code>; notas agendadas (<code>SCHEDULE</code>) e recorrentes (<code>RECURRING</code>, semanal, quinzenal ou mensal).</li>
+<li><strong>Cálculo prévio de tributos:</strong> <code>POST /v1/invoices/calculate</code> mostra ISS, retenções e IBS/CBS sem criar nota. Usa a calculadora oficial da reforma tributária, construída do repositório da Receita numa versão fixa.</li>
+<li><strong>Cancelamento</strong> de nota na fila ou envio do evento de cancelamento à Sefin, com resultado por webhook.</li>
+<li><strong>Importação de CSV/Excel</strong> para emitir centenas de notas de uma vez, pelo painel, pela API ou por MCP.</li>
+<li><strong>Várias empresas</strong> num workspace, cada uma com perfil fiscal e certificado A1.</li>
+<li><strong>Conectores de vendas e pagamentos:</strong> Stripe, AbacatePay, Woovi, PushinPay, Hotmart e Kiwify; cada venda aprovada vira nota, com cancelamento opcional no reembolso.</li>
+<li><strong>SDKs oficiais</strong> para Node.js, Python, Go, PHP, Ruby, Rust, Java, Elixir e .NET, e a CLI <code>corvo</code>.</li>
+<li><strong>Servidor MCP remoto</strong> com OAuth (emitir, consultar, cancelar, importar e agendar) e <code>llms.txt</code>/<code>llms-full.txt</code> para um agente de código escrever a integração.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Docker com Compose v2</strong> e <strong>Node.js 24</strong> (Yarn 1.22.22 só para desenvolver ou usar os atalhos <code>yarn</code>).</li>
+<li><strong>Certificado A1</strong> ativo da empresa emissora, inclusive no ambiente de teste com o padrão <code>NFSE_TEST_PROVIDER=sefin</code>. Para simular sem Receita e sem certificado, use <code>NFSE_TEST_PROVIDER=fake</code>.</li>
+<li>Em produção: URLs públicas em HTTPS, um bucket S3 externo e um provedor de e-mail (SMTP ou API compatível com Resend).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="ambiente-local">Ambiente local</h3>
+<pre><code class="language-bash">git clone https://github.com/corvo-technology/corvo-nfse.git
+cd corvo-nfse
+node scripts/setup-env.mjs     # gera senhas, chaves de criptografia e arquivos de ambiente
+
+docker compose --env-file deploy/.env.local \
+  -f deploy/docker-compose.yml -f deploy/docker-compose.local.yml \
+  up -d --build --wait --wait-timeout 180
+</code></pre>
+<p>Com o Yarn, <code>yarn local:up</code> faz o mesmo. Sobem painel, API, worker, PostgreSQL, Redis, LocalStack e a calculadora de tributos.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Abra</th>
+<th>Endereço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Painel</td>
+<td>http://localhost:4000</td>
+</tr>
+<tr>
+<td>API</td>
+<td><code>http://localhost:3000/v1</code></td>
+</tr>
+<tr>
+<td>Servidor MCP</td>
+<td><code>http://localhost:3000/mcp</code></td>
+</tr>
+<tr>
+<td>Documentação</td>
+<td>http://localhost:4000/pt/docs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para entrar com código por e-mail, configure o provedor em <code>deploy/.env.local</code> (<code>RESEND_API_KEY</code>, <code>RESEND_BASE_URL</code>, <code>EMAIL_FROM</code>). O exemplo do README aponta para o <a href="millionsend.html">MillionSend</a>, compatível com a API do Resend.</p>
+<h3 id="producao-self-hosted">Produção (self-hosted)</h3>
+<p>Edite <code>deploy/.env</code> a partir de <code>deploy/.env.example</code> (URLs públicas, S3, e-mail) e rode:</p>
+<pre><code class="language-bash">yarn deploy:up   # valida a configuração, constrói e sobe o ambiente
+</code></pre>
+<p>O <code>deploy/.env</code> já vem com <code>DEPLOYMENT_MODE=self_hosted</code> (sem cobrança, sem créditos, sem Stripe). Para HTTPS: a plataforma de hospedagem, o proxy Caddy opcional numa VPS ou o <code>deploy/docker-compose.dokploy.yml</code> no Dokploy. Detalhes no <a href="https://github.com/corvo-technology/corvo-nfse/blob/main/SELF_HOSTING.md">SELF_HOSTING.md</a> (em inglês).</p>
+<p><strong>Guarde os segredos gerados pelo setup junto com os backups:</strong> os certificados criptografados dependem deles.</p>
+<h3 id="sdks">SDKs</h3>
+<pre><code class="language-bash">npm install corvo-nfse-node        # Node.js (traz a CLI: npm install -g corvo-nfse-node)
+pip install corvo-nfse             # Python
+composer require corvo-technology/corvo-nfse   # PHP
+dotnet add package Corvo.Nfse      # .NET
+</code></pre>
+<p>Cada SDK lê <code>CORVO_API_KEY</code> e <code>CORVO_BASE_URL</code> do ambiente. Lista completa (Go, Ruby, Rust, Java, Elixir) na <a href="https://corvo.tech/pt/docs/sdks">documentação de SDKs</a>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Crie uma chave no painel (<strong>Chaves de API</strong>; <code>corvo_test_</code> usa o ambiente de teste), cadastre a empresa e emita:</p>
+<pre><code class="language-bash">export BASE_URL=http://localhost:3000/v1
+export CORVO_API_KEY=corvo_test_sua_chave
+
+# cadastra a empresa emissora
+curl -X POST &quot;$BASE_URL/companies&quot; \
+  -H &quot;X-API-Key: $CORVO_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;legalName&quot;:&quot;Empresa Exemplo Ltda&quot;,&quot;taxId&quot;:&quot;11222333000181&quot;,&quot;taxRegime&quot;:&quot;MEI&quot;,&quot;municipalityCode&quot;:&quot;3550308&quot;,&quot;defaultServiceCode&quot;:&quot;060101&quot;}'
+
+# emite uma NFS-e (responde 202 com status queued)
+curl -X POST &quot;$BASE_URL/invoices&quot; \
+  -H &quot;X-API-Key: $CORVO_API_KEY&quot; -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Idempotency-Key: pedido_123&quot; \
+  -d '{&quot;companyTaxId&quot;:&quot;11222333000181&quot;,&quot;service&quot;:{&quot;description&quot;:&quot;Corte de cabelo&quot;},&quot;amount&quot;:50,&quot;competenceDate&quot;:&quot;2026-10-16&quot;}'
+</code></pre>
+<p>Acompanhe com <code>GET /v1/invoices/:id</code> ou por webhook. Para NF-e/NFC-e, use as mesmas rotas com <code>type: &quot;nfe&quot;</code> ou <code>type: &quot;nfce&quot;</code>.</p>
+<h3 id="agentes-de-ia-mcp">Agentes de IA (MCP)</h3>
+<pre><code class="language-bash">claude mcp add --transport http corvo http://localhost:3000/mcp   # conecta o Claude Code
+</code></pre>
+<p>O acesso é aprovado no navegador: a pessoa escolhe o workspace e <strong>teste</strong> ou <strong>produção</strong>. Exemplos de prompt:</p>
+<ul>
+<li>&quot;Emita uma NFS-e de R$ 50 para o CNPJ 11222333000181 pelo serviço de corte de cabelo, competência de hoje, em teste.&quot;</li>
+<li>&quot;Importe a planilha vendas-novembro.xlsx e me mostre os problemas antes de emitir.&quot;</li>
+</ul>
+<h3 id="desenvolvimento">Desenvolvimento</h3>
+<pre><code class="language-bash">yarn setup             # prepara dependências e arquivos de ambiente
+yarn dev               # web, API e worker com recarga (precisa de yarn infra:up)
+yarn migration:run     # roda as migrações do banco
+yarn check             # lint, typecheck, testes e build
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Emitir NFS-e automaticamente a partir de um SaaS, ERP ou checkout (Stripe, Hotmart, Kiwify etc.) para clientes MEI ou Simples Nacional.</li>
+<li>Dar a um agente de IA a capacidade de emitir, consultar e cancelar notas por MCP.</li>
+<li>Ter uma alternativa self-hosted às APIs pagas de emissão de notas.</li>
+<li>Simular o cálculo de ISS e IBS/CBS antes de emitir. Para só o cálculo da reforma tributária, veja a <a href="calculadora-rtc-receita-federal.html">calculadora oficial da Receita</a>, que o Corvo usa internamente.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>AGPL-3.0:</strong> se você modificar o Corvo e oferecê-lo como serviço pela rede, precisa disponibilizar o código-fonte modificado aos usuários. Avalie antes de embutir num SaaS fechado.</li>
+<li><strong>NF-e e NFC-e só em homologação:</strong> a produção fica bloqueada (<code>422 NFE_PRODUCTION_DISABLED</code>) até <code>NFE_PRODUCTION_ENABLED=true</code>. Os SDKs ainda estão migrando para o contrato 0.4.0, que traz NF-e/NFC-e.</li>
+<li><strong>Responsabilidade fiscal:</strong> quem executa responde pelos dados da empresa, pelo certificado A1 e pelo que é emitido. Não é consultoria tributária; leia as <a href="https://github.com/corvo-technology/corvo-nfse/blob/main/docs/fiscal/limitations.md">limitações fiscais</a> antes da produção.</li>
+<li><strong>LGPD:</strong> quem trata dados de clientes nas notas atua como operador.</li>
+<li><strong>Nuvem paga:</strong> a versão hospedada tem 5 notas grátis por conta nova, planos com franquia e créditos avulsos. O self-hosted não tem cobrança.</li>
+<li><strong>Projeto novo:</strong> criado em out/2026, ainda sem release publicada.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/corvo-technology/corvo-nfse#readme">README</a></li>
+<li><a href="https://corvo.tech">Site</a></li>
+<li><a href="https://github.com/corvo-technology/corvo-nfse/blob/main/SELF_HOSTING.md">Self-hosting</a></li>
+<li><a href="https://github.com/corvo-technology/corvo-nfse/blob/main/docs/architecture.md">Arquitetura</a></li>
+<li><a href="https://github.com/corvo-technology/corvo-nfse/tree/main/docs/fiscal">Regras e limitações fiscais</a></li>
+<li><a href="https://github.com/corvo-technology/corvo-nfse/blob/main/docs/integrations/new-connector.md">Como criar um conector</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

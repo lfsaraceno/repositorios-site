@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMotion (Yuan-ManX) · Repositórios favoritos</title>
+<meta name="description" content="Runtime de motion design nativo de IA: canvas web onde as animações rodam na própria página, com motor de motion graphics no estilo After Effects, edição por conversa com um agente, checkpoints, busca e superfície MCP. Projeto pequeno e sem atividade desde ago/2026.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>OpenMotion (Yuan-ManX)</h1>
+    <p class="lead">Runtime de motion design nativo de IA: canvas web onde as animações rodam na própria página, com motor de motion graphics no estilo After Effects, edição por conversa com um agente, checkpoints, busca e superfície MCP. Projeto pequeno e sem atividade desde ago/2026.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Yuan-ManX/open-motion">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Yuan-ManX/open-motion</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Yuan-ManX/open-motion">Yuan-ManX/open-motion</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://yuan-manx.github.io/open-motion/">yuan-manx.github.io/open-motion</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~240 (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O OpenMotion do Yuan-ManX se apresenta como um <strong>runtime de motion</strong>, não uma ferramenta de design com janela de preview. As animações vivem no meio onde vão rodar (páginas HTML e vídeo), e você as cria conversando com um agente de motion que ajusta curvas, timing e camadas. Quando precisa de precisão, pode mexer direto nos keyframes; edição por conversa e timeline manual convivem.</p>
+<p>Cada animação é feita de componentes independentes, que podem ser ajustados um a um e empacotados como <strong>skill</strong> reutilizável por qualquer agente de IA. Por baixo, o runtime registra checkpoint de cada mudança (com rollback), indexa tudo com busca full-text (FTS5), decompõe pedidos complexos em planos revisáveis e canceláveis, e expõe tudo via MCP para agentes externos.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Motor de motion graphics no navegador:</strong> o README fala em mais de 340 ferramentas em 23 sistemas, entre eles:
+<ul>
+<li>camadas e composição (motion blur, null objects, trim path, repeater, echo, time remap, modos de mesclagem, pre-compose);</li>
+<li>câmera 3D e óptica (profundidade de campo, distorção de lente, aberração cromática, camera shake);</li>
+<li>cor (levels, curves, color balance, hue/sat, exposure) como cadeias de filtros SVG;</li>
+<li>path e shape, tempo e ritmo, animação de texto (range selector, text on path, por caractere);</li>
+<li>efeitos e filtros, expressões, pintura e máscaras com track mattes;</li>
+<li>dados e áudio (data binding com CSV/JSON, gráficos, keyframes reativos a áudio);</li>
+<li>puppet/mesh, partículas e gradientes, tracking e estabilização, rotoscopia e keying, transições, simuladores e estilização.</li>
+</ul>
+</li>
+<li><strong>Sistemas de &quot;inteligência de motion&quot;</strong> chamáveis pelo agente:
+<ul>
+<li><strong>Variation Engine:</strong> gera N variações por eixo (easing, duração, intensidade, direção, origem, stagger);</li>
+<li><strong>Motion DNA:</strong> assinatura de uma animação, com similaridade de 0 a 1 entre componentes;</li>
+<li><strong>Style Transfer:</strong> aplica easing, timing e intensidade de um componente em outro;</li>
+<li><strong>Motion Critique:</strong> relatório com nota em acessibilidade, performance, estética e consistência;</li>
+<li><strong>Motion Storytelling:</strong> transforma uma intenção narrativa em cinco atos (pirâmide de Freytag);</li>
+<li><strong>Motion Lineage</strong> e <strong>Motion Synthesis:</strong> genealogia das operações e cruzamento de &quot;DNAs&quot;;</li>
+<li><strong>Motion Auto-Fix:</strong> corrige problemas de acessibilidade (deslocamento excessivo, flashes acima de 3 Hz, reduced-motion, loops infinitos) e mostra nota antes e depois.</li>
+</ul>
+</li>
+<li><strong>Exportação</strong> em HTML/CSS, React, JSON, MP4, GIF e WebM.</li>
+<li><strong>Biblioteca de templates</strong> que já rodam ao serem selecionados.</li>
+<li><strong>MCP nativo</strong> para agentes externos programarem o runtime.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Git e Node.js com npm (o README não informa a versão).</li>
+<li>O README não documenta qual modelo de IA o agente usa nem como configurar chaves de API.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">git clone https://github.com/Yuan-ManX/open-motion.git
+cd open-motion
+npm install
+</code></pre>
+<p>Não há pacote publicado, Docker nem instruções específicas para Windows.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">npm run dev   # sobe o ambiente de desenvolvimento
+</code></pre>
+<p>O README não traz exemplos de prompt, nomes de ferramentas MCP nem a configuração de MCP para clientes como o Claude Code. O fluxo descrito é: escolher um template, ver rodando, refinar conversando com o agente, exportar e reaproveitar como skill.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Explorar animações de interface e motion design web com um agente, com efeitos que normalmente exigiriam After Effects.</li>
+<li>Testar ideias como variações automáticas, transferência de estilo ou correção automática de acessibilidade em animações.</li>
+<li>Estudar a arquitetura (checkpoints, FTS5, plan-then-execute, MCP) como referência para um runtime próprio.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Projeto pequeno e parado:</strong> um único autor, cerca de 240 estrelas, sem releases e sem commits desde 17/08/2026. Trate como experimental.</li>
+<li>O README é muito promocional e não mostra exemplos concretos; a lista de mais de 340 ferramentas não foi verificada.</li>
+<li>A documentação não diz qual provedor de LLM o agente usa nem se há custo de API.</li>
+<li>Não confundir com o <a href="nexu-openmotion.html">OpenMotion da nexu-io</a>, um estúdio de vídeo mais maduro focado em recriar vídeos de referência e exportar MP4. Para animação web em produção, o <a href="../03-design-e-ui/gsap.html">GSAP</a> é a base mais estável; para vídeo a partir de HTML, veja o <a href="hyperframes.html">HyperFrames</a> e o <a href="remotion.html">Remotion</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/Yuan-ManX/open-motion#readme">README</a> (<a href="https://github.com/Yuan-ManX/open-motion/blob/main/README_CN.md">中文</a>)</li>
+<li><a href="https://yuan-manx.github.io/open-motion/">Site do projeto</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manim Skill (awesome-skills) · Repositórios favoritos</title>
+<meta name="description" content="Skill para agentes criarem animações explicativas com Manim Community Edition 0.22 (matemática, algoritmos, diagramas técnicos), com fluxo de preview em baixa qualidade, inspeção de frames e entrega em MP4 ou GIF.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>Manim Skill (awesome-skills)</h1>
+    <p class="lead">Skill para agentes criarem animações explicativas com Manim Community Edition 0.22 (matemática, algoritmos, diagramas técnicos), com fluxo de preview em baixa qualidade, inspeção de frames e entrega em MP4 ou GIF.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/awesome-skills/manim-skill">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">awesome-skills/manim-skill</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/awesome-skills/manim-skill">awesome-skills/manim-skill</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://docs.manim.community/en/v0.22.0/">Documentação do Manim 0.22</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>25 (nov/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Uma skill para o agente de código escrever cenas no <strong>Manim Community Edition</strong> (ManimCE), o motor de animação matemática derivado do usado no canal 3Blue1Brown. Você descreve o conceito e a skill guia o agente em escrever a cena, renderizar uma prévia em baixa qualidade, inspecionar os estados intermediários e entregar o vídeo final com o código Python editável.</p>
+<p>Serve para explicações matemáticas, animações de algoritmos, diagramas técnicos animados, vídeos e GIFs. Para um gráfico estático ou um site interativo, a própria skill diz que o Manim não é necessário. Ela mira o <strong>ManimCE 0.22.x com Python 3.11+</strong> e preserva o motor e a versão de um projeto existente, sem migrar por conta própria.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Referências carregadas por tarefa:</strong> direção de arte e tipografia, direção visual (planos, hierarquia, coreografia), receitas de animação, setup e migração (0.20 a 0.22), mobjects, animações, câmera e 3D, e storytelling.</li>
+<li><strong>Cerca de 20 exemplos executáveis:</strong> cena básica, fluxograma, diagrama de estados, quicksort com barras que se movem, fórmulas com Typst, câmera e órbita 3D, ondas, curva de Bézier, vista explodida em 3D, estudo de timing em paisagem e retrato, jornada de um pacote de rede.</li>
+<li><strong>Inspeção de vídeo</strong> (<code>scripts/video_inspection.py</code>): extrai frames em tempos específicos, gera folha de contato, relatório JSON e um <code>review.html</code> local com marcadores de tempo e controle de velocidade. Nenhum vídeo é enviado para fora.</li>
+<li><strong>Smoke test</strong> (<code>scripts/smoke.py</code>): renderiza cada cena em 640×360 a 15 fps, decodifica todos os frames e grava logs, folhas de contato e <code>verification/report.json</code>.</li>
+<li>Fórmulas com <strong>Typst</strong> (opcional, sem precisar de TeX) ou com TeX.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Python 3.11+ e <a href="https://docs.astral.sh/uv/">uv</a>.</li>
+<li>Dependências nativas do Manim conforme a <a href="https://docs.manim.community/en/stable/installation.html">instalação oficial</a> (texto e fontes).</li>
+<li>Opcional: Typst (via extra <code>typst</code>) e uma distribuição TeX para a cena <code>MathExample</code>.</li>
+<li>O FFmpeg avulso não é obrigatório: o PyAV faz a codificação.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Clone e copie a pasta com <code>SKILL.md</code>, <code>references/</code>, <code>examples/</code> e <code>scripts/</code> para o diretório de skills do seu agente:</p>
+<pre><code class="language-bash">git clone https://github.com/awesome-skills/manim-skill.git
+</code></pre>
+<p>O Codex encontra a skill em <code>~/.codex/skills/manim-skill/SKILL.md</code>; outros agentes usam as mesmas instruções em Markdown. Instalar a skill <strong>não</strong> instala o ambiente de renderização.</p>
+<p>Ambiente de renderização, dentro do repositório clonado:</p>
+<pre><code class="language-bash">uv sync --python 3.13 --extra typst                                   # sem --extra typst se não usar Typst
+uv run python -m manim --version
+uv run python -m manim checkhealth
+uv run python -m manim render -ql examples/basic_scene.py BasicScene  # teste rápido
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">uv run python -m manim render -qh --format mp4 examples/basic_scene.py BasicScene   # vídeo final
+uv run python -m manim render -qm --format gif examples/basic_scene.py BasicScene   # GIF animado
+uv run python -m manim render -ql --format png examples/basic_scene.py BasicScene   # PNG do último frame
+uv run python -m manim render -qm --resolution 720,1280 examples/packet_journey.py PacketJourney   # retrato
+uv run python scripts/video_inspection.py scene.mp4 --at 6.8 --at 8 --columns 2 --output verification/review   # frames em tempos específicos
+uv run python scripts/video_inspection.py scene.mp4 --around 4.2 --radius 0.3 --samples 5 --output verification/transition   # em volta de uma transição
+uv run python scripts/smoke.py --include-typst   # renderiza e confere todas as cenas
+</code></pre>
+<p>Adicione <code>-p</code> para abrir o arquivo ao terminar. Exemplo de pedido do README:</p>
+<pre><code class="language-text">Use Manim to explain a three-step validation pipeline. Make a readable 10-second MP4, preview it at low quality, inspect the intermediate states, and return the editable Python scene and final video.
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Animações de matemática, algoritmos ou arquitetura para blog técnico, aula ou vídeo curto.</li>
+<li>Quando você quer que o agente confira o próprio resultado frame a frame antes de entregar.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>Projeto pequeno (25 estrelas), mas ativo e com CI que renderiza em Python 3.11 e 3.13.</li>
+<li>Só cobre <strong>ManimCE</strong>; ManimCE e ManimGL têm APIs diferentes e não são intercambiáveis.</li>
+<li>O próprio README avisa que renderizar não é aprovação visual: confira folhas de contato e assista ao vídeo. Mudar só a resolução não adapta uma cena qualquer ao formato retrato.</li>
+<li>Não confundir com o <a href="manim-skill.html">Manim Skill do adithya-s-k</a>, que é mais popular e tem duas skills de boas práticas (ManimCE e ManimGL). Esta aqui foca só no ManimCE 0.22 e adiciona as ferramentas de preview e inspeção de frames.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/awesome-skills/manim-skill#readme">README</a> (<a href="https://github.com/awesome-skills/manim-skill/blob/main/README.zh-CN.md">简体中文</a>)</li>
+<li><a href="https://github.com/awesome-skills/manim-skill/blob/main/SKILL.md">SKILL.md</a></li>
+<li><a href="https://github.com/awesome-skills/manim-skill/blob/main/references/setup-and-migration.md">Setup e migração</a></li>
+<li><a href="https://docs.manim.community/en/v0.22.0/">Documentação do Manim</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

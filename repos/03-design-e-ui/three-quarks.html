@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>three.quarks · Repositórios favoritos</title>
+<meta name="description" content="Sistema de partículas e efeitos visuais (VFX) de alto desempenho para three.js, com editor visual, renderizadores WebGL e WebGPU, integração com React Three Fiber e importação de partículas do Unity.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#03-design-e-ui"><span aria-hidden="true">🎨</span> Design e UI</a>
+    </nav>
+    <h1>three.quarks</h1>
+    <p class="lead">Sistema de partículas e efeitos visuais (VFX) de alto desempenho para three.js, com editor visual, renderizadores WebGL e WebGPU, integração com React Three Fiber e importação de partículas do Unity.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Alchemist0823/three.quarks">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Alchemist0823/three.quarks</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Alchemist0823/three.quarks">Alchemist0823/three.quarks</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://quarks.art">quarks.art</a> · <a href="https://quarks.art/create">Editor visual</a> · <a href="https://demo.quarks.art/">Demo</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~1,4k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O three.quarks é uma biblioteca de partículas e VFX em tempo real para <a href="https://threejs.org">three.js</a>: fogo, fumaça, explosões, faíscas, rastros e magias para jogos, experiências interativas e sites. Um <code>BatchedRenderer</code> agrupa todos os sistemas de partículas para reduzir draw calls.</p>
+<p>Os efeitos podem ser montados em código ou no <strong>editor visual</strong> (three.quarks-editor), que exporta JSON para carregar em tempo de execução. Também importa sistemas de partículas do Shuriken, o sistema do Unity.</p>
+<p>Roda com o renderizador WebGL do three.js e também com o <code>WebGPURenderer</code> (com fallback WebGL2), compartilhando sistemas, comportamentos e efeitos JSON; só o batch renderer muda. Para React, há o pacote <code>quarks.r3f</code>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Renderizadores:</strong> WebGL (<code>three.quarks</code>) e WebGPU (<code>three.quarks/webgpu</code>), com perfis <code>desktop</code>, <code>mobile</code> e <code>auto</code>.</li>
+<li><strong>Modos de render:</strong> billboard, billboard esticado pela velocidade, malha 3D e rastro (trail).</li>
+<li><strong>Emissores:</strong> ponto, esfera, hemisfério, cone, círculo, superfície de malha e grade.</li>
+<li><strong>Comportamentos:</strong> cor, tamanho e rotação ao longo da vida, campos de força, órbita, animação de textura, sub-emissores e plugins próprios.</li>
+<li><strong>Materiais:</strong> <code>MeshBasicMaterial</code> e <code>MeshStandardMaterial</code> (PBR), modos de blending e atlas de textura.</li>
+<li><strong>Editor visual</strong> com exportação JSON, carregada por <code>QuarksLoader</code>.</li>
+<li><strong>Pacotes:</strong> <code>three.quarks</code>, <code>quarks.core</code> (sem dependências), <code>quarks.r3f</code> (React Three Fiber) e <code>quarks.nodes</code> (VFX por nós, experimental).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Projeto com <a href="https://threejs.org">three.js</a>. Para React, <a href="https://github.com/pmndrs/react-three-fiber">@react-three/fiber</a> (o exemplo WebGPU usa R3F 9).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">npm install three.quarks                  # three.js puro
+npm install quarks.r3f three.quarks       # React Three Fiber
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Início rápido do README (three.js com WebGL):</p>
+<pre><code class="language-javascript">import * as THREE from 'three';
+import { BatchedRenderer, ParticleSystem, ConstantValue, IntervalValue,
+         ConstantColor, PointEmitter, RenderMode } from 'three.quarks';
+
+const batchRenderer = new BatchedRenderer();   // gerencia todos os sistemas
+scene.add(batchRenderer);
+
+const particles = new ParticleSystem({
+    duration: 2,
+    looping: true,
+    startLife: new IntervalValue(1, 2),
+    startSpeed: new ConstantValue(5),
+    startSize: new IntervalValue(0.1, 0.3),
+    startColor: new ConstantColor(new THREE.Vector4(1, 1, 1, 1)),
+    maxParticle: 100,
+    emissionOverTime: new ConstantValue(20),
+    shape: new PointEmitter(),
+    material: new THREE.MeshBasicMaterial({ map: yourTexture, transparent: true }),
+    renderMode: RenderMode.BillBoard
+});
+scene.add(particles.emitter);
+batchRenderer.addSystem(particles);
+
+function animate() {                           // atualiza no loop de animação
+    const delta = clock.getDelta();
+    batchRenderer.update(delta);
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+}
+</code></pre>
+<p>Carregar um efeito exportado do editor:</p>
+<pre><code class="language-javascript">import { QuarksLoader, QuarksUtil, BatchedRenderer } from 'three.quarks';
+
+const batchRenderer = new BatchedRenderer();
+const loader = new QuarksLoader();
+loader.load('effects/explosion.json', (effect) =&gt; {
+    QuarksUtil.addToBatchRenderer(effect, batchRenderer);
+    scene.add(effect);
+});
+scene.add(batchRenderer);
+</code></pre>
+<p>Para WebGPU, importe de <code>three.quarks/webgpu</code> e crie <code>new BatchedRenderer({target: 'auto'})</code>. Os exemplos rodam localmente com:</p>
+<pre><code class="language-bash">npm install
+npm run build
+npm run examples   # abre vanilla.html (WebGL), vanilla-webgpu.html e benchmark.html
+</code></pre>
+<p>Exemplo de prompt para um agente: &quot;Adicione um efeito de faíscas com three.quarks saindo do botão quando o usuário clica, na cena three.js do hero.&quot;</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Efeitos de partículas em jogos web, heros 3D e experiências interativas.</li>
+<li>Levar efeitos criados no Unity (Shuriken) para a web.</li>
+<li>Junto com <a href="react-postprocessing.html">react-postprocessing</a> (bloom deixa as partículas brilharem), <a href="tweakpane.html">Tweakpane</a> para afinar parâmetros e as <a href="../12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a> para o agente montar a cena.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Cores no WebGPU:</strong> sobreposições semitransparentes misturam em espaço linear e ficam um pouco mais claras que no WebGL; o <code>QuarksCompositor</code> dá o resultado idêntico ao WebGL ao custo de dois passes extras de tela cheia.</li>
+<li>Partículas suaves (soft particles) no WebGL precisam de um pré-passe de profundidade; no perfil <code>mobile</code> do WebGPU vêm desligadas.</li>
+<li>O roadmap do README ainda lista &quot;suporte a WebGPU&quot; como pendente, embora o próprio README já documente o renderizador WebGPU.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://quarks.art/">Documentação</a></li>
+<li><a href="https://quarks.art/create">Editor visual</a></li>
+<li><a href="https://demo.quarks.art/">Demo ao vivo</a></li>
+<li><a href="https://github.com/Alchemist0823/three.quarks/tree/master/packages/quarks.r3f">quarks.r3f</a></li>
+<li><a href="https://codesandbox.io/s/three-quarks-atom-particle-system-xp3fvz">Exemplo no CodeSandbox</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#03-design-e-ui">Design e UI</a></h2>
+    <ul>
+<li><a href="../../repos/03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a></li>
+<li><a href="../../repos/03-design-e-ui/anatomy.html">Anatomy</a></li>
+<li><a href="../../repos/03-design-e-ui/awesome-design-md.html">Awesome DESIGN.md</a></li>
+<li><a href="../../repos/03-design-e-ui/emil-kowalski-skills.html">Emil Kowalski Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/gsap.html">GSAP</a></li>
+<li><a href="../../repos/03-design-e-ui/hallmark.html">Hallmark</a></li>
+<li><a href="../../repos/03-design-e-ui/imagegen-skills.html">Imagegen Skills (Image to Code)</a></li>
+<li><a href="../../repos/03-design-e-ui/impeccable.html">Impeccable</a></li>
+<li><a href="../../repos/03-design-e-ui/interface-skills.html">Interface Skills (jakubkrehel/skills)</a></li>
+<li><a href="../../repos/03-design-e-ui/lottie-web.html">Lottie (lottie-web)</a></li>
+<li><a href="../../repos/03-design-e-ui/magic-mcp.html">Magic MCP (agora 21st MCP)</a></li>
+<li><a href="../../repos/03-design-e-ui/motion.html">Motion</a></li>
+<li><a href="../../repos/03-design-e-ui/react-postprocessing.html">react-postprocessing</a></li>
+<li><a href="../../repos/03-design-e-ui/stitch-skills.html">Stitch Skills</a></li>
+<li><a href="../../repos/03-design-e-ui/svg-js.html">SVG.js</a></li>
+<li><a href="../../repos/03-design-e-ui/taste-skill.html">Taste Skill</a></li>
+<li><a href="../../repos/03-design-e-ui/theatre-js.html">Theatre.js</a></li>
+<li><a href="../../repos/03-design-e-ui/tweakpane.html">Tweakpane</a></li>
+<li><a href="../../repos/03-design-e-ui/ui-ux-pro-max-skill.html">UI UX Pro Max</a></li>
+<li><a href="../../repos/03-design-e-ui/unslop.html">Unslop</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

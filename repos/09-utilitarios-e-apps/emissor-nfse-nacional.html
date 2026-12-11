@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emissor de NFS-e Nacional · Repositórios favoritos</title>
+<meta name="description" content="Emissor de NFS-e que fala direto com a API do Sistema Nacional NFS-e, sem intermediário e sem custo por nota, rodando na sua conta da Cloudflare. Feito para ME, EPP e MEI do Simples Nacional; já emite notas em produção.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Emissor de NFS-e Nacional</h1>
+    <p class="lead">Emissor de NFS-e que fala direto com a API do Sistema Nacional NFS-e, sem intermediário e sem custo por nota, rodando na sua conta da Cloudflare. Feito para ME, EPP e MEI do Simples Nacional; já emite notas em produção.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/gabrielbuzziv/emissor-nfse-nacional">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">gabrielbuzziv/emissor-nfse-nacional</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional">gabrielbuzziv/emissor-nfse-nacional</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional#readme">README</a> · <a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/main/docs/README.md">Documentação</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~325 (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#para-quem-serve">Para quem serve</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Seu sistema envia os dados da venda para uma API e recebe a nota autorizada, com o XML, o PDF e links prontos para mandar ao cliente. O emissor monta a DPS, assina com o seu certificado A1 e envia direto ao Sistema Nacional NFS-e.</p>
+<p>Ele roda na sua conta da Cloudflare, em duas partes:</p>
+<ul>
+<li><strong>Worker:</strong> recebe as chamadas da API, guarda as notas num banco D1 e monta os documentos.</li>
+<li><strong>Container:</strong> assina os documentos (XMLDSig, RSA-SHA256) e conversa com o governo usando o certificado. Ele existe porque o servidor do governo pede o certificado só depois de abrir a conexão (renegociação TLS), e o <code>fetch</code> dos Workers não faz isso.</li>
+</ul>
+<p>Segundo o README, já emite notas em produção para uma ME/EPP.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Emite a NFS-e e devolve número, chave de acesso e XML autorizado.</li>
+<li><strong>Nunca emite duas notas para a mesma venda:</strong> repetir o pedido com o mesmo <code>id</code> devolve a mesma nota.</li>
+<li>Se a resposta do governo se perder, confere se a nota saiu antes de reenviar.</li>
+<li>Cancela e substitui notas.</li>
+<li>Gera o PDF (DANFSe): usa o do governo ou monta um a partir do XML, com QR code de consulta.</li>
+<li>Links assinados do PDF e do XML, para mandar ao cliente.</li>
+<li>Exportação de serviço para cliente no exterior.</li>
+<li>Testes que validam os documentos contra os XSDs oficiais e conferem as assinaturas com <code>xmlsec1</code>.</li>
+</ul>
+<h2 id="para-quem-serve">Para quem serve</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Empresa</th>
+<th>Funciona?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ME ou EPP do Simples Nacional</td>
+<td>Sim, já em produção. Nos municípios com convênio ativo: 5.545 de 5.571 em 10/11/2026.</td>
+</tr>
+<tr>
+<td>MEI</td>
+<td>Sim, pelas regras oficiais, mas ainda não testado em produção. Precisa de e-CNPJ A1.</td>
+</tr>
+<tr>
+<td>Lucro Presumido ou Lucro Real</td>
+<td>Ainda não.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cobre o caso mais comum: serviço prestado no município da empresa, com ISSQN devido e sem retenção. Obras, eventos e fornecimento de mão de obra não funcionam.</p>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ol>
+<li>Empresa do Simples Nacional (ME, EPP ou MEI).</li>
+<li><strong>Certificado A1 (e-CNPJ)</strong> do prestador: arquivo <code>.pfx</code> e senha.</li>
+<li>Dados do contador: situação no Simples, alíquota nominal da faixa (ME/EPP), código de tributação nacional do serviço e, se pedir, o código NBS.</li>
+<li>Conta na <strong>Cloudflare no plano Workers Paid</strong> (US$ 5/mês, com cota de containers).</li>
+<li><strong>Node.js 22.12+</strong>, <strong>pnpm</strong> (<code>corepack enable</code>) e <strong>Docker</strong> aberto: o deploy monta a imagem do container na sua máquina.</li>
+</ol>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-sh">git clone https://github.com/gabrielbuzziv/emissor-nfse-nacional.git
+cd emissor-nfse-nacional
+pnpm install
+pnpm wrangler login
+</code></pre>
+<ol>
+<li>
+<p><strong>Configure</strong> os <code>vars</code> do <code>wrangler.jsonc</code>: <code>NFSE_ENVIRONMENT</code>, <code>ISSUER_CNPJ</code>, <code>ISSUER_CITY_CODE</code> (código IBGE, 7 dígitos), <code>ISSUER_MUNICIPAL_SUBSCRIPTION</code>, <code>ISSUER_SIMPLES_OPTION</code> (<code>2</code> = MEI, <code>3</code> = ME/EPP), <code>ISSUER_SIMPLES_APURATION</code>, <code>ISSUER_SIMPLES_TOTAL_TAX_PERCENT</code> e <code>DPS_SERIES</code>. Comece com <code>NFSE_ENVIRONMENT</code> em <code>restricted</code> (ambiente de testes do governo).</p>
+</li>
+<li>
+<p><strong>Faça o deploy e crie as tabelas:</strong></p>
+<pre><code class="language-sh">pnpm run deploy
+pnpm run migrate
+</code></pre>
+</li>
+<li>
+<p><strong>Envie o certificado.</strong> O script pede a senha, confere validade e CNPJ e guarda tudo como secrets do Worker:</p>
+<pre><code class="language-sh">pnpm run certificate caminho/do/certificado.pfx
+</code></pre>
+</li>
+<li>
+<p><strong>Crie o token da API</strong> e salve como secret:</p>
+<pre><code class="language-sh">node -e &quot;console.log(require('node:crypto').randomBytes(32).toString('hex'))&quot;
+pnpm wrangler secret put API_TOKEN
+</code></pre>
+</li>
+<li>
+<p><strong>Confira a instalação:</strong></p>
+<pre><code class="language-sh">curl -H &quot;Authorization: Bearer $API_TOKEN&quot; &quot;https://emissor-nfse.&lt;seu-subdominio&gt;.workers.dev/health?deep=1&quot;
+</code></pre>
+<p>A resposta deve trazer <code>&quot;ok&quot;: true</code>, a validade do certificado e os parâmetros do município.</p>
+</li>
+<li>
+<p><strong>Teste em produção restrita</strong> (notas sem valor fiscal), depois vá para produção:</p>
+<ol>
+<li>
+<p>Apague as notas de teste e zere a numeração. Faça isso só agora, nunca depois de ir para produção:</p>
+<pre><code class="language-sh">pnpm wrangler d1 execute emissor-nfse --remote --command &quot;DELETE FROM notas; DELETE FROM counters;&quot;
+</code></pre>
+</li>
+<li>
+<p>Mude <code>NFSE_ENVIRONMENT</code> para <code>production</code> e rode <code>pnpm run deploy</code>.</p>
+</li>
+<li>
+<p>Rode o <code>/health?deep=1</code> de novo.</p>
+</li>
+<li>
+<p>Emita a primeira nota de uma venda real e confira na consulta pública antes de ligar a emissão automática.</p>
+</li>
+</ol>
+</li>
+</ol>
+<p><strong>Windows:</strong> o <code>$API_TOKEN</code> do <code>curl</code> é sintaxe de bash. No PowerShell, use <code>$env:API_TOKEN</code> ou cole o token direto.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Todas as rotas pedem <code>Authorization: Bearer &lt;API_TOKEN&gt;</code>, menos os links públicos das notas.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rota</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/notas</code></td>
+<td>Emite uma nota (mesmo <code>id</code> devolve a mesma nota)</td>
+</tr>
+<tr>
+<td><code>GET /v1/notas/:id</code></td>
+<td>Mostra a nota; <code>?xml=1</code> inclui o XML</td>
+</tr>
+<tr>
+<td><code>GET /v1/notas/:id/pdf</code></td>
+<td>PDF da nota (DANFSe)</td>
+</tr>
+<tr>
+<td><code>POST /v1/notas/:id/cancel</code></td>
+<td>Cancela a nota</td>
+</tr>
+<tr>
+<td><code>GET /v1/notas</code></td>
+<td>Lista as notas (filtro <code>status</code>, <code>limit</code> até 100)</td>
+</tr>
+<tr>
+<td><code>GET /health</code></td>
+<td>Confere configuração, container e certificado</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exemplo de emissão do README:</p>
+<pre><code class="language-json">POST /v1/notas
+{
+  &quot;id&quot;: &quot;pedido-1001&quot;,
+  &quot;competence&quot;: &quot;2026-11-10&quot;,
+  &quot;taker&quot;: { &quot;taxId&quot;: &quot;123.456.789-09&quot;, &quot;name&quot;: &quot;Maria Silva&quot;, &quot;email&quot;: &quot;maria@example.com&quot; },
+  &quot;serviceCode&quot;: &quot;080201&quot;,
+  &quot;nbsCode&quot;: &quot;122051900&quot;,
+  &quot;description&quot;: &quot;Curso online de fotografia&quot;,
+  &quot;valueCents&quot;: 9700
+}
+</code></pre>
+<p>Respostas: <strong>200</strong> emitida; <strong>422</strong> recusada (erros do governo em <code>errors</code>, corrija e reenvie com o mesmo <code>id</code>); <strong>202</strong> o governo não respondeu (reenvie mais tarde); <strong>400</strong> pedido inválido.</p>
+<p>Fluxo recomendado: emitir quando o pagamento for confirmado, mandar os <code>links</code> ao cliente, reenviar os <strong>202</strong> por um cron e cancelar quando houver estorno.</p>
+<p>Para renovar o certificado, rode <code>pnpm run certificate novo-certificado.pfx</code>. Não precisa de novo deploy.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>SaaS ou loja de serviços que precisa emitir NFS-e automaticamente para cada venda.</li>
+<li>Empresa do Simples que quer emitir sem pagar por nota a um intermediário.</li>
+<li>Para algo mais amplo (NF-e, NFC-e, SDKs, servidor MCP), veja o <a href="corvo-nfse.html">Corvo NFS-e</a>. Para dar ao agente conhecimento da Cloudflare, veja as <a href="../02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Reforma tributária:</strong> o emissor ainda não destaca IBS e CBS, obrigatórios para o Simples a partir de <strong>1º/1/2027</strong>. O projeto precisa ser atualizado até lá. O leiaute da NT 009 também vai mudar o <code>src/dps.ts</code>.</li>
+<li><strong>Fora do escopo:</strong> regime especial de tributação, deduções, descontos e tributos federais destacados na nota. Veja a lista de <a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional#limita%C3%A7%C3%B5es">limitações</a>.</li>
+<li><strong>Segurança:</strong>
+<ul>
+<li>use o token da API só no servidor, nunca no navegador ou em apps;</li>
+<li>o token também assina os links públicos, então trocá-lo invalida os links já enviados;</li>
+<li>nunca coloque o <code>.pfx</code> no repositório (o <code>.gitignore</code> já bloqueia).</li>
+</ul>
+</li>
+<li><strong>Responsabilidade fiscal:</strong> o projeto não tem vínculo com a Receita Federal e não tem garantia. Confirme a configuração com o seu contador.</li>
+<li>O projeto é recente (criado em nov/2026) e não tem releases.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional#readme">README</a></li>
+<li><a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/main/docs/README.md">Documentação: municípios, regimes e regras</a></li>
+<li><a href="https://github.com/gabrielbuzziv/emissor-nfse-nacional/blob/main/docs/rejeicoes.md">Rejeições comuns</a></li>
+<li><a href="https://www.gov.br/nfse">Portal da NFS-e</a></li>
+<li><a href="https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica">Documentação técnica do governo</a></li>
+<li><a href="https://developers.cloudflare.com/containers/pricing/">Preços dos containers da Cloudflare</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

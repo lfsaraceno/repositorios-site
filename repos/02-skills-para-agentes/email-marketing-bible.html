@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Marketing Bible · Repositórios favoritos</title>
+<meta name="description" content="Skill de e-mail marketing para agentes de IA: planeja, escreve, desenha, audita e envia e-mails com dados de referência citados, regras contra texto com cara de IA e uma trava que só manda para mais de uma pessoa quando você digita &quot;send it&quot;.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>Email Marketing Bible</h1>
+    <p class="lead">Skill de e-mail marketing para agentes de IA: planeja, escreve, desenha, audita e envia e-mails com dados de referência citados, regras contra texto com cara de IA e uma trava que só manda para mais de uma pessoa quando você digita &quot;send it&quot;.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/CosmoBlk/email-marketing-bible">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">CosmoBlk/email-marketing-bible</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/CosmoBlk/email-marketing-bible">CosmoBlk/email-marketing-bible</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://emailmarketingskill.com">emailmarketingskill.com</a> (guia completo com 19 capítulos)</dd></div>
+<div><dt>Linguagem</dt><dd>Markdown (skill)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~390 (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Email Marketing Bible é uma skill que transforma o agente num consultor de e-mail marketing. O autor é George Hartley, fundador do SmartrMail e cofundador do Nitrosend. A skill funciona no Claude (web, desktop, Cowork e Claude Code), Codex, Cursor, ChatGPT e outros agentes que leem skills.</p>
+<p>O <code>SKILL.md</code> é curto e guarda as regras e as travas de envio. A profundidade fica em 16 arquivos em <code>references/</code>: entregabilidade, conformidade, fluxos, copy, design, segmentação, benchmarks, plataformas e outros. O agente só lê um arquivo de referência quando a tarefa precisa.</p>
+<p>Funciona sem conectar nada: rascunha, audita e planeja no chat. Para criar ou enviar dentro da sua plataforma de e-mail, conecte a plataforma ao agente (MCP, API ou conector).</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Fluxos de automação (boas-vindas, carrinho abandonado, pós-compra, reconquista), com revisão de saídas, tempos e textos antes de ativar.</li>
+<li>Auditoria de fluxos, segmentos, entregabilidade e conformidade.</li>
+<li>Copy com frameworks (PAS, AIDA, BAB) e limpeza de marcas de texto escrito por IA.</li>
+<li>Design com loop de crítica sobre capturas de tela e saída em MJML ou React Email.</li>
+<li>Diagnóstico de entregabilidade: SPF, DKIM, DMARC, BIMI, Gmail Postmaster v2 e roteiro para trocar de plataforma.</li>
+<li>Benchmarks por setor e tipo de e-mail, cada um com fonte e data.</li>
+<li>Comparação de plataformas de e-mail por tamanho de lista e orçamento.</li>
+<li>Conformidade: GDPR, CAN-SPAM, CASL, UK PECR, Spam Act australiano e o Artigo 50 do AI Act europeu.</li>
+<li>Cold e-mail, WhatsApp, SMS e RCS.</li>
+<li>Playbooks para 19 setores.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Um agente que leia skills (Claude, Codex, Cursor, Gemini CLI etc.) ou qualquer chat de IA.</li>
+<li>No Claude web/desktop: ativar <strong>Code execution and file creation</strong> em <strong>Settings &gt; Capabilities</strong>.</li>
+<li>Opcional: conexão do agente com a sua plataforma de e-mail (MCP, API ou conector).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Use só uma forma por conta do Claude. O ZIP e o plugin juntos carregam a skill duas vezes.</p>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code class="language-text">/plugin marketplace add CosmoBlk/email-marketing-bible
+/plugin install email-marketing-bible@email-marketing-bible
+</code></pre>
+<h3 id="claude-web-ou-desktop-qualquer-plano">Claude web ou desktop (qualquer plano)</h3>
+<ol>
+<li>Baixe o <a href="https://github.com/CosmoBlk/email-marketing-bible/releases/latest/download/email-marketing-bible.zip">email-marketing-bible.zip</a> e mantenha zipado.</li>
+<li>Em <strong>Customize &gt; Skills</strong>, clique em <strong>+</strong>, <strong>Create skill</strong>, <strong>Upload a skill</strong> e escolha o ZIP.</li>
+</ol>
+<h3 id="codex-cursor-e-outros-agentes">Codex, Cursor e outros agentes</h3>
+<pre><code class="language-bash">npx skills add CosmoBlk/email-marketing-bible
+</code></pre>
+<h3 id="chatgpt-gemini-ou-outro-chat">ChatGPT, Gemini ou outro chat</h3>
+<p>Cole numa conversa nova:</p>
+<pre><code class="language-text">Read https://raw.githubusercontent.com/CosmoBlk/email-marketing-bible/main/SKILL.md
+and follow it in this conversation. For detail, read
+https://emailmarketingskill.com/llms.txt and the files it lists.
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Não há comandos fixos. Converse com o agente como com um consultor:</p>
+<pre><code class="language-text">Use the Email Marketing Bible to plan a three-email welcome series for my
+business. Ask me what you need first, and keep everything as drafts.
+</code></pre>
+<p>Outros pedidos do README: auditar uma conta da Klaviyo, descobrir por que os e-mails caíram na aba Promoções do Gmail, tirar o &quot;jeito de IA&quot; de um rascunho, ou desenhar um e-mail de lançamento em MJML.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Montar ou revisar fluxos de automação de e-commerce, SaaS ou newsletter.</li>
+<li>Investigar queda de abertura e problemas de entregabilidade.</li>
+<li>Escrever e revisar e-mails com dados de referência citados, não inventados.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Trava de envio:</strong> nenhum envio para mais de uma pessoa sai sem você digitar &quot;send it&quot;. Mesmo assim, confira a conta conectada antes de autorizar.</li>
+<li><strong>Conflito de interesse declarado:</strong> o autor cofundou o Nitrosend, uma das plataformas comparadas.</li>
+<li><strong>Leis brasileiras não estão na lista:</strong> a conformidade cobre leis dos EUA, Europa, Reino Unido, Canadá e Austrália, mas não a LGPD. Para listas no Brasil, verifique consentimento e descadastro pela LGPD.</li>
+<li>O guia do site está sendo reescrito para a v3. Quando o capítulo e o arquivo de referência discordam, vale o arquivo de referência, que tem data de checagem.</li>
+<li>Relacionadas no catálogo: as <a href="marketingskills.html">Marketing Skills</a> têm skills de e-mail e cold e-mail dentro de um pacote de marketing mais amplo.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/CosmoBlk/email-marketing-bible">README do projeto</a></li>
+<li><a href="https://emailmarketingskill.com">Guia Email Marketing Bible</a></li>
+<li><a href="https://github.com/CosmoBlk/email-marketing-bible/blob/main/CHANGELOG.md">Changelog</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-seo-claude.html">GEO-SEO Claude</a></li>
+<li><a href="../../repos/02-skills-para-agentes/higgsfield-skills.html">Higgsfield Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/juridico-open.html">Jurídico Open</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-ads.html">Paid Ads (Claude Ads)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/story-loop-skill.html">Story Loop</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

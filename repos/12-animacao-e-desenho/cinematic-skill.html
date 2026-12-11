@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic Skill · Repositórios favoritos</title>
+<meta name="description" content="Skill para agentes de código que faz documentários e vídeos narrados inteiros em código: o agente escreve o roteiro, grava a voz, busca fotos de domínio público com licença e monta um movimento de câmera contínuo sobre um cenário desenhado em Python (Skia), com efeitos sonoros e legendas. Sem modelo de vídeo.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>Cinematic Skill</h1>
+    <p class="lead">Skill para agentes de código que faz documentários e vídeos narrados inteiros em código: o agente escreve o roteiro, grava a voz, busca fotos de domínio público com licença e monta um movimento de câmera contínuo sobre um cenário desenhado em Python (Skia), com efeitos sonoros e legendas. Sem modelo de vídeo.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Moh4696/cinematic-skill">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Moh4696/cinematic-skill</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Moh4696/cinematic-skill">Moh4696/cinematic-skill</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/Moh4696/cinematic-skill#readme">README</a> · <a href="https://github.com/Moh4696/cinematic-skill/blob/main/PROMPT.md">Prompt de exemplo</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~1,7k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Você pede ao agente algo como &quot;um documentário de 90 segundos sobre os irmãos Wright&quot;. Ele escreve o roteiro, grava uma voz, encontra fotos de domínio público e monta o filme como um único movimento de câmera sobre um &quot;mundo&quot; desenhado: um mural de cortiça, uma prancheta, um estúdio.</p>
+<p>Carimbos, marca-textos e contadores aparecem na palavra exata que o narrador fala. No fim, o agente adiciona efeitos sonoros, trilha opcional e legendas gravadas no vídeo.</p>
+<p>Nada é vídeo gerado por IA. Cada quadro é desenhado por código (Skia, em Python), então o filme sai igual toda vez, mudar é barato e trocar a voz retemporiza o filme sozinho. Funciona com Claude Code, Codex, Cursor, Gemini CLI e OpenCode.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>
+<p>Quatro visuais prontos para tipos de vídeo:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Visual</th>
+<th>Imagens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documentário, história, true crime</td>
+<td>Mural de cortiça, ardósia</td>
+<td>Fotos e documentos de arquivo, P&amp;B</td>
+</tr>
+<tr>
+<td>Lançamento de produto, marca, história do fundador</td>
+<td>Estúdio, carvão</td>
+<td>Suas fotos de produto, em cores</td>
+</tr>
+<tr>
+<td>Ciência, engenharia, &quot;como funciona&quot;</td>
+<td>Blueprint, papel</td>
+<td>Diagramas, arquivo ou imagens de IA</td>
+</tr>
+<tr>
+<td>Tecnologia, espaço, trailers</td>
+<td>Noite</td>
+<td>Capturas de tela, renders, imagens de IA</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p>Elementos que servem em todos os visuais:</p>
+<ul>
+<li>fotos e recortes de jornal;</li>
+<li>documentos com citações reais;</li>
+<li>cartões, tipografia grande e contadores rolando;</li>
+<li>carimbos, círculos de caneta e marca-texto;</li>
+<li>barbante vermelho entre fotos;</li>
+<li>mapas de qualquer país, com regiões, rotas e marcadores.</li>
+</ul>
+</li>
+<li>
+<p>Busca e download de imagens no <strong>Wikimedia Commons</strong>, com a licença de cada uma registrada. Arquivos não livres são recusados, e o <code>credits.md</code> é gerado.</p>
+</li>
+<li>
+<p>Efeitos sonoros sintetizados (nada para licenciar), mixagem com ducking e normalização de volume.</p>
+</li>
+<li>
+<p>Quatro estilos de legenda e arquivo SRT.</p>
+</li>
+<li>
+<p>Pausas para aprovação: depois da tabela de cenas, do visual e de um rascunho de 30 segundos.</p>
+</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Um agente de código compatível.</li>
+<li><strong>Python</strong> com <code>skia-python</code>, <code>numpy</code> e <code>pillow</code> (<code>scipy</code> opcional).</li>
+<li><strong>ffmpeg</strong> no PATH.</li>
+<li><strong>Node 22.20+</strong> para instalar pelo <code>npx skills</code>.</li>
+<li>Voz provisória: <code>say</code> (macOS) ou <strong>espeak-ng</strong>. A voz final pode ser qualquer TTS ou uma pessoa.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Pelo <a href="../02-skills-para-agentes/vercel-skills-cli.html">Skills CLI</a>, para vários agentes de uma vez:</p>
+<pre><code class="language-sh">npx skills add Moh4696/cinematic-skill
+</code></pre>
+<p>Como plugin do Claude Code:</p>
+<pre><code>/plugin marketplace add Moh4696/cinematic-skill
+/plugin install cinematic-skill@cinematic-skill
+</code></pre>
+<p>Codex e Gemini CLI:</p>
+<pre><code class="language-sh">codex plugin marketplace add Moh4696/cinematic-skill
+codex plugin add cinematic-skill@cinematic-skill
+gemini extensions install https://github.com/Moh4696/cinematic-skill
+</code></pre>
+<p>Sem Node, há um instalador em shell (<code>install.sh</code>), que clona em <code>~/.cinematic-skill</code>. No Windows, ele precisa do Git Bash ou do WSL.</p>
+<p>Depois, instale as dependências dos scripts e abra uma nova sessão do agente:</p>
+<pre><code class="language-sh">pip install -r requirements.txt
+</code></pre>
+<p>O script <code>check_setup.py</code> da skill confere tudo e diz o que falta.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Peça o filme em linguagem natural, por exemplo: &quot;Faça um vídeo de 60 segundos explicando como funciona o atendimento pelo WhatsApp no nosso produto, no visual de estúdio.&quot;</p>
+<p>O fluxo da skill:</p>
+<ol>
+<li><strong>Roteiro:</strong> pesquisa, checagem de fatos e uma tabela de cenas para você aprovar.</li>
+<li><strong>Voz:</strong> voz provisória para marcar o tempo; depois a voz final, dividida em falas automaticamente.</li>
+<li><strong>Imagens:</strong> Commons, suas fotos ou imagens de IA.</li>
+<li><strong>Cena:</strong> um arquivo Python curto posiciona os elementos no tempo da voz (<code>doc.W(line, &quot;word&quot;)</code>) e move a câmera.</li>
+<li><strong>Revisão:</strong> o agente renderiza quadros e tiras de contato e confere erros conhecidos antes de mostrar o rascunho.</li>
+<li><strong>Som e acabamento:</strong> efeitos, trilha, render paralelo e legendas.</li>
+</ol>
+<p>Para testar o exemplo pronto (o documentário dos irmãos Wright), a partir da pasta da skill:</p>
+<pre><code class="language-sh">cd skills/cinematic-film/scripts
+python3 new_project.py ~/wright --example
+python3 fetch_commons.py get --project ~/wright
+python3 make_map.py --project ~/wright &amp;&amp; python3 prep_assets.py --project ~/wright
+python3 tts_say.py --project ~/wright &amp;&amp; python3 split_takes.py --project ~/wright &amp;&amp; python3 build_narration.py --project ~/wright
+python3 render.py --project ~/wright --size 1280x720 --out out/draft.mp4 --audio audio/narration.m4a
+</code></pre>
+<p>Segundo o README, o filme de 92 segundos renderiza em 1080p em cerca de 6 minutos num notebook com 16 GB.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Documentários curtos, vídeos históricos e explicativos narrados.</li>
+<li>Vídeos de lançamento de produto e história de marca com suas próprias fotos.</li>
+<li>Quando você quer controle total e resultado reproduzível, sem gerar vídeo por IA.</li>
+<li>Para estilos visuais variados (aquarela, pixel, neon), veja o <a href="lemo-opuscar.html">Lemo-Opuscar</a>. Para shorts verticais com personagens, veja o <a href="claude-animated-shorts.html">Claude Animated Shorts</a>.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Windows:</strong> os comandos do README usam <code>python3</code> e <code>~/</code>. No Windows, use <code>python</code> e um caminho completo. A voz provisória precisa do <strong>espeak-ng</strong> instalado, já que o <code>say</code> é só do macOS.</li>
+<li>O projeto é recente (criado em nov/2026) e não tem releases.</li>
+<li>Imagens de IA e fotos próprias entram por sua conta; só o Commons tem a licença conferida pela skill.</li>
+<li>Para conteúdo factual, revise a checagem de fatos do agente antes de publicar.</li>
+<li>O mesmo autor tem o <a href="https://github.com/Moh4696/open-3d-skills">Open 3D Skills</a>, para cenas em three.js e gravação quadro a quadro.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/Moh4696/cinematic-skill#readme">README</a></li>
+<li><a href="https://github.com/Moh4696/cinematic-skill/blob/main/CHANGELOG.md">Changelog</a></li>
+<li><a href="https://github.com/Moh4696/cinematic-skill/tree/main/examples">Exemplos</a></li>
+<li><a href="https://commons.wikimedia.org/">Wikimedia Commons</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

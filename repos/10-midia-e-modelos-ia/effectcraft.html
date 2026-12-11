@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EffectCraft · Repositórios favoritos</title>
+<meta name="description" content="Estúdio open source de motion graphics e composição (no estilo do After Effects) escrito em Rust puro: camadas, keyframes, 308 efeitos, expressões, 3D, Lottie e fila de render, para macOS, Windows, Linux e navegador, com CLI e servidor MCP para agentes. Ainda em alfa.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>EffectCraft</h1>
+    <p class="lead">Estúdio open source de motion graphics e composição (no estilo do After Effects) escrito em Rust puro: camadas, keyframes, 308 efeitos, expressões, 3D, Lottie e fila de render, para macOS, Windows, Linux e navegador, com CLI e servidor MCP para agentes. Ainda em alfa.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/storytold/effectcraft">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">storytold/effectcraft</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/storytold/effectcraft">storytold/effectcraft</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://getartcraft.com/apps/effectcraft">Página no getartcraft.com</a> · <a href="https://github.com/storytold/effectcraft/blob/main/docs/agents.md">docs/agents.md</a></dd></div>
+<div><dt>Linguagem</dt><dd>Rust</dd></div>
+<div><dt>Licença</dt><dd>MIT ou Apache 2.0, à escolha (marca ArtCraft não coberta)</dd></div>
+<div><dt>Estrelas</dt><dd>~9,7k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O EffectCraft é um compositor gratuito para títulos animados, motion graphics e composição de VFX. Você monta uma composição com camadas (sólidos, formas, texto, vídeo, outras composições), anima as propriedades com keyframes, empilha efeitos e renderiza. Painéis, menus e atalhos seguem as convenções de motion design que quem usa After Effects já conhece (Project, Timeline, Effect Controls, Graph Editor, atalhos P, S, R, T, F9 para Easy Ease).</p>
+<p>Foi escrito do zero em Rust, sem FFmpeg: a decodificação e a codificação de vídeo e áudio também são Rust. O projeto é salvo em JSON versionado (<code>.ecproj</code>), legível e fácil de comparar no Git, e tudo é scriptável: ações de menu, edições na timeline e mudanças de propriedade viram comandos, acessíveis por CLI, por um canal de controle JSON e por <strong>MCP</strong>, o que permite um agente de IA montar e renderizar composições.</p>
+<p>É um dos &quot;Crafting Apps&quot; da equipe do <a href="artcraft.html">ArtCraft</a>. O primeiro commit foi em 1º de outubro de 2026 e o projeto está em <strong>alfa</strong>.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Camadas:</strong> sólidos, formas, texto, vídeo, composições aninhadas, nulls, camadas de ajuste, câmeras e luzes; parentesco, track mattes, 38 modos de mesclagem, motion blur.</li>
+<li><strong>Keyframes completos:</strong> linear, Bézier, hold, auto, roving, Easy Ease e Graph Editor com gráficos de valor e de velocidade; remapeamento e esticamento de tempo.</li>
+<li><strong>Formas e máscaras</strong> (trim paths, repeaters, wiggle, merge paths), texto com animadores e seletores de faixa, ferramentas de puppet.</li>
+<li><strong>Expressões em JavaScript</strong> no modelo padrão de motion (<code>wiggle</code>, <code>loopOut</code>, <code>thisComp.layer(&quot;…&quot;)</code>) com pick-whip.</li>
+<li><strong>308 efeitos</strong> (desfoque, correção de cor, distorção, Fractal Noise, simulação de partículas, Shatter, Glow, Echo, áudio, transições) e os 9 Layer Styles.</li>
+<li><strong>3D:</strong> câmeras com profundidade de campo, luzes com sombras suaves por ray tracing.</li>
+<li><strong>Exportação:</strong> H.264, ProRes (com alfa), HEVC, AV1, WebM (VP9 com alfa), sequências PNG/EXR, GIF e WAV/AIFF; <strong>Lottie</strong> para importar e exportar (<code>.json</code> ou <code>.lottie</code>).</li>
+<li><strong>Para agentes:</strong> servidor MCP (<code>effectcraft-cli mcp</code>), CLI com saída JSON e canal de controle com screenshots; o repositório traz um <code>.mcp.json</code> pronto.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>macOS (universal), Windows (x64, x86 ou ARM64), Linux (x86_64, aarch64, riscv64), FreeBSD ou navegador moderno (build WebAssembly).</li>
+<li>Para compilar: <strong>Rust 1.95+</strong>.</li>
+<li>Opcionais: MobileSAM (40 MB, Roto Brush) e MediaPipe Face Landmarker (3,8 MB, rastreio de rosto), baixados nas configurações.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="instaladores">Instaladores</h3>
+<p>O jeito mais fácil é a <a href="https://getartcraft.com/apps/effectcraft">página do EffectCraft no getartcraft.com</a>. Todas as versões estão nas <a href="https://github.com/storytold/effectcraft/releases">Releases</a>, com <code>SHA256SUMS.txt</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Arquivos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td><code>effectcraft-&lt;ver&gt;-windows-x64.msi</code> (ou <code>arm64</code>, <code>x86</code>) e versões portáteis <code>.zip</code>; assinados</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>effectcraft-&lt;ver&gt;-macos-universal.dmg</code> e <code>effectcraft-cli-&lt;ver&gt;-macos-universal.zip</code>; assinados e notarizados</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>AppImage, Flatpak, <code>.deb</code>, <code>.rpm</code> e <code>.tar.gz</code></td>
+</tr>
+<tr>
+<td>Web</td>
+<td><code>effectcraft-web-&lt;ver&gt;.zip</code> para hospedar em servidor estático</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Windows:</strong> por padrão instala só para o seu usuário em <code>%LOCALAPPDATA%\Programs\ArtCraft\EffectCraft</code>, sem pedir administrador. Instalação silenciosa:</p>
+<pre><code class="language-powershell">msiexec /i effectcraft-&lt;ver&gt;-windows-x64.msi /qn INSTALLFOLDER=&quot;D:\Apps\EffectCraft&quot;
+# adicione ALLUSERS=1, num terminal elevado, para instalar para todos os usuários
+</code></pre>
+<h3 id="compilar-do-codigo">Compilar do código</h3>
+<pre><code class="language-sh">git clone https://github.com/storytold/effectcraft
+cd effectcraft
+cargo run --release -p effectcraft          # o app (adicione -- --demo para abrir o projeto de demonstração)
+cargo run --release -p effectcraft-cli -- render --out intro.mp4    # renderiza a demo sem janela
+cargo xtask web --serve 8765                # versão de navegador em http://127.0.0.1:8765/
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<h3 id="linha-de-comando">Linha de comando</h3>
+<pre><code class="language-sh"># muda a posição da camada #1 da composição Main no tempo 0 e salva
+effectcraft-cli set Main '#1' transform/position '[100,360]' --time 0 main.ecproj --save
+# renderiza a composição Main
+effectcraft-cli render --comp Main --out main.mp4
+# exporta a composição como Lottie JSON
+effectcraft-cli exec file.exportLottie '{&quot;comp&quot;:&quot;Main&quot;,&quot;path&quot;:&quot;main.json&quot;}' main.ecproj
+</code></pre>
+<h3 id="agentes-de-ia-mcp">Agentes de IA (MCP)</h3>
+<pre><code class="language-sh">effectcraft-cli mcp          # servidor MCP por stdio (o repositório já traz .mcp.json)
+effectcraft --control 9877   # canal de controle JSON no app aberto
+</code></pre>
+<p>Com o app aberto e a opção <strong>Settings › AI agents</strong> do ArtCraft Launcher ligada, o MCP controla a janela; sem ela, roda sem interface. Exemplos de prompt:</p>
+<ul>
+<li>&quot;Crie no EffectCraft uma composição 1920x1080 de 5 segundos com o título 'Lançamento' entrando com Easy Ease e glow, e renderize em MP4.&quot;</li>
+<li>&quot;Exporte a composição Main como Lottie para usar no site.&quot;</li>
+</ul>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Motion graphics, títulos animados e composição sem pagar licença de After Effects.</li>
+<li>Gerar animações Lottie para web e apps a partir de uma timeline completa.</li>
+<li>Deixar um agente de IA montar e renderizar composições por MCP ou CLI, com projetos versionáveis no Git.</li>
+</ul>
+<p>Para animação em código (React), compare com o <a href="remotion.html">Remotion</a> e o <a href="hyperframes.html">HyperFrames</a>; para Lottie na web, o <a href="../03-design-e-ui/lottie-web.html">lottie-web</a>.</p>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Alfa, não recomendado para trabalho de cliente em produção:</strong> cerca de 91 % dos recursos-alvo existem, mas a equipe estima estar a 45 % do caminho para produção profissional. Lacunas conhecidas em <a href="https://github.com/storytold/effectcraft/blob/main/docs/gaps.md">docs/gaps.md</a>.</li>
+<li><strong>macOS é a plataforma mais testada</strong>; usuários de Windows e Linux encontraram bugs básicos de interação.</li>
+<li>Não abre projetos do After Effects nem usa plugins do SDK dele; só o formato <code>.ecproj</code>.</li>
+<li>No Linux com Wayland nativo, arrastar arquivos não funciona; use File › Import ou rode via XWayland (<code>env -u WAYLAND_DISPLAY effectcraft</code>).</li>
+<li><strong>Marca:</strong> o nome e os logos ArtCraft não estão na licença; forks precisam removê-los.</li>
+<li>Sem telemetria e sem acesso à rede a menos que você peça. O projeto diz trabalhar em &quot;sala limpa&quot;, sem copiar código, ícones ou presets proprietários.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/storytold/effectcraft#readme">README</a></li>
+<li><a href="https://getartcraft.com/apps/effectcraft">Downloads</a> · <a href="https://github.com/storytold/effectcraft/releases">Releases</a></li>
+<li><a href="https://github.com/storytold/effectcraft/blob/main/docs/agents.md">Agentes e MCP</a> · <a href="https://github.com/storytold/effectcraft/blob/main/docs/control-protocol.md">Protocolo de controle</a></li>
+<li><a href="https://github.com/storytold/effectcraft/blob/main/ROADMAP.md">Roadmap</a> · <a href="https://github.com/storytold/effectcraft/blob/main/docs/target-app-parity.md">Paridade de recursos</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

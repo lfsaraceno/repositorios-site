@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Higgsfield Skills · Repositórios favoritos</title>
+<meta name="description" content="Skills oficiais da Higgsfield AI para agentes: geração de imagem, vídeo, 3D e áudio em mais de 30 modelos, fotos de produto, identidade visual completa, anúncios com avatar, miniaturas do YouTube e sites publicados no Cloudflare.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>Higgsfield Skills</h1>
+    <p class="lead">Skills oficiais da Higgsfield AI para agentes: geração de imagem, vídeo, 3D e áudio em mais de 30 modelos, fotos de produto, identidade visual completa, anúncios com avatar, miniaturas do YouTube e sites publicados no Cloudflare.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/higgsfield-ai/skills">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">higgsfield-ai/skills</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/higgsfield-ai/skills">higgsfield-ai/skills</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://higgsfield.ai">higgsfield.ai</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python (skills em Markdown)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~2,2k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>É o pacote oficial de skills da Higgsfield AI, plataforma paga de geração de imagem e vídeo. As skills ensinam o agente (Claude Code, Cursor, Codex e outros) a usar o Higgsfield CLI. Todo o trabalho de geração roda na sua conta Higgsfield.</p>
+<p>São 9 skills que se encadeiam. Você treina um rosto com <code>soul-id</code>, usa a referência em <code>generate</code>, e <code>websites</code> embute as imagens e vídeos gerados num site.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong><code>higgsfield-generate</code>:</strong> imagem, vídeo, 3D e áudio em mais de 30 modelos (Nano Banana 2, Veo 3.1, Kling 3.0, Seedance 2.5, Flux 2, GPT Image 2.6 e outros). Inclui:
+<ul>
+<li><strong>Marketing Studio:</strong> anúncios com avatares e produtos em 9 modos (UGC, unboxing, review, comercial de TV, provador virtual).</li>
+<li><strong>Virality Predictor:</strong> dá nota a vídeos prontos.</li>
+</ul>
+</li>
+<li><strong><code>higgsfield-soul-id</code>:</strong> treina uma identidade facial reutilizável com 5 a 20 fotos.</li>
+<li><strong><code>higgsfield-product-photoshoot</code>:</strong> fotos de produto em 10 modos (estúdio, lifestyle, Pinterest, banner, pacote de anúncios, provador virtual, restyle).</li>
+<li><strong><code>higgsfield-brandkit</code>:</strong> identidade visual completa: paleta, logo em SVG editável, tipografia, mockups, embalagem e brandbook em PPTX/PDF.</li>
+<li><strong><code>higgsfield-marketplace-cards</code>:</strong> imagem principal, imagens secundárias e módulos estilo A+ para marketplaces.</li>
+<li><strong><code>higgsfield-websites</code>:</strong> cria, edita e publica sites e jogos de navegador (React 19 + TanStack Start) como Cloudflare Worker.</li>
+<li><strong><code>higgsfield-faceless-video</code>:</strong> vídeos explicativos narrados sem apresentador.</li>
+<li><strong><code>higgsfield-youtube-thumbnail</code>:</strong> miniaturas do YouTube e capas verticais.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Conta na <a href="https://higgsfield.ai">Higgsfield AI</a>. A geração consome créditos da conta (<code>higgsfield account</code> mostra o saldo).</li>
+<li>Higgsfield CLI. No Windows, instale pelo npm: <code>npm install -g @higgsfield/cli</code>.</li>
+<li>Node.js (para <code>npx skills</code>) ou GitHub CLI 2.90+ (para <code>gh skill</code>).</li>
+<li><code>higgsfield-websites</code>: também <code>git</code> e <a href="https://bun.sh">Bun</a>.</li>
+<li><code>higgsfield-brandkit</code>: para exportações completas pode precisar de Playwright Chromium, ImageMagick, librsvg, LibreOffice, Poppler e Fontconfig. A skill pergunta antes de instalar.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>Escolha uma opção. Todas cuidam da instalação e do login do CLI.</p>
+<h3 id="npx-skills-recomendado-varios-agentes"><code>npx skills</code> (recomendado, vários agentes)</h3>
+<pre><code class="language-bash">npx skills add higgsfield-ai/skills
+</code></pre>
+<h3 id="github-cli">GitHub CLI</h3>
+<pre><code class="language-bash">gh skill install higgsfield-ai/skills
+</code></pre>
+<h3 id="marketplace-do-claude-code">Marketplace do Claude Code</h3>
+<pre><code class="language-text">/plugin marketplace add higgsfield-ai/skills
+/plugin install higgsfield@higgsfield
+</code></pre>
+<h3 id="login-no-cli-se-for-instalar-a-mao">Login no CLI (se for instalar à mão)</h3>
+<pre><code class="language-bash">npm install -g @higgsfield/cli
+higgsfield auth login
+</code></pre>
+<p>No Linux/macOS também há o script <code>install.sh</code> do CLI e o Homebrew (<code>brew install higgsfield-ai/tap/higgsfield</code>).</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No Claude Code, as skills são chamadas como <code>/higgsfield:&lt;nome&gt;</code>. Exemplos:</p>
+<pre><code class="language-text">/higgsfield:higgsfield-generate
+/higgsfield:higgsfield-product-photoshoot
+/higgsfield:higgsfield-brandkit
+/higgsfield:higgsfield-youtube-thumbnail
+</code></pre>
+<p>Para testar a instalação, peça ao agente: &quot;Generate a minimal test image with Higgsfield.&quot; Ele deve rodar:</p>
+<pre><code class="language-bash">higgsfield generate create z_image --prompt &quot;test&quot; --wait
+</code></pre>
+<p>O comando devolve a URL da imagem.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Você já usa (ou vai assinar) a Higgsfield e quer pedir imagens, vídeos e anúncios direto do agente.</li>
+<li>Montar fotos de produto, cards de marketplace e anúncios UGC em lote.</li>
+<li>Criar identidade visual e brandbook a partir de um briefing.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Serviço pago:</strong> as skills são MIT, mas tudo o que é gerado gasta créditos da conta Higgsfield. O README não informa preços.</li>
+<li>O instalador do Higgsfield CLI é <code>curl ... | sh</code>. No Windows, use o pacote npm.</li>
+<li><strong><code>soul-id</code> treina com fotos de rosto.</strong> Use só fotos de quem autorizou. Dados biométricos são sensíveis pela LGPD.</li>
+<li>Relacionadas no catálogo: <a href="../10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a> e <a href="../10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a> são alternativas open source ao estúdio. As <a href="awesome-genmedia-skills.html">Awesome GenMedia Skills</a> reúnem skills de geração de mídia de vários fornecedores.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/higgsfield-ai/skills">README do projeto</a></li>
+<li><a href="https://github.com/higgsfield-ai/skills/blob/main/INSTALL.md">Guia de instalação</a></li>
+<li><a href="https://github.com/higgsfield-ai/cli">Higgsfield CLI</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/email-marketing-bible.html">Email Marketing Bible</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-seo-claude.html">GEO-SEO Claude</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/juridico-open.html">Jurídico Open</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-ads.html">Paid Ads (Claude Ads)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/story-loop-skill.html">Story Loop</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

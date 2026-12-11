@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manim (Community Edition) · Repositórios favoritos</title>
+<meta name="description" content="Motor de animação em Python para vídeos explicativos de matemática no estilo 3Blue1Brown: você descreve a cena em código e o Manim renderiza o vídeo. Esta é a versão mantida pela comunidade (ManimCE).">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>Manim (Community Edition)</h1>
+    <p class="lead">Motor de animação em Python para vídeos explicativos de matemática no estilo 3Blue1Brown: você descreve a cena em código e o Manim renderiza o vídeo. Esta é a versão mantida pela comunidade (ManimCE).</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/ManimCommunity/manim">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">ManimCommunity/manim</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/ManimCommunity/manim">ManimCommunity/manim</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://www.manim.community">manim.community</a> · <a href="https://docs.manim.community/">Documentação</a> · <a href="https://try.manim.community/">Testar online</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT (dupla: 3blue1brown LLC e Manim Community Developers)</dd></div>
+<div><dt>Estrelas</dt><dd>~44k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Manim cria animações precisas de forma programática, como nos vídeos do canal 3Blue1Brown. Você escreve uma classe <code>Scene</code> em Python com objetos (círculos, quadrados, equações, gráficos) e animações (<code>Create</code>, <code>Transform</code>, <code>FadeOut</code>), e a linha de comando renderiza o vídeo.</p>
+<p>Existem duas versões. O original, <a href="https://github.com/3b1b/manim">3b1b/manim</a>, é mantido por Grant Sanderson para os próprios vídeos. A <strong>Community Edition</strong> (este repositório) é um fork mantido pela comunidade, recomendado por ter desenvolvimento contínuo, mais recursos, documentação melhor e manutenção mais ativa. As duas <strong>não são compatíveis</strong>: instruções de uma quebram a outra.</p>
+<p>É a base usada pelas skills de agentes do catálogo que geram animações matemáticas.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Cenas descritas em Python com objetos geométricos, texto, equações em LaTeX e gráficos.</li>
+<li>Animações de transformação, criação, entrada e saída, com controle de tempo.</li>
+<li>Renderização em várias qualidades, com prévia automática (<code>-p</code>) e modo rápido (<code>-ql</code>).</li>
+<li>Mágica <code>%%manim</code> para JupyterLab e Jupyter clássico.</li>
+<li>Imagem Docker oficial (<code>manimcommunity/manim</code>) e ambiente Jupyter online para testar sem instalar.</li>
+<li>Galeria oficial de exemplos.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Python</strong> (o guia oficial recomenda instalar pelo gerenciador <code>uv</code>).</li>
+<li><strong>LaTeX</strong> é opcional, só para fórmulas; no Windows, a documentação recomenda o <strong>MiKTeX</strong>.</li>
+<li>No Windows, <code>uv add manim</code> pode pedir o <strong>Microsoft Visual C++</strong>; no macOS, são necessários <code>cairo</code> e <code>pkg-config</code> (via Homebrew).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p>O README remete à <a href="https://docs.manim.community/en/stable/installation.html">documentação de instalação</a>, que recomenda o <code>uv</code>:</p>
+<pre><code class="language-sh">uv python install          # instala o Python
+uv init manimations        # cria o projeto
+cd manimations
+uv add manim               # instala o Manim no projeto
+uv run manim checkhealth   # confere se tudo está funcionando
+</code></pre>
+<p>A documentação também traz caminhos para <strong>conda</strong>, <strong>Docker</strong> (<code>manimcommunity/manim</code>) e <strong>Jupyter via Binder/Google Colab</strong>.</p>
+<p><strong>Atenção:</strong> essas instruções valem só para a Community Edition. Não misture com as do 3b1b/manim.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Cena de exemplo do README, salva em <code>example.py</code>:</p>
+<pre><code class="language-python">from manim import *
+
+
+class SquareToCircle(Scene):
+    def construct(self):
+        circle = Circle()
+        square = Square()
+        square.flip(RIGHT)
+        square.rotate(-3 * TAU / 8)
+        circle.set_fill(PINK, opacity=0.5)
+
+        self.play(Create(square))
+        self.play(Transform(square, circle))
+        self.play(FadeOut(square))
+</code></pre>
+<pre><code class="language-sh">manim -p -ql example.py SquareToCircle   # renderiza em baixa qualidade e abre o vídeo
+manim -s example.py SquareToCircle       # pula para o fim e mostra só o último quadro
+manim -n 2 example.py SquareToCircle     # começa a partir da 2ª animação da cena
+manim -f example.py SquareToCircle       # mostra o arquivo no gerenciador de arquivos
+</code></pre>
+<p>Com agentes, peça a cena em linguagem natural e deixe o agente escrever a classe <code>Scene</code>, por exemplo: &quot;Crie uma animação Manim mostrando a derivada como inclinação da reta tangente, 20 segundos.&quot;</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos explicativos de matemática, física, ciência de dados ou algoritmos.</li>
+<li>Animações didáticas precisas para aulas e cursos, geradas por código.</li>
+<li>Base para agentes: as skills <a href="../12-animacao-e-desenho/manim-skill.html">Manim Skill</a> e <a href="../12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a> ensinam o agente a escrever cenas para este motor.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Duas versões incompatíveis:</strong> ManimCE (este) e 3b1b/manim. Escolha uma antes de instalar.</li>
+<li>O projeto está passando por uma refatoração grande; contribuições com recursos novos não estão sendo aceitas no momento.</li>
+<li>LaTeX completo é pesado; só instale se precisar de fórmulas.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://docs.manim.community/">Documentação</a></li>
+<li><a href="https://docs.manim.community/en/stable/installation.html">Instalação</a></li>
+<li><a href="https://docs.manim.community/en/stable/examples.html">Galeria de exemplos</a></li>
+<li><a href="https://try.manim.community/">Testar online</a></li>
+<li><a href="https://hub.docker.com/r/manimcommunity/manim">Imagem Docker</a></li>
+<li><a href="https://github.com/3b1b/manim">Manim original (3b1b)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

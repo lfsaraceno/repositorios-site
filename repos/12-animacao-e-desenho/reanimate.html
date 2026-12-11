@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reanimate · Repositórios favoritos</title>
+<meta name="description" content="Skill do Claude Code que faz engenharia reversa de uma animação (site ao vivo, gravação de tela, mp4, gif ou Lottie) quadro a quadro, recria no seu código e filma a cópia do mesmo jeito até os números baterem.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>reanimate</h1>
+    <p class="lead">Skill do Claude Code que faz engenharia reversa de uma animação (site ao vivo, gravação de tela, mp4, gif ou Lottie) quadro a quadro, recria no seu código e filma a cópia do mesmo jeito até os números baterem.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/NiazMorshed2007/reanimate">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">NiazMorshed2007/reanimate</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/NiazMorshed2007/reanimate">NiazMorshed2007/reanimate</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://reanimate.niazmorshed.dev/demo.mp4">Vídeo de demonstração</a></dd></div>
+<div><dt>Linguagem</dt><dd>JavaScript/TypeScript (scripts em Bun)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~3,6k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Pedir a um agente para recriar uma animação a partir de um link ou print costuma dar errado: ele faz uma passada, declara pronto e erra, porque não enxerga o movimento nem sabe o quanto ficou longe. O reanimate resolve isso medindo.</p>
+<p>Ele grava o original num navegador headless com viewport e taxa de quadros fixas, transforma o que viu numa especificação (elemento, propriedade, início, duração, de → para, easing, stagger), escreve a animação com o que o seu projeto já usa (CSS, Framer Motion, GSAP, three.js), grava a cópia do mesmo jeito e compara tempo, easing e pixels. Repete corrigindo a maior diferença, em geral de 2 a 5 rodadas; o que não bater depois de 5 vai para o relatório, com o motivo.</p>
+<p>Para canvas, WebGL e 3D, grava as chamadas de GPU (shaders, uniforms, draw calls, cena do three.js) num relógio virtual que deixa cada captura idêntica. Os exemplos do README recriam animações de vercel.com, stripe.com, clerk.com, resend.com e outros, a maioria em 30 a 90 minutos.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Fontes:</strong> site ao vivo, gravação de tela, mp4, gif ou arquivo Lottie, com recorte de trecho (<code>0:03 to 0:05</code>).</li>
+<li><strong>Ciclo gravar → especificar → construir → verificar → repetir</strong>, com folhas lado a lado (referência, cópia, diferença).</li>
+<li><strong>Três níveis de fidelidade:</strong> &quot;se move igual&quot; (padrão: gatilho, ordem, stagger, tempo dentro de 80 ms, família de easing, distância), &quot;igual em tudo&quot; (≤ 2 % de pixels diferentes, fontes, cores, espaçamento) e &quot;clone + suas adições&quot;.</li>
+<li><strong>Gatilhos de captura:</strong> load, scroll, hover, leave, caminho do ponteiro, drag, click.</li>
+<li><strong>Rastreio de GPU</strong> (<code>--gl</code>) para WebGL, WebGPU e canvas 2D, com acesso às cenas de three.js, Pixi, PlayCanvas, Babylon e OGL, inclusive em workers.</li>
+<li><strong>Relógio virtual</strong> (<code>--clock virtual</code>) com <code>Math.random</code> semeado: capturas byte a byte idênticas.</li>
+<li><strong>Ajuste de easing e molas</strong> a partir dos quadros (<code>easing.ts</code>), detecção de overshoot.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Bun 1.1+</strong>, no macOS ou Linux. <strong>Windows não foi testado.</strong></li>
+<li>Na primeira execução, baixa um ffmpeg estático para a pasta da skill e o Chromium do Playwright (cerca de 250 MB no total).</li>
+<li>Não precisa de chave de API.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-sh">npx skills add NiazMorshed2007/reanimate -g
+</code></pre>
+<p>O <a href="https://skills.sh">skills CLI</a> pergunta para quais agentes instalar; adicione <code>-a claude-code</code> para pular a pergunta. Outros agentes que leem <code>SKILL.md</code> podem instalar, mas só foi testado no Claude Code. Só a pasta <code>skills/reanimate/</code> é instalada.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No Claude Code, diga o que quer, onde está e para onde vai:</p>
+<pre><code class="language-text">/reanimate the hero entrance on https://example.com, into components/Hero.tsx
+/reanimate this loader, 0:03 to 0:05 of ~/Downloads/loader.mov
+/reanimate the card hover in this gif, match it exactly
+/reanimate the logo marquee from https://example.com, with our logos and pause on hover
+</code></pre>
+<p>Frases que mudam o nível de fidelidade:</p>
+<ul>
+<li>&quot;clone this animation&quot;: se move igual (padrão).</li>
+<li>&quot;match it exactly&quot; ou &quot;pixel-perfect&quot;: igual em tudo.</li>
+<li>&quot;clone X and add Y&quot;: copia e mantém suas adições separadas.</li>
+</ul>
+<p>Scripts internos que o agente usa: <code>capture.ts</code> (grava a página), <code>gl.ts</code> (lê o rastreio de GPU e compara referência e clone), <code>frames.ts</code>, <code>compare.ts</code>, <code>easing.ts</code> e <code>sheet.ts</code>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Estudar e recriar uma microinteração ou animação de hero que você viu em outro site, como ponto de partida para a sua.</li>
+<li>Transformar uma gravação de tela ou um gif de referência em código (CSS, Framer Motion, GSAP, three.js).</li>
+<li>Conferir com números se uma animação implementada bate com o design de referência.</li>
+</ul>
+<p>Para criar animações do zero com princípios de motion design, veja a <a href="motion-design-skill.html">Motion Design Skill</a>; para recriar uma página inteira, o <a href="../03-design-e-ui/ai-website-cloner-template.html">AI Website Cloner Template</a>.</p>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Direitos autorais:</strong> ele clona o que você apontar. Fontes, imagens e código de outro site continuam dos donos; confira se pode usar o que copiar.</li>
+<li>Páginas com login, YouTube e Loom não podem ser gravadas diretamente; use uma gravação de tela.</li>
+<li>Molas físicas são estimadas pelo overshoot e tempo de acomodação, não lidas do código. Canvas dentro de iframe precisa da URL do próprio iframe.</li>
+<li><code>--gpu hardware</code> usa a GPU real (Linux/Vulkan não testado); o padrão, SwiftShader, é mais lento mas dá os mesmos pixels em qualquer máquina.</li>
+<li>Projeto novo: criado em out/2026.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/NiazMorshed2007/reanimate#readme">README</a></li>
+<li><a href="https://reanimate.niazmorshed.dev/demo.mp4">Vídeo de demonstração</a></li>
+<li><a href="https://github.com/NiazMorshed2007/reanimate/blob/main/skills/reanimate/references/webgl.md">Referência de WebGL</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

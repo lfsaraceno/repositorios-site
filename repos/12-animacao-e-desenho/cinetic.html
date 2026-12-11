@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinetic · Repositórios favoritos</title>
+<meta name="description" content="Skill que faz o agente de código dirigir filmes curtos em Remotion (vídeos de lançamento, de novidades, teasers, clipes sociais e walkthroughs de UI), com método de direção, biblioteca de 192 peças de movimento, som licenciado e ferramentas que medem o ritmo.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>cinetic</h1>
+    <p class="lead">Skill que faz o agente de código dirigir filmes curtos em Remotion (vídeos de lançamento, de novidades, teasers, clipes sociais e walkthroughs de UI), com método de direção, biblioteca de 192 peças de movimento, som licenciado e ferramentas que medem o ritmo.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Leonxlnx/cinetic">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Leonxlnx/cinetic</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/Leonxlnx/cinetic#readme">README</a> · <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/setup.md">docs/setup.md</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT (Remotion tem licença própria)</dd></div>
+<div><dt>Estrelas</dt><dd>~1,7k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O cinetic (cinema + kinetic) parte de uma ideia: a diferença entre um vídeo de template e um filme de lançamento de estúdio é <strong>direção</strong>, não efeitos. Em vez de deixar o agente empilhar componentes de animação, a skill dá a ele um método de diretor: primeiro a história (quem quer o quê, a virada, o desfecho), depois o conceito e as batidas, com uma batida nova a cada 0,8 a 2,2 s, um único &quot;mundo&quot; visual por filme e transições que carregam o objeto em foco (o botão vira a barra de progresso, a câmera mergulha num card e o interior dele é a próxima cena).</p>
+<p>Por baixo vem um kit Remotion que já sai com cara premium: tipografia cinética, câmera 3D com zoom em escala logarítmica, UI de produto dirigida por um ponteiro real, transições e tratamento de imagem. Logos vêm do Simple Icons ou da versão oficial mais recente, ícones do Lucide, e efeitos sonoros e músicas de catálogos licenciados, posicionados no quadro exato.</p>
+<p>O agente mede o próprio trabalho: gera uma folha com 36 quadros do filme, exporta as transições, mede ritmo, pausas, quadros vazios e &quot;travadas&quot;, pontua com uma rubrica de 20 itens e faz pelo menos duas passadas de movimento e duas de polimento antes do master. A versão 2 tem um vídeo de lançamento feito pela própria skill.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Método de direção:</strong> <code>BRIEF.md</code> (produto como entrada → saída, recursos, marca) e <code>BEATS.md</code> (história em cinco linhas, conceito, uma linha por batida com o que se vê, o que se move, a transição e o som).</li>
+<li><strong>Biblioteca de 192 peças prontas</strong> (tipo, transições, efeitos, câmera, UI de produto, telas, objetos e marcas, fundos, presets), buscada por função, assunto ou clima com <code>frames.mjs library</code>.</li>
+<li><strong>Referências de movimento</strong> por o que se move (texto, entradas, saídas, transições, câmera, cards e UI, imagem, efeitos, som), 15 mundos gráficos e um guia de gosto com os sinais de vídeo feito por IA.</li>
+<li><strong>Kit Remotion:</strong> texto com máscara, palavras no tempo da batida, digitação em ritmo humano, odômetros, câmera 3D, blocos 3D com texto nas faces, UI (janelas, chat, terminais, toasts) e transições (íris, mosaico, push, zoom-through).</li>
+<li><strong>Som licenciado</strong> sincronizado ao quadro, com pausa antes do impacto e música que ecoa sob o card final.</li>
+<li><strong>Ferramentas de medição:</strong> <code>sheet</code>, <code>strip</code>, <code>joins</code>, <code>motion</code> (pops, paradas secas, saltos) e <code>check</code> (ritmo, pausas, vazios, excesso, final).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Node 22+</strong> e <strong>ffmpeg 6+</strong> (com ffprobe). Não precisa de Python.</li>
+<li>Chromium: o Remotion baixa o próprio shell headless no primeiro render.</li>
+<li><strong>Licença do Remotion</strong> se você precisar (grátis para pessoas físicas e empresas de até 3 pessoas).</li>
+<li>Acesso à rede para buscar sons, músicas e logos; o render funciona offline.</li>
+<li>Render é pesado. Em GPU instável, use <code>CINETIC_GL=swangle</code> para renderizar na CPU.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="skills-cli-recomendado">Skills CLI (recomendado)</h3>
+<pre><code class="language-bash">npx skills add Leonxlnx/cinetic                       # interativo
+npx skills add Leonxlnx/cinetic -g -a claude-code -y  # global no Claude Code, sem perguntas
+npx skills add Leonxlnx/cinetic#v2.0.0                # fixa uma versão
+</code></pre>
+<p>No Claude Code a skill fica em <code>.claude/skills/cinetic</code> (projeto) ou <code>~/.claude/skills/cinetic</code> (com <code>-g</code>). O mesmo comando instala para Codex, Cursor e outros com <code>-a</code>.</p>
+<h3 id="marketplace-de-plugins-do-claude-code">Marketplace de plugins do Claude Code</h3>
+<pre><code class="language-text">/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic
+</code></pre>
+<p>Para atualizar: <code>/plugin marketplace update cinetic</code> e depois <code>/plugin</code> &gt; Installed &gt; cinetic &gt; Update now.</p>
+<h3 id="manual">Manual</h3>
+<pre><code class="language-bash">curl -L -o cinetic.skill https://github.com/Leonxlnx/cinetic/releases/latest/download/cinetic.skill
+mkdir -p ~/.claude/skills
+unzip cinetic.skill -d ~/.claude/skills/
+</code></pre>
+<p>Para atualizar uma instalação manual, apague <code>~/.claude/skills/cinetic</code> antes e repita.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>A skill carrega sozinha quando você pede um vídeo, ou diretamente com <code>/cinetic:cinetic</code> (plugin). Exemplo de prompt do README:</p>
+<pre><code class="language-text">Make a 30-second launch film for our database branching tool. It works with GitHub and Vercel. Invent the brand.
+</code></pre>
+<p>Outros exemplos:</p>
+<ul>
+<li>&quot;Faça um vídeo de 20 segundos mostrando a nova tela de relatórios do nosso app, formato vertical para Reels.&quot;</li>
+<li>&quot;Crie um teaser de 10 segundos para o lançamento, só tipografia cinética e o logo no final.&quot;</li>
+</ul>
+<p>Fluxo que o agente segue: <code>new-film.mjs</code> cria o projeto Remotion com o kit, ele escreve <code>BRIEF.md</code> e <code>BEATS.md</code>, constrói seção por seção conferindo a folha de 36 quadros, busca sons e música, mede a prévia (<code>motion</code>, <code>check</code>), renderiza o master e escreve <code>CREDITS.md</code>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos de lançamento, de novidades ou walkthroughs de produto feitos pelo agente, com acabamento de estúdio.</li>
+<li>Clipes curtos para redes sociais a partir do próprio produto, sem editor de vídeo.</li>
+</ul>
+<p>Para o Remotion em si, veja <a href="../10-midia-e-modelos-ia/remotion.html">Remotion</a> e as <a href="remotion-skills.html">Remotion Skills</a> oficiais; o cinetic acrescenta direção, biblioteca e medição. O <a href="motionmaxxing.html">motionmaxxing</a> tem proposta parecida, mas anima em HTML + GSAP em vez de Remotion.</p>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença do Remotion:</strong> o cinetic é MIT, mas o Remotion exige licença paga para empresas com mais de 3 pessoas.</li>
+<li><strong>Créditos de áudio:</strong> parte das músicas (Kevin MacLeod / incompetech.com) é CC BY 4.0 e exige crédito; a skill gera <code>CREDITS.md</code>. Os logos são marcas dos donos.</li>
+<li>Os filmes de exemplo em <code>kit/src/films/</code> são anteriores às regras atuais: servem para ver como o kit é ligado, não como padrão.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/Leonxlnx/cinetic#readme">README</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/setup.md">Setup</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/releases">Releases</a></li>
+<li><a href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-2-launch.mp4">Vídeo de lançamento do cinetic 2</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

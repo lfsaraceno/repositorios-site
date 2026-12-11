@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeMoCap · Repositórios favoritos</title>
+<meta name="description" content="Captura de movimento gratuita com webcams comuns: grava uma pessoa com uma ou mais câmeras, calcula o esqueleto em 3D e exporta para Blender, FBX, BVH ou glTF. Sem roupa com sensores nem estúdio.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>FreeMoCap</h1>
+    <p class="lead">Captura de movimento gratuita com webcams comuns: grava uma pessoa com uma ou mais câmeras, calcula o esqueleto em 3D e exporta para Blender, FBX, BVH ou glTF. Sem roupa com sensores nem estúdio.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/freemocap/freemocap">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">freemocap/freemocap</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/freemocap/freemocap">freemocap/freemocap</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="http://freemocap.org">freemocap.org</a> · <a href="https://docs.freemocap.org/">Documentação</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python e TypeScript</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0</dd></div>
+<div><dt>Estrelas</dt><dd>~11k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O FreeMoCap é um sistema de captura de movimento (motion capture) livre, de baixo custo e de nível de pesquisa. Ele funciona com qualquer câmera e foi feito para pesquisa científica, ensino e treinamento.</p>
+<p>Você grava a pessoa com webcams, calibra as câmeras com um tabuleiro impresso e o programa reconstrói o movimento do corpo em 3D. O resultado pode virar animação de personagem em 3D.</p>
+<p>O projeto está em transição: a <strong>2.0</strong> ainda é alfa (v2.0.0-alpha.26, nov/2026), com interface nova em React/Electron e servidor em Python. A 1.x segue disponível como versão legada.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Captura de movimento só com webcams comuns.</li>
+<li>Calibração de várias câmeras com tabuleiro <strong>ChArUco</strong> impresso.</li>
+<li>Rastreamento acelerado por GPU NVIDIA (CUDA) ou só em CPU.</li>
+<li>Exportação para Blender e para FBX, BVH e glTF (há guias na documentação).</li>
+<li>Aplicativo empacotado para Windows, macOS (Apple Silicon) e Linux.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Câmeras:</strong> uma no mínimo, <strong>três recomendadas</strong>, mais um tabuleiro ChArUco impresso para calibrar.</li>
+<li>Placa NVIDIA é opcional; sem ela, use a versão CPU.</li>
+<li>Para rodar pelo código: <a href="https://github.com/astral-sh/uv"><code>uv</code></a> e <a href="https://nodejs.org/en/download/">Node.js</a>.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>Aplicativo (recomendado pela documentação):</strong> baixe em <a href="https://freemocap.org/download">freemocap.org/download</a> ou nas <a href="https://github.com/freemocap/freemocap/releases">releases</a>. No Windows, o arquivo da release atual é <code>freemocap_2.0.0-alpha.26_windows-x64-cpu.exe</code>. A documentação cita uma versão CUDA para quem tem placa NVIDIA.</p>
+<p><strong>Pelo pip (versão 1.x):</strong> em um ambiente Python 3.9 a 3.11 (3.11 recomendado), escolha um extra. Sem extra, o rastreador não é instalado.</p>
+<pre><code class="language-sh">pip install freemocap[cuda]   # Windows/Linux com GPU NVIDIA
+pip install freemocap[cpu]    # macOS, ou Windows/Linux sem GPU suportada
+freemocap                     # abre a interface
+</code></pre>
+<p><strong>Pelo código (2.0):</strong> dependências vêm de repositórios privados via <code>uv</code>, então <code>pip install -e .</code> não funciona.</p>
+<pre><code class="language-sh">git clone https://github.com/freemocap/freemocap
+cd freemocap
+uv venv
+uv sync                                  # GPU NVIDIA no Windows/Linux, CPU no macOS
+uv sync --no-default-groups --group cpu  # força CPU (Windows/Linux sem GPU)
+uv run python freemocap/__main__.py      # servidor em http://localhost:8005
+</code></pre>
+<p>Em outro terminal, abra a interface:</p>
+<pre><code class="language-sh">cd freemocap-ui
+npm install
+npm run dev
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ol>
+<li>Imprima o tabuleiro ChArUco e posicione as câmeras ao redor da área de gravação.</li>
+<li>Grave a calibração mostrando o tabuleiro para as câmeras.</li>
+<li>Grave a pessoa se movimentando.</li>
+<li>Processe a gravação para gerar o esqueleto 3D.</li>
+<li>Exporte para Blender, FBX, BVH ou glTF.</li>
+</ol>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Animar personagens 3D com movimento real, sem equipamento caro de mocap.</li>
+<li>Pesquisa e ensino de biomecânica e movimento humano.</li>
+<li>Combina com as <a href="../02-skills-para-agentes/blender-skills.html">Blender Skills</a> para levar o movimento para o Blender com ajuda do agente.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Projeto em alfa.</strong> O próprio README avisa: &quot;It might break!&quot;. Para algo mais estável, use a 1.x pelo pip.</li>
+<li><strong>Windows, pelo código:</strong> o README manda ativar o ambiente com <code>.venv/bin/activate</code>, mas no Windows a pasta é <code>.venv\Scripts</code>. Usar <code>uv run ...</code>, como acima, dispensa ativar o ambiente.</li>
+<li><strong>Licença AGPL-3.0:</strong> usar em um serviço online exige publicar o código. Os mantenedores oferecem licença comercial negociada.</li>
+<li>A página de instalação da documentação diz que foi rascunhada por IA e pode ter imprecisões.</li>
+<li>Gravações de pessoas são dados pessoais; colete consentimento (LGPD).</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="http://freemocap.org">Site oficial</a></li>
+<li><a href="https://docs.freemocap.org/">Documentação</a></li>
+<li><a href="https://github.com/freemocap/freemocap/releases">Releases</a></li>
+<li><a href="https://pypi.org/project/freemocap/">Pacote no PyPI</a></li>
+<li><a href="https://discord.gg/SgdnzbHDTG">Discord</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 11/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>
