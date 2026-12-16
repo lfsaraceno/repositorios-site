@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PastePlus · Repositórios favoritos</title>
+<meta name="description" content="App nativo e gratuito para macOS e Windows que junta histórico da área de transferência, captura de tela com anotações e rolagem, gravação de tela com zoom automático, imagens fixadas na tela, colagem, OCR e lista de tarefas local. Substitui Paste/Maccy, CleanShot X/Snipaste e Screen Studio num app só, 100% offline.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>PastePlus</h1>
+    <p class="lead">App nativo e gratuito para macOS e Windows que junta histórico da área de transferência, captura de tela com anotações e rolagem, gravação de tela com zoom automático, imagens fixadas na tela, colagem, OCR e lista de tarefas local. Substitui Paste/Maccy, CleanShot X/Snipaste e Screen Studio num app só, 100% offline.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/k7airos/PastePlus">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">k7airos/PastePlus</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/k7airos/PastePlus">k7airos/PastePlus</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://pasteplus.akang.store/en">pasteplus.akang.store</a> · <a href="https://github.com/k7airos/PastePlus#readme">README</a> · <a href="https://github.com/k7airos/PastePlus/releases">Releases</a></dd></div>
+<div><dt>Linguagem</dt><dd>Swift 6 (macOS) e C# / WinUI 3 (Windows)</dd></div>
+<div><dt>Licença</dt><dd>GPL-3.0 (com licença comercial à parte)</dd></div>
+<div><dt>Estrelas</dt><dd>~185 (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Muita gente monta o fluxo de trabalho no desktop com três ou quatro apps pagos: um gerenciador de área de transferência, uma ferramenta de captura e anotação de tela e um gravador com zoom automático. O PastePlus reúne tudo isso num app nativo (sem Electron), com os dados num banco SQLite local, sem conta e sem nuvem.</p>
+<p>São duas bases de código nativas: Swift 6 no macOS e C# / WinUI 3 com Native AOT no Windows. As duas usam o mesmo esquema de banco e os mesmos atalhos, então o fluxo é igual nos dois sistemas. O site tem uma prévia interativa da interface que roda no navegador.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Histórico da área de transferência:</strong> texto, links, cores, imagens e arquivos (só o caminho, sem carregar o arquivo na memória), com busca por conteúdo e pelo app de origem. Gerenciadores de senha ficam de fora.</li>
+<li><strong>Três modos de painel:</strong> varal transparente com arrastar e soltar, barra de cartões embaixo ou em cima, e painel que segue o cursor.</li>
+<li><strong>Captura e anotação:</strong> vários monitores, captura de janela que está atrás de outra, setas curvas, numeração de passos, mosaico, marca-texto, sombra e bordas, além de <strong>captura com rolagem</strong> para páginas longas.</li>
+<li><strong>Gravação de região:</strong> MP4 ou GIF, áudio do sistema e microfone mixados, cursor, cliques e teclas na tela, e <strong>zoom automático</strong> com intensidade ajustável.</li>
+<li><strong>Fixar na tela e colagem:</strong> imagens flutuantes com zoom, opacidade e modo &quot;clique atravessa&quot;; montador de colagem com 10 layouts.</li>
+<li><strong>OCR e tradução:</strong> OCR offline no próprio aparelho; a tradução só roda quando você pede (no Windows, aceita endpoint compatível com OpenAI, inclusive Ollama e LM Studio locais).</li>
+<li><strong>Ações rápidas:</strong> atalhos globais para colar, fixar ou salvar sem abrir o painel; pastas de favoritos com exportação para Markdown.</li>
+<li><strong>Preserva o formato original</strong> ao copiar de Figma, Sketch, Illustrator, Affinity e Office, em vez de achatar em imagem.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>macOS:</strong> 14 ou superior, somente Apple Silicon.</li>
+<li><strong>Windows:</strong> 10 ou 11, x64. Não precisa de .NET instalado.</li>
+<li>Para compilar: Xcode 16+ (macOS) ou .NET 10 SDK no Windows 10 19041+.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="windows">Windows</h3>
+<p>Baixe o <code>PastePlus-Windows-&lt;versão&gt;-x64-Setup.exe</code> (instalador) ou o <code>Portable.zip</code> nas <a href="https://github.com/k7airos/PastePlus/releases">Releases</a> (tags <code>windows-v...</code>; a mais recente é <code>windows-v0.20.1</code>). O instalador permite escolher pastas de programa e de dados.</p>
+<p>Pelo winget (o pedido de inclusão ainda estava em revisão quando o README foi lido):</p>
+<pre><code class="language-powershell">winget install k7airos.PastePlus
+</code></pre>
+<h3 id="macos">macOS</h3>
+<p>Baixe o <code>.dmg</code> nas <a href="https://github.com/k7airos/PastePlus/releases/latest">Releases</a> ou instale pelo Homebrew:</p>
+<pre><code class="language-bash">brew tap k7airos/tap &amp;&amp; brew trust k7airos/tap &amp;&amp; brew install --cask pasteplus
+</code></pre>
+<p>Na primeira execução, conceda as permissões de <strong>Acessibilidade</strong> (colar direto e mostrar teclas) e <strong>Gravação de Tela</strong> (captura e gravação).</p>
+<h3 id="compilar-do-codigo">Compilar do código</h3>
+<pre><code class="language-bash"># macOS
+swift build --product PastePlus
+Scripts/build-app.sh --adhoc     # gera dist/PastePlus.app sem certificado
+</code></pre>
+<pre><code class="language-powershell"># Windows
+cd windows
+dotnet run --project src\PastePlus.App
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Atalhos padrão (todos podem ser trocados em Configurações):</p>
+<pre><code>Ctrl+Alt+V          # Windows: abre o histórico (macOS: ⌥⌘V)
+Ctrl+Alt+S          # captura de região (macOS: ⌥⌘S)
+Ctrl+Alt+O          # seleciona uma região e faz OCR direto (macOS: ⌥⌘O)
+Ctrl+Alt+T          # tarefas e QR code (macOS: ⌥⌘T)
+Ctrl+Alt+P          # colagem (macOS: ⌥⌘P)
+Ctrl+Alt+Shift+P    # liga/desliga &quot;clique atravessa&quot; nas imagens fixadas (macOS: ⇧⌥⌘P)
+Ctrl+T              # no painel de captura: traduz a seleção
+Esc                 # cancela a captura
+</code></pre>
+<p>Gravação de tela direta e tradução direta não têm atalho padrão: defina em Configurações. Durante a seleção, <code>,</code> e <code>.</code> alternam entre as últimas 5 regiões capturadas.</p>
+<p>Os dados ficam em <code>%LOCALAPPDATA%\PastePlusData\</code> no Windows e em <code>~/Library/Application Support/PastePlus/</code> no macOS. Para fazer backup, feche o app e copie a pasta inteira.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Trocar vários utilitários pagos (gerenciador de clipboard, CleanShot X, Screen Studio) por um app gratuito.</li>
+<li>Fazer prints anotados e capturas de páginas longas para documentação e suporte.</li>
+<li>Gravar demonstrações curtas com zoom automático.</li>
+<li>Para gravações com edição em linha do tempo, veja o <a href="recordly.html">Recordly</a>; para vídeos com link compartilhável no estilo Loom, o <a href="cap.html">Cap</a>. O PastePlus é mais para o dia a dia: clipboard, print e gravações rápidas.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença GPLv3 com licença comercial à parte:</strong> para embutir ou redistribuir em produto de código fechado é preciso comprar a licença comercial. O nome, os ícones e os canais de atualização oficiais são reservados.</li>
+<li><strong>Windows atrás do macOS:</strong> a versão para Windows é a <code>v0.20.1</code>, enquanto a do macOS já está na <code>v0.26.3</code>.</li>
+<li><strong>macOS só em Apple Silicon:</strong> Macs com Intel não são suportados.</li>
+<li>Projeto pequeno e novo, mantido por um desenvolvedor só (~185 estrelas). Parte da documentação está em chinês.</li>
+<li>Builds compilados por conta própria não recebem as atualizações automáticas oficiais.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://pasteplus.akang.store/en">Site com prévia interativa</a></li>
+<li><a href="https://github.com/k7airos/PastePlus/releases">Releases (macOS e Windows)</a></li>
+<li><a href="https://github.com/k7airos/PastePlus/blob/main/windows/README.md">README do Windows (build e arquitetura)</a></li>
+<li><a href="https://github.com/k7airos/PastePlus/discussions">Discussions</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 16/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>
