@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimik · Repositórios favoritos</title>
+<meta name="description" content="Extensão de navegador (Chrome, Firefox, Edge) e app desktop (Windows, Linux) que grava seus cliques e gera um passo a passo com capturas de tela anotadas, exportável em vídeo, GIF, PDF, DOCX, HTML ou Markdown. Tudo local: sem conta, sem nuvem, sem telemetria.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Mimik</h1>
+    <p class="lead">Extensão de navegador (Chrome, Firefox, Edge) e app desktop (Windows, Linux) que grava seus cliques e gera um passo a passo com capturas de tela anotadas, exportável em vídeo, GIF, PDF, DOCX, HTML ou Markdown. Tudo local: sem conta, sem nuvem, sem telemetria.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/westpoint-io/mimik">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">westpoint-io/mimik</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/westpoint-io/mimik">westpoint-io/mimik</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://mimik.westpoint.io">mimik.westpoint.io</a> · <a href="https://github.com/westpoint-io/mimik/blob/main/.github/readme/README.pt-BR.md">README em português</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~2,9k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Você clica em gravar, faz a tarefa e o Mimik monta um guia passo a passo. Cada ação vira um passo: cliques em botões e links, preenchimento de campos, atalhos de teclado, copiar e colar, arrastar e navegação entre páginas. Cada passo ganha uma captura de tela com o elemento clicado destacado e ampliado, sem recortar nem anotar à mão.</p>
+<p>A extensão grava uma aba do navegador. O app desktop grava qualquer aplicativo da tela. Os dois rodam só na sua máquina: não há backend, conta nem telemetria.</p>
+<p>Serve para documentar sistemas internos, escrever tutoriais de produto e treinar quem chega na equipe. A interface tem português do Brasil.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Captura automática:</strong> cliques rápidos em elementos próximos são agrupados, e o clique é registrado antes de a página navegar, então nada se perde em SPAs.</li>
+<li><strong>Pausar e retomar</strong> a gravação sem encerrá-la.</li>
+<li><strong>Smart blur</strong> (só extensão): mascara e-mails, telefones, SSNs, cartões de crédito, IPs e endereços MAC na página, com escolha por categoria, e um seletor manual para esconder qualquer elemento.</li>
+<li><strong>Descrições com IA</strong> (opcional, com sua chave da OpenAI ou Anthropic): troca o texto simples <code>Click Submit</code> por uma frase legível. Usa um pedaço pequeno do DOM (~50 a 100 tokens), não a imagem, o que sai 15 a 30 vezes mais barato que modelos de visão.</li>
+<li><strong>Guide Me</strong> (só extensão): repete o guia numa página real, destacando o próximo elemento e avançando conforme você clica.</li>
+<li><strong>Narração por voz</strong> (opcional, com chave da OpenAI ou Groq): você fala enquanto grava e o Mimik transcreve e distribui o texto pelos passos. A transcrição completa fica guardada no aparelho.</li>
+<li><strong>Editor:</strong> recorta, anota e oculta partes das capturas, reescreve passos com IA, insere títulos e notas, reordena, apaga em lote e volta versões.</li>
+<li><strong>Exportação:</strong> vídeo MP4 com o cursor indo a cada alvo (com locução opcional da OpenAI ou ElevenLabs), GIF, PDF A4, DOCX, HTML autocontido, Markdown e o arquivo <code>.mimik</code>, o único formato que pode ser importado de volta. Tudo gerado no próprio navegador.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Extensão:</strong> Chrome, Firefox ou Edge.</li>
+<li><strong>Desktop:</strong> Windows, ou Linux x86_64 numa sessão X11. macOS ainda não tem versão (&quot;em breve&quot;, segundo o README).</li>
+<li>Chave de API só para os recursos opcionais: OpenAI ou Anthropic (descrições), OpenAI ou Groq (narração), OpenAI ou ElevenLabs (locução do vídeo).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="extensao-de-navegador">Extensão de navegador</h3>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/mimik/jmfohdaflahliammccpiadmkcibohgha">Chrome Web Store</a></li>
+<li><a href="https://addons.mozilla.org/en-US/firefox/addon/mimik/">Firefox Add-ons</a></li>
+<li><a href="https://microsoftedge.microsoft.com/addons/detail/hgjemhfoffebbollleajkpefblppleai">Microsoft Edge Add-ons</a></li>
+</ul>
+<h3 id="app-desktop">App desktop</h3>
+<p>Baixe na página de <a href="https://github.com/westpoint-io/mimik/releases/latest">releases</a>. Na versão Desktop v1.4.0 (dez/2026):</p>
+<ul>
+<li><strong>Windows:</strong> <code>Mimik-1.4.0.exe</code></li>
+<li><strong>Linux:</strong> <code>Mimik-1.4.0-amd64.deb</code>, <code>Mimik-1.4.0-x86_64.AppImage</code> ou <code>Mimik-1.4.0-x86_64.rpm</code></li>
+</ul>
+<p>No Ubuntu 24.04 ou mais recente, instale o <code>.deb</code>: o AppImage fecha ao abrir nessas versões.</p>
+<p>Para rodar a partir do código, o README remete ao <a href="https://github.com/westpoint-io/mimik/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Não há linha de comando: o uso é todo pela interface.</p>
+<ol>
+<li>Clique em gravar e faça a tarefa normalmente.</li>
+<li>Use <strong>Pause</strong> e <strong>Resume</strong> para esconder um trecho. Para mascarar dados na página, entre em <strong>Smart blur</strong>, ajuste e clique em <strong>Done</strong>.</li>
+<li>Ao terminar, edite o guia: corrija capturas, reescreva passos, adicione títulos e notas.</li>
+<li>Exporte no formato que precisar, ou use <strong>Guide Me</strong> para repetir o guia ao vivo.</li>
+</ol>
+<p>Para compartilhar um guia editável, exporte o arquivo <code>.mimik</code> (um zip com manifesto, capturas e um <code>README.md</code>). Quem recebe abre o painel e clica em <strong>Import</strong>, ou arrasta o arquivo para a biblioteca. Antes de importar, o Mimik mostra o que o remetente removeu.</p>
+<p>Na exportação <code>.mimik</code>:</p>
+<ul>
+<li>as áreas borradas são gravadas nos pixels;</li>
+<li>o texto digitado em campos sai dos passos, do título e dos links;</li>
+<li>os links perdem a query string (onde costumam ir tokens de sessão).</li>
+</ul>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Documentar um processo de sistema interno ou de cliente sem montar capturas à mão.</li>
+<li>Tutorial de produto em PDF, Markdown (Notion, wiki, GitHub) ou vídeo narrado.</li>
+<li>Treinar alguém novo com o <strong>Guide Me</strong> repetindo o processo na tela real.</li>
+<li>Para um vídeo de demonstração com zoom e cursor suavizado, use o <a href="recordly.html">Recordly</a> ou o <a href="cap.html">Cap</a>. O Mimik gera um guia por passos, não uma gravação contínua.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Smart blur tem limites.</strong> Ele não alcança iframes, shadow DOM, texto em <code>&lt;canvas&gt;</code> ou dentro de imagens, conteúdo de <code>::before</code>/<code>::after</code>, <code>&lt;select&gt;</code>, atributos como <code>title</code> e <code>alt</code>, outras abas e o que aparece depois de clicar em <strong>Done</strong>. Capturas feitas antes de entrar no modo não são mascaradas. Se for usar com dados pessoais (LGPD), confira as capturas uma a uma.</li>
+<li><strong>O que sai da máquina:</strong> os ícones dos sites vêm do serviço de favicons do Google (que recebe o domínio), e os recursos de IA, narração e locução mandam texto ou áudio ao provedor configurado. Veja a <a href="https://mimik.westpoint.io/privacy/">política de privacidade</a>.</li>
+<li>As chaves de API ficam guardadas no aparelho e chamam o provedor direto.</li>
+<li>Smart blur e Guide Me só existem na extensão. Sem versão para macOS por enquanto.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/westpoint-io/mimik#readme">README</a></li>
+<li><a href="https://github.com/westpoint-io/mimik/blob/main/.github/readme/README.pt-BR.md">README em português</a></li>
+<li><a href="https://github.com/westpoint-io/mimik/releases">Releases (app desktop)</a></li>
+<li><a href="https://mimik.westpoint.io">Site</a></li>
+<li><a href="https://mimik.westpoint.io/privacy/">Política de privacidade</a></li>
+<li><a href="https://github.com/westpoint-io/mimik/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

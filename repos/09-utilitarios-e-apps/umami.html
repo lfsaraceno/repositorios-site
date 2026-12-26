@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umami · Repositórios favoritos</title>
+<meta name="description" content="Analytics de site e de produto open source, focado em privacidade: tráfego, campanhas, comportamento, conversões e receita num painel só, sem cookies; roda no seu servidor (Node.js + PostgreSQL ou Docker) ou na nuvem deles. Alternativa leve ao Google Analytics.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Umami</h1>
+    <p class="lead">Analytics de site e de produto open source, focado em privacidade: tráfego, campanhas, comportamento, conversões e receita num painel só, sem cookies; roda no seu servidor (Node.js + PostgreSQL ou Docker) ou na nuvem deles. Alternativa leve ao Google Analytics.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/umami-software/umami">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">umami-software/umami</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/umami-software/umami">umami-software/umami</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://umami.is">umami.is</a> · <a href="https://umami.is/docs/">Documentação</a> · <a href="https://cloud.umami.is/share/LGazGOecbDtaIwDr/umami.is">Demo ao vivo</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~41k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Umami mede quem visita o seu site e o que faz lá: de onde veio, que páginas viu, que eventos disparou e se converteu. Ele não usa cookies e não rastreia a pessoa entre sites, o que deixa o painel simples e o site mais leve.</p>
+<p>Você instala no seu servidor e coloca um script de rastreamento no site. Também existe a versão hospedada (Umami Cloud) para quem não quer manter servidor.</p>
+<p>Versão atual: <strong>v3.5.1</strong> (dez/2026).</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li>Tráfego, origens, campanhas (UTM), países, dispositivos e navegadores.</li>
+<li>Eventos personalizados com propriedades, e painel que quebra um evento por propriedade.</li>
+<li><strong>Funis e metas</strong>: conversão entre etapas, tempo entre etapas e conversão ao longo do tempo. Funil pode exigir ordem estrita.</li>
+<li>Receita atribuída a origens e canais.</li>
+<li>Boards (painéis montados), links e pixels rastreáveis, compartilhamento de painel por link.</li>
+<li>Login com autenticação em dois fatores, times e permissões.</li>
+<li>API com cliente oficial para puxar os dados.</li>
+<li>Filtro de tráfego por rede (<code>IGNORE_ASN</code>) para tirar robôs e data centers.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Pelo código-fonte:</strong> servidor com Node.js 20.19+ (22 LTS recomendado), pnpm e PostgreSQL 12.14+.</li>
+<li><strong>Pelo Docker:</strong> Docker com Compose (o compose do repositório já sobe o PostgreSQL junto).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>Docker Compose</strong> (sobe o Umami e o PostgreSQL). Clone o repositório, crie um <code>.env</code> com <code>APP_SECRET</code> e rode:</p>
+<pre><code class="language-bash">git clone https://github.com/umami-software/umami.git
+cd umami
+docker compose up -d
+</code></pre>
+<p>Gere o segredo com <code>openssl rand -hex 32</code>. Antes de ir para produção, troque <code>TWO_FACTOR_ENCRYPTION_KEY</code> e a senha do PostgreSQL no <code>docker-compose.yml</code>.</p>
+<p>Só a imagem:</p>
+<pre><code class="language-bash">docker pull docker.umami.is/umami-software/umami:latest
+</code></pre>
+<p><strong>Pelo código-fonte:</strong></p>
+<pre><code class="language-bash">git clone https://github.com/umami-software/umami.git
+cd umami
+pnpm install
+</code></pre>
+<p>Crie o <code>.env</code>:</p>
+<pre><code class="language-bash">DATABASE_URL=postgresql://username:mypassword@localhost:5432/mydb
+APP_SECRET=random-string  # gere com: openssl rand -hex 32
+</code></pre>
+<p>Depois:</p>
+<pre><code class="language-bash">pnpm run build
+pnpm run start
+</code></pre>
+<p>O build cria as tabelas e o usuário <strong>admin</strong> com senha <strong>umami</strong>. Troque a senha no primeiro login.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ul>
+<li>Abre em <code>http://localhost:3000</code>. Use um proxy reverso (Nginx, Caddy, Coolify) ou mude a porta.</li>
+<li>Para usar <code>HOSTNAME</code> e <code>PORT</code> do <code>.env</code>: <code>pnpm run start:env</code>.</li>
+<li>No painel, cadastre o site e cole o script de rastreamento no <code>&lt;head&gt;</code> das páginas.</li>
+</ul>
+<p><strong>Atualizar</strong> (código-fonte):</p>
+<pre><code class="language-bash">git pull
+pnpm install
+pnpm build
+</code></pre>
+<p><strong>Atualizar</strong> (Docker):</p>
+<pre><code class="language-bash">docker compose pull
+docker compose up --force-recreate -d
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Medir tráfego e conversão sem pôr banner de cookies só por causa do analytics.</li>
+<li>Ter os dados no seu próprio servidor em vez de mandar para o Google.</li>
+<li>Acompanhar campanhas, funis de cadastro e metas de landing pages.</li>
+<li>Dar ao cliente um painel compartilhável e simples.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>LGPD:</strong> não usar cookies não dispensa a política de privacidade. Informe que o site mede visitas.</li>
+<li>Troque a senha padrão <code>admin</code>/<code>umami</code> logo após instalar.</li>
+<li>O Umami mede o que aconteceu. Para ver gravações e mapas de calor, combine com o <a href="microsoft-clarity.html">Microsoft Clarity</a>.</li>
+<li>Para hospedar fácil: <a href="../08-deploy-e-infra/coolify.html">Coolify</a> ou <a href="../08-deploy-e-infra/caprover.html">CapRover</a>.</li>
+<li>Para montar o plano de eventos e UTMs, a skill <code>analytics</code> do <a href="../02-skills-para-agentes/marketingskills.html">marketingskills</a> ajuda.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://umami.is/docs/">Documentação</a></li>
+<li><a href="https://github.com/umami-software/umami/releases">Releases</a></li>
+<li><a href="https://umami.is/discord">Discord</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

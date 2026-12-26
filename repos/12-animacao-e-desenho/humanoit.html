@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoit · Repositórios favoritos</title>
+<meta name="description" content="Editor 3D de personagens open source que roda no navegador: esculpe corpo e rosto, penteia o cabelo fio a fio, desenha roupas a partir de moldes 2D com simulação de tecido e anima. Exporta GLB e OBJ, e tem servidor MCP para o agente de IA editar o personagem.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>Humanoit</h1>
+    <p class="lead">Editor 3D de personagens open source que roda no navegador: esculpe corpo e rosto, penteia o cabelo fio a fio, desenha roupas a partir de moldes 2D com simulação de tecido e anima. Exporta GLB e OBJ, e tem servidor MCP para o agente de IA editar o personagem.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/azakhary/humanoit">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">azakhary/humanoit</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/azakhary/humanoit">azakhary/humanoit</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://humanoit.dev/">humanoit.dev</a> (editor online) · <a href="https://github.com/azakhary/humanoit/blob/main/docs/editor.md">Guia do editor</a> · <a href="https://github.com/azakhary/humanoit/blob/main/docs/browser-and-mcp.md">Navegador e MCP</a></dd></div>
+<div><dt>Linguagem</dt><dd>JavaScript (Three.js)</dd></div>
+<div><dt>Licença</dt><dd>MIT no código (os pacotes de personagem e outros assets têm termos próprios)</dd></div>
+<div><dt>Estrelas</dt><dd>~7,9k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Humanoit junta num editor só três fluxos que normalmente ficam em programas separados. O autor compara com os controles de corpo e rosto do MetaHuman Creator, o penteado do Ornatrix e a modelagem de roupa do Marvelous Designer.</p>
+<p>Você esculpe um sorriso, penteia e corta mechas, desenha um molde, costura as peças e vê o tecido cair. Depois muda as proporções do personagem e confere o caimento de novo, sem trocar de programa.</p>
+<p>Criado e mantido por uma pessoa (Avetis Zakharyan), lançado em dez/2026.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Corpo e rosto:</strong> medidas com travas (altura, por exemplo), marcadores para esculpir o rosto, expressões para conferir.</li>
+<li><strong>Cabelo por fios:</strong> penteados prontos e pincéis como Tint para pintar mechas.</li>
+<li><strong>Roupas:</strong> biblioteca de peças, edição dos moldes, pregas e tingimento.</li>
+<li><strong>Mãos e medidas:</strong> poses e guias de medida.</li>
+<li><strong>Animação:</strong> biblioteca com clipes como Idle, e opção de manter um quadro como pose.</li>
+<li><strong>Modelo anime:</strong> templates estilizados e troca de renderizador.</li>
+<li><strong>MCP:</strong> com o Companion rodando, o agente local pode ajustar o personagem, criar cabelo e roupas no projeto aberto, com permissões que você controla.</li>
+<li><strong>Assistente (wizard):</strong> monta um personagem a partir de imagens de referência e um briefing.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Chrome ou Edge no computador (desktop).</li>
+<li>Para rodar local: Node.js 22.12 ou mais novo.</li>
+<li>Cerca de 83 MB de dados de personagem no primeiro uso.</li>
+<li>Simulação de tecido, MCP e outras ferramentas nativas: app <strong>Companion</strong> (Mac e Windows).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>Sem instalar:</strong> abra <a href="https://humanoit.dev/">humanoit.dev</a>.</p>
+<p><strong>Local</strong>, na pasta do repositório:</p>
+<pre><code class="language-sh">git clone https://github.com/azakhary/humanoit.git
+cd humanoit
+npm ci
+npm run setup:local
+npm run dev
+</code></pre>
+<p><code>npm run setup:local</code> pergunta onde salvar os arquivos de personagem, mostra os termos do distribuidor e baixa os arquivos depois do seu aceite. Abra <code>http://localhost:5848/</code> e escolha <strong>New Project</strong>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<ul>
+<li>Primeiro personagem: projeto <strong>Petite</strong>, depois <strong>Body → Params</strong>. &lt;kbd&gt;F&lt;/kbd&gt; enquadra o corpo; &lt;kbd&gt;Alt&lt;/kbd&gt; + arrastar gira a câmera.</li>
+<li><strong>Export</strong> na barra de cima:
+<ul>
+<li>projeto editável <code>.humanoit</code>;</li>
+<li>GLB com pose e roupa, ou GLB neutro com clipes de animação (rig);</li>
+<li>OBJ da geometria;</li>
+<li>CSV de medidas;</li>
+<li>PNG da tela ou folha de personagem (frente, três-quartos, lado e costas).</li>
+</ul>
+</li>
+<li><strong>MCP:</strong> em <strong>Settings → Integrations → AI assistant (MCP)</strong>, marque <strong>Allow editor control</strong>, clique em <strong>Enable MCP</strong> e copie as instruções para o seu agente local.</li>
+<li>Testes sem arquivos de personagem: <code>npm run test:public</code>. Suíte completa: <code>npm test</code>.</li>
+</ul>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Criar personagem 3D para jogo, animação ou vídeo, e levar o GLB para Three.js, Blender ou um motor de jogo.</li>
+<li>Fazer folha de personagem (model sheet) para manter o visual consistente.</li>
+<li>Deixar o agente de IA montar e ajustar o personagem por MCP.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licenças dos assets:</strong> o código é MIT, mas os pacotes de personagem e componentes de terceiros têm termos próprios (veja <code>LICENSES.md</code> e <strong>About Humanoit → Licenses and credits</strong>). Confira antes de usar em projeto comercial.</li>
+<li>O assistente pode fazer pedidos <strong>pagos</strong> a serviços externos (Nano Banana do Google e escaneamento de cabeça da Tripo) se você ativar.</li>
+<li>Projeto novo e mantido por uma pessoa: espere mudanças frequentes.</li>
+<li>Relacionados no catálogo: <a href="img2threejs.html">img2threejs</a> e <a href="threejs-skills.html">Three.js Skills</a> para levar o modelo para a web.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://humanoit.dev/">Editor online</a></li>
+<li><a href="https://github.com/azakhary/humanoit/blob/main/docs/editor.md">Guia do editor</a> · <a href="https://github.com/azakhary/humanoit/blob/main/docs/local-setup.md">Instalação local</a> · <a href="https://github.com/azakhary/humanoit/blob/main/docs/companion.md">Companion</a></li>
+<li><a href="https://github.com/azakhary/humanoit/blob/main/LICENSES.md">Licenças dos assets</a></li>
+<li><a href="https://github.com/azakhary/humanoit/blob/main/CONTRIBUTING.md">Como contribuir</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cpp-3d-styles.html">C++ 3D Styles</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/explainer-video.html">Explainer Video</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

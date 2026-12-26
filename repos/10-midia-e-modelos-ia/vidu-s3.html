@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidu S3 · Repositórios favoritos</title>
+<meta name="description" content="Modelos abertos de vídeo em tempo real da ShengShu: o Avatar anima um retrato com sincronia labial e movimento de corpo enquanto você conversa com ele, e o Editing transforma a câmera ao vivo ou um vídeo gravado com texto e imagens de referência. Streaming em 1080p; exige servidor Linux com 4 a 8 GPUs NVIDIA.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#10-midia-e-modelos-ia"><span aria-hidden="true">🎬</span> Mídia e modelos de IA</a>
+    </nav>
+    <h1>Vidu S3</h1>
+    <p class="lead">Modelos abertos de vídeo em tempo real da ShengShu: o <strong>Avatar</strong> anima um retrato com sincronia labial e movimento de corpo enquanto você conversa com ele, e o <strong>Editing</strong> transforma a câmera ao vivo ou um vídeo gravado com texto e imagens de referência. Streaming em 1080p; exige servidor Linux com 4 a 8 GPUs NVIDIA.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/shengshu-ai/Vidu-S3">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">shengshu-ai/Vidu-S3</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/shengshu-ai/Vidu-S3">shengshu-ai/Vidu-S3</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://arxiv.org/abs/2612.05429">Relatório técnico (arXiv)</a> · <a href="https://huggingface.co/GensPI/Vidu-S3">Modelos no Hugging Face</a> · <a href="https://www.vidu.com/vidu-stream/avatar">Vidu Stream</a> · <a href="https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start">API hospedada</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>Vidu S3 Community Model License (própria, com restrição de país e de faturamento)</dd></div>
+<div><dt>Estrelas</dt><dd>~2,6k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Vidu S3 é a terceira geração dos modelos de vídeo interativo da ShengShu. São dois modelos, cada um em versão <strong>Pro</strong> (MoE, cerca de 130 bilhões de parâmetros no total) e <strong>Mini</strong> (denso, 13 a 19 bilhões), mais um refinador:</p>
+<ul>
+<li><strong>Avatar:</strong> você dá um retrato e ele vira um personagem falando, com boca sincronizada e corpo se mexendo. Dá para conversar por voz e pedir ações, como pegar um objeto mostrado numa imagem de referência.</li>
+<li><strong>Editing:</strong> muda roupa, objetos ou cenário de um vídeo (da webcam ou gravado) em tempo real, a partir de um texto, de até duas imagens de referência, ou dos dois.</li>
+</ul>
+<p>O repositório traz o código de inferência, o serviço de direção, um cliente no navegador, configurações de exemplo e entradas de teste. Os pesos são baixados à parte, do Hugging Face.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>S3-Studio:</strong> cliente no navegador para conversar com o avatar ou editar a câmera ao vivo.</li>
+<li><strong>S3-Director:</strong> acompanha a conversa e gera os prompts de vídeo a cada turno. No Avatar, usa um modelo de áudio para a fala; no Editing, um modelo de visão para descrever a edição.</li>
+<li><strong>S3-Engine:</strong> roda os modelos e transmite o vídeo em H.264.</li>
+<li><strong>CLI offline:</strong> gera um MP4 a partir de retrato + áudio + prompt (Avatar) ou vídeo + prompt (Editing).</li>
+<li>Linha do tempo de prompts e de imagens de referência em JSON, para mudar ações ao longo do vídeo.</li>
+<li>Duas skills de escrita de prompt no repositório (<code>.agents/skills/s3-avatar-prompt-writing</code> e <code>s3-editing-prompt-writing</code>).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Servidor Linux com GPUs NVIDIA:
+<ul>
+<li><strong>Studio (tempo real):</strong> 8 GPUs, com 32 GB de VRAM ou mais cada (recomendado).</li>
+<li><strong>CLI offline:</strong> 4 GPUs.</li>
+</ul>
+</li>
+<li>70 a 150 GB de disco para o modelo escolhido.</li>
+<li>Python 3.14 (o README usa conda), PyTorch <code>2.11.0+cu130</code> e CUDA 13.0 nas rodas prontas.</li>
+<li>Conta no Hugging Face com acesso aos pesos e aceite dos termos do T5Gemma.</li>
+<li>Para o Studio: chave de API do DashScope (Alibaba Cloud Model Studio) e navegador com WebCodecs H.264.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<pre><code class="language-bash">conda create -n vidu-s3 python=3.14 pip -y
+conda activate vidu-s3
+git clone https://github.com/shengshu-ai/Vidu-S3.git
+cd Vidu-S3
+pip install -r requirements.txt
+hf auth login
+</code></pre>
+<p>Os pesos baixam no primeiro uso. Para baixar antes (exemplo do Mini):</p>
+<pre><code class="language-bash">bash scripts/run_avatar.sh --variant mini --download-only
+bash scripts/run_editing.sh --variant mini --download-only
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p><strong>Studio no navegador</strong> (pede a chave do DashScope ao iniciar; abre em <code>http://localhost:8000</code>):</p>
+<pre><code class="language-bash">bash scripts/start-all.sh --local
+</code></pre>
+<p><strong>Exemplos oficiais pela CLI</strong> (<code>--variant mini</code> ou <code>--variant pro</code>):</p>
+<pre><code class="language-bash">bash scripts/run_avatar.sh --variant mini
+bash scripts/run_editing.sh --variant mini
+</code></pre>
+<p><strong>Com suas entradas:</strong></p>
+<pre><code class="language-bash">bash scripts/run_avatar.sh --variant mini \
+  --image portrait.png --audio speech.wav --prompt-file timeline.json \
+  --duration 6 --output outputs/avatar.mp4
+
+bash scripts/run_editing.sh --variant mini \
+  --video source.mp4 --reference-image reference.png --prompt-file edit.txt \
+  --output outputs/editing.mp4
+</code></pre>
+<p>Pesos já baixados em outra pasta: acrescente <code>--model-root /caminho/dos/modelos</code>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Pesquisa ou produto com avatar falante interativo (atendimento, apresentador virtual).</li>
+<li>Trocar roupa, objeto ou cenário de um vídeo sem regravar.</li>
+<li>Gerar vídeos de avatar em lote a partir de áudio e roteiro.</li>
+<li>Sem GPUs desse porte: use as versões hospedadas (site Vidu Stream ou API paga).</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença própria, não é open source clássica:</strong>
+<ul>
+<li>vale em todo o mundo <strong>menos</strong> União Europeia, Reino Unido, EUA e Coreia do Sul (o Brasil está incluído);</li>
+<li>uso comercial liberado até US$ 1 milhão de faturamento anual com produtos baseados no modelo; acima disso, precisa de autorização da ShengShu;</li>
+<li>produto comercial deve mostrar &quot;Vidu S3&quot; na interface.</li>
+</ul>
+</li>
+<li>O hardware exigido coloca o modelo fora do alcance de um PC comum. Alugar GPUs na nuvem é o caminho prático.</li>
+<li>O Studio depende de uma API paga de terceiros (DashScope) para o diretor.</li>
+<li>Avatar a partir de retrato de pessoa real: só com autorização dela.</li>
+<li>Relacionados no catálogo: <a href="ltx-2.html">LTX-2</a> e <a href="longcat.html">LongCat</a> geram vídeo; <a href="personaplex.html">PersonaPlex</a> trata de conversa por voz.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.05429">Relatório técnico</a></li>
+<li><a href="https://huggingface.co/GensPI/Vidu-S3">Pesos no Hugging Face</a> · <a href="https://modelscope.cn/models/GensPI/Vidu-S3">ModelScope</a></li>
+<li><a href="https://platform.vidu.com/vidu-stream/doc/s3-avatar/realtime/quick-start">API do Avatar</a> · <a href="https://platform.vidu.com/vidu-stream/doc/s3-editing/quick-start">API do Editing</a></li>
+<li><a href="https://github.com/shengshu-ai/Vidu-S3/blob/main/LICENSE">Licença</a></li>
+<li><a href="https://discord.gg/JaW3SXgCdZ">Discord</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#10-midia-e-modelos-ia">Mídia e modelos de IA</a></h2>
+    <ul>
+<li><a href="../../repos/10-midia-e-modelos-ia/ace-step-1-5.html">ACE-Step 1.5</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ai-youtube-shorts-generator.html">AI YouTube Shorts Generator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/artcraft.html">ArtCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/chatterbox.html">Chatterbox TTS</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effectcraft.html">EffectCraft</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/effekseer.html">Effekseer</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ffmpeg.html">FFmpeg</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/flux2.html">FLUX.2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/freemocap.html">FreeMoCap</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/friction.html">Friction</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/kokoro.html">Kokoro</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/librosa.html">librosa</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/longcat.html">LongCat (Meituan)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/ltx-2.html">LTX-2</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/manim.html">Manim (Community Edition)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/natron.html">Natron</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-generative-ai.html">Open Generative AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencreator.html">OpenCreator</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opencut.html">OpenCut</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openfilm.html">OpenFilm</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/open-higgsfield.html">OpenHiggsfield AI</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openhiggsfield-story-studio.html">OpenHiggsfield Story Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openmontage.html">OpenMontage</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/nexu-openmotion.html">OpenMotion (nexu-io)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yuan-manx-open-motion.html">OpenMotion (Yuan-ManX)</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/opentoonz.html">OpenToonz</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openvdb.html">OpenVDB</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/openverse.html">Openverse</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pencil2d.html">Pencil2D</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/personaplex.html">PersonaPlex</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/pixelfx.html">PixelFX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/podcastfy.html">Podcastfy</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/rea-video.html">rea-video</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/remotion.html">Remotion</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/short-video-factory.html">Short Video Factory</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/soup.html">Soup</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/supoclip.html">SupoClip</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/synfig.html">Synfig Studio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/uniface.html">UniFace</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/voicestudio.html">VoiceStudio</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/wangp.html">WanGP</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisper.html">Whisper</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/whisperx.html">WhisperX</a></li>
+<li><a href="../../repos/10-midia-e-modelos-ia/yt-dlp.html">yt-dlp</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

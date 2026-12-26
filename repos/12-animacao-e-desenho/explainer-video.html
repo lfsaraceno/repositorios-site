@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer Video · Repositórios favoritos</title>
+<meta name="description" content="Skill para agentes de código (Claude Code, Codex, Antigravity, Cursor) que recria em Three.js, WebGL e Canvas o visual de mais de 100 canais de vídeo explicativo do YouTube (Vox, Kurzgesagt, Fern, 3Blue1Brown e outros). São 133 modelos que geram MP4 em 1080p com narração, legenda e som, renderizados na sua máquina sem API paga de vídeo.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>Explainer Video</h1>
+    <p class="lead">Skill para agentes de código (Claude Code, Codex, Antigravity, Cursor) que recria em Three.js, WebGL e Canvas o visual de mais de 100 canais de vídeo explicativo do YouTube (Vox, Kurzgesagt, Fern, 3Blue1Brown e outros). São 133 modelos que geram MP4 em 1080p com narração, legenda e som, renderizados na sua máquina sem API paga de vídeo.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/doorlessai/explainer-video">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">doorlessai/explainer-video</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/doorlessai/explainer-video">doorlessai/explainer-video</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://doorlessai.github.io/explainer-video/">Galeria com prévias</a> · <a href="https://github.com/doorlessai/explainer-video/blob/main/docs/i18n/README.pt-BR.md">README em PT-BR</a></dd></div>
+<div><dt>Linguagem</dt><dd>HTML / JavaScript (Three.js, Canvas)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~6,6k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Você descreve o vídeo, escolhe um estilo e o agente monta a cena a partir de um dos 133 modelos prontos. Cada quadro é renderizado num Chromium sem janela. Depois o FFmpeg junta a imagem com a narração (edge-tts, gratuito) e efeitos sonoros gerados por código.</p>
+<p>Os autores comparam com dois caminhos. Modelos de vídeo por IA (Sora, Runway, Kling) erram texto e números e cobram por tentativa. Remotion e Manim exigem montar a cena do zero. Aqui o texto sai nítido, os dados ficam corretos e refazer o vídeo é instantâneo.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>133 estilos em 8 coleções:</strong>
+<ul>
+<li>Produto e lançamentos (11);</li>
+<li>Shorts virais (11);</li>
+<li>IA e fluxos de dev (18);</li>
+<li>Investigações (14);</li>
+<li>Negócios e mapas (31);</li>
+<li>Mundos 3D e ciência (33);</li>
+<li>Mentalidade e ensaios de livro (9);</li>
+<li>Cinema (6).</li>
+</ul>
+</li>
+<li>Todo modelo funciona em <strong>16:9</strong> (1920×1080) e <strong>9:16</strong> (1080×1920).</li>
+<li>Verificação automática <code>readcheck</code>: confere se o texto cabe na tela e não se sobrepõe, nos dois formatos.</li>
+<li>Narração, legendas, efeitos sonoros e volume final em -14 LUFS.</li>
+<li>Estilos para lançamento de produto SaaS, demo de CLI e Shorts.</li>
+<li>No Antigravity, instala também um painel (Explainer Studio) e um agente diretor.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Um agente de código: Claude Code, Codex, Antigravity ou Cursor.</li>
+<li>Node.js e npm (para o clone completo).</li>
+<li>FFmpeg (o README cita para a mixagem).</li>
+<li>Não precisa de GPU dedicada, segundo o README.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>Pelo Skills CLI:</strong></p>
+<pre><code class="language-bash">npx skills add doorlessai/explainer-video
+</code></pre>
+<p><strong>Clone completo</strong> (motor inteiro):</p>
+<pre><code class="language-bash">git clone https://github.com/doorlessai/explainer-video.git
+cd explainer-video
+npm install
+
+# Claude Code
+ln -s &quot;$PWD/skills/explainer-video&quot; ~/.claude/skills/explainer-video
+
+# Codex / Cursor
+ln -s &quot;$PWD/skills/explainer-video&quot; ~/.codex/skills/explainer-video
+
+# Google Antigravity
+agy plugin install .
+</code></pre>
+<p>No Windows, o <code>ln -s</code> precisa de Git Bash ou WSL. Outra opção é pedir ao agente:</p>
+<pre><code class="language-text">Help me install https://github.com/doorlessai/explainer-video — clone it, run npm install, connect skills/explainer-video, and read SKILL.md.
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplos do README:</p>
+<pre><code class="language-text">Using explainer-video, create a 25-second 16:9 film in the wealth-scale-skyscraper style comparing $1M vs $1B in physical height, with narration, captions, Foley, and -14 LUFS 1080p MP4 output.
+</code></pre>
+<pre><code class="language-text">Using explainer-video, read the core highlights of my project and direct a 20-second 16:9 3D product launch film in the saas-spatial-tour or macbook-3d-showcase style, export 1080p MP4.
+</code></pre>
+<p>Em português:</p>
+<pre><code class="language-text">Usando explainer-video, crie um vídeo de 30 segundos em 9:16 no estilo kurzgesagt-cosmos explicando [assunto], com narração em português, legendas e efeitos sonoros. Exporte em MP4 1080p.
+</code></pre>
+<p>Os IDs de estilo estão na pasta <code>styles/</code> e na galeria.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos explicativos para canal sem rosto (faceless) no YouTube, TikTok ou Reels.</li>
+<li>Vídeo de lançamento de produto ou de projeto open source.</li>
+<li>Conteúdo com números e gráficos que precisam estar corretos.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>O README diz que os vídeos podem ser monetizados. A aprovação no YouTube (YPP) depende do seu canal e de conteúdo original, não da ferramenta.</li>
+<li>Os estilos são <strong>inspirados</strong> em canais famosos. Copiar o visual de um canal pode gerar reclamação: use como ponto de partida e crie identidade própria.</li>
+<li>Confira se a narração em português do edge-tts soa natural para o seu público.</li>
+<li>Relacionados no catálogo: <a href="cpp-3d-styles.html">C++ 3D Styles</a> (630 estilos 3D em C++), <a href="cinetic.html">Cinetic</a>, <a href="../10-midia-e-modelos-ia/remotion.html">Remotion</a>, <a href="../10-midia-e-modelos-ia/hyperframes.html">HyperFrames</a> e <a href="../10-midia-e-modelos-ia/manim.html">Manim</a>. Para bonecos de palito, existe o projeto irmão <a href="https://github.com/doorlessai/stickman-video-director">stickman-video-director</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://doorlessai.github.io/explainer-video/">Galeria</a></li>
+<li><a href="https://github.com/doorlessai/explainer-video/blob/main/docs/i18n/README.pt-BR.md">README em PT-BR</a></li>
+<li><a href="https://t.me/explainerskill">Comunidade no Telegram</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cpp-3d-styles.html">C++ 3D Styles</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinetic.html">cinetic</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/humanoit.html">Humanoit</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

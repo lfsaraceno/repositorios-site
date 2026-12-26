@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cinetic · Repositórios favoritos</title>
+<meta name="description" content="Skill de motion design para agentes de código (Claude Code, Codex CLI e outros): a partir de um briefing curto, o agente escreve o roteiro, anima, corta no ritmo da música e confere o export, entregando o filme e o código editável. A v3 (Cinetic Studio) funciona com qualquer renderizador; a v2 com kit Remotion continua disponível.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#12-animacao-e-desenho"><span aria-hidden="true">✏️</span> Animação e desenho</a>
+    </nav>
+    <h1>cinetic</h1>
+    <p class="lead">Skill de motion design para agentes de código (Claude Code, Codex CLI e outros): a partir de um briefing curto, o agente escreve o roteiro, anima, corta no ritmo da música e confere o export, entregando o filme e o código editável. A v3 (Cinetic Studio) funciona com qualquer renderizador; a v2 com kit Remotion continua disponível.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/Leonxlnx/cinetic">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">Leonxlnx/cinetic</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/Leonxlnx/cinetic#readme">README</a> · <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">Guia do Studio</a> · <a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/setup.md">Kit Remotion (v2)</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (kit v2) e Python (ferramentas da v3)</dd></div>
+<div><dt>Licença</dt><dd>MIT (sons e músicas indicados têm licenças próprias; o Remotion da v2 também)</dd></div>
+<div><dt>Estrelas</dt><dd>~10k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O cinetic (cinema + kinetic) dá ao agente de código um método de diretor para filmes curtos: vídeos de lançamento, demonstração de recurso, novidades de produto, artigos visuais e explicações. Você descreve o que quer e recebe o filme <strong>e o projeto para alterá-lo</strong>. No vídeo de lançamento da v3, trocar uma palavra no código (<code>ink = &quot;Cobalt&quot;</code> por <code>ink = &quot;Coral&quot;</code>) muda a cor da cena na próxima renderização.</p>
+<p>A <strong>v3 (Cinetic Studio, lançada em 16/12/2026)</strong> é uma pasta de skill portátil, <code>cinetic-studio</code>, que não depende de um renderizador específico: Python, Skia, WebGL, 3D ou um editor nativo servem. Ela traz guias de direção (lançamento, produto, tipografia, efeitos) e ferramentas de linha de comando em Python para compor efeitos, ensaiar o texto, escolher a trilha e revisar o arquivo exportado. Sem briefing de formato, entrega 1920 × 1080 a 60 fps, com música e efeitos sonoros.</p>
+<p>A <strong>v2</strong> (skill <code>cinetic</code>) é um kit Remotion com 192 peças de movimento e ferramentas de medição em Node. Ela continua no repositório e nos plugins para projetos React e Remotion já existentes. Para filmes novos, o autor recomenda o Studio.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Direção antes do render:</strong> guias para escolher o tratamento (lançamento, atualização, artigo visual, walkthrough de UI, produto fictício, storyboard, revisão de edição) e uma duração sugerida para cada caso (por exemplo, 22 a 32 s para um lançamento).</li>
+<li><strong>Oito efeitos de composição</strong> (<code>fx.py</code>) com exemplos executáveis: transição guiada por um contorno real, casar duas tomadas numa grade de pixels, tinta passando de uma forma a outra, luz atravessando um corte.</li>
+<li><strong>Tipografia cinética</strong> (<code>kinetic.py</code>, <code>lettering.py</code>, <code>motion.py</code>): frase com linha de base fixa, troca de palavras no lugar, conferência da fonte real no tamanho de celular.</li>
+<li><strong>Ensaio do texto antes do filme:</strong> <code>review.py --plan</code> toca as frases no ritmo planejado, sem imagem, para checar janelas de leitura e pausas.</li>
+<li><strong>Revisão de ritmo</strong> (<code>tempo.py</code>): aponta os trechos com pouca atividade visual num corte bruto, para você decidir o que apertar.</li>
+<li><strong>Som com a imagem:</strong> guia com 70 músicas de 18 artistas ou conjuntos e 57 fontes de efeitos sonoros (indicações com link, não arquivos), sala de audição para comparar trilhas no mesmo volume e alinhar ataques do áudio ao quadro.</li>
+<li><strong>Conferência do export:</strong> duração, quadros decodificados, cor (tags Rec.709 do H.264), volume (alvo de −15 a −14 LUFS para web), mono e leitura no celular sem som.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Um agente que use skills: Claude Code, Codex CLI ou outro compatível com a <a href="../02-skills-para-agentes/vercel-skills-cli.html">Skills CLI</a>.</li>
+<li><strong>Para as ferramentas da v3:</strong> Python 3.10+ e FFmpeg com libx264 e ffprobe. Pacotes opcionais: <code>numpy</code> (tempo, exposição e mixagem), <code>skia-python</code> e <code>uharfbuzz</code> (letras), <code>scipy</code> (campos de distância) e <code>opencv-python-headless</code> (compositor, prévia de efeitos e rastreamento).</li>
+<li>Num Ubuntu mínimo, o guia pede também <code>libgl1 libegl1 libfontconfig1</code> e uma fonte sans local para o Skia.</li>
+<li><strong>Para o kit v2:</strong> Node 22+ e ffmpeg 6+; o Remotion baixa o próprio Chromium no primeiro render.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="skill-avulsa-studio-v3">Skill avulsa (Studio v3)</h3>
+<pre><code class="language-sh">npx skills add Leonxlnx/cinetic --skill cinetic-studio
+</code></pre>
+<p>Ou copie a pasta <a href="https://github.com/Leonxlnx/cinetic/tree/main/skills/cinetic-studio"><code>skills/cinetic-studio</code></a> para a pasta de skills do agente. A <a href="https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0">release v3.0.0</a> tem a mesma pasta em ZIP (<code>cinetic-studio.zip</code>) e como <code>.skill</code>. Escolha um e mantenha o nome da pasta.</p>
+<h3 id="plugin-do-claude-code">Plugin do Claude Code</h3>
+<p>Dentro do Claude Code, um comando por vez:</p>
+<pre><code class="language-text">/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic
+</code></pre>
+<h3 id="plugin-do-codex-cli">Plugin do Codex CLI</h3>
+<pre><code class="language-sh">codex plugin marketplace add Leonxlnx/cinetic
+codex plugin add cinetic@cinetic
+</code></pre>
+<p>Os dois plugins trazem o Studio e o kit Remotion da v2.</p>
+<h3 id="dependencias-opcionais-das-ferramentas">Dependências opcionais das ferramentas</h3>
+<p>No ambiente Python do projeto do filme:</p>
+<pre><code class="language-sh">python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless
+</code></pre>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Peça ao agente para usar <code>$cinetic-studio</code>. Exemplos de briefing do README:</p>
+<pre><code class="language-text">Use $cinetic-studio to make a 20-second feature film for our translator. Show how the same invitation changes when you write to a friend instead of a new client. Deliver the movie with music, sound effects, credits and editable source.
+</code></pre>
+<pre><code class="language-text">Use $cinetic-studio to explain why we don't see a solar eclipse every month. Show me what the Moon's shadow does. Make the answer clear without sound.
+</code></pre>
+<p>Outros exemplos:</p>
+<ul>
+<li>&quot;Use $cinetic-studio para um vídeo de 25 segundos do lançamento do nosso app, formato vertical para Reels.&quot;</li>
+<li>&quot;Use $cinetic-studio para revisar este corte e apontar, com timecode, onde o ritmo cai.&quot;</li>
+</ul>
+<p>O Studio começa sem referência. Se tiver um vídeo de referência, diga qual momento estudar: o agente compara tempo e movimento nos arquivos locais e cria arte original.</p>
+<p>Ferramentas úteis, a partir de um clone do repositório:</p>
+<pre><code class="language-sh"># renderiza os efeitos de teste e uma folha de contato
+python skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4
+
+# aponta os trechos mais parados de um corte
+python skills/cinetic-studio/scripts/tempo.py out/FX.mp4 --out out/pace.json --tail 1
+
+# sugere músicas pelo timbre
+python skills/cinetic-studio/scripts/sound.py suggest music --prefer &quot;harp winds cinematic&quot; --shortlist 4
+
+# ensaia o texto planejado num filme de 45 s a 60 fps
+python skills/cinetic-studio/scripts/review.py --plan edit.json --seconds 45 --fps 60
+
+# confere a cor do H.264 antes de um export longo
+python skills/cinetic-studio/scripts/review.py proof.mp4 --color-only
+
+# compara duas mixagens contra o mesmo corte, no navegador
+python skills/cinetic-studio/scripts/listen.py a.wav b.wav --picture cut.mp4 --compare --speaker --out work/mixes
+</code></pre>
+<p>Para projetos v2 já existentes, continue usando a skill <code>cinetic</code> (com o plugin, <code>/cinetic:cinetic</code>).</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Vídeos de lançamento, de novidades ou de demonstração de produto feitos pelo agente, com o código para ajustar depois.</li>
+<li>Explicações animadas (artigo visual) que precisam funcionar sem som.</li>
+<li>Revisar um corte que você já tem: ritmo, leitura no celular, cor e volume do arquivo final.</li>
+<li>Para o Remotion em si, veja <a href="../10-midia-e-modelos-ia/remotion.html">Remotion</a> e as <a href="remotion-skills.html">Remotion Skills</a> oficiais. O <a href="motionmaxxing.html">motionmaxxing</a> tem proposta parecida, mas anima em HTML + GSAP.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença das músicas e sons:</strong> o Studio só traz indicações com link, não as gravações. Cada faixa tem os próprios termos: confira a licença para o seu uso e coloque os créditos exigidos no filme antes de publicar.</li>
+<li><strong>Marcas e produtos reais:</strong> a skill pede para conferir telas, logos e afirmações na fonte oficial. Logos continuam sendo dos donos.</li>
+<li><strong>Remotion (só v2):</strong> exige licença paga para empresas com mais de 3 pessoas.</li>
+<li><strong>Render é pesado:</strong> o guia recomenda checar memória, disco e GPU, e fazer provas curtas antes do export longo.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/Leonxlnx/cinetic#readme">README</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">Guia do Studio</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/SKILL.md">SKILL.md do Studio</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/releases/tag/v3.0.0">Release v3.0.0</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+<li><a href="https://raw.githubusercontent.com/Leonxlnx/cinetic/media/cinetic-v3-launch.mp4">Vídeo de lançamento da v3</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic-films/releases/tag/volume-six">Filmes de exemplo</a></li>
+<li><a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/setup.md">Kit Remotion da v2</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#12-animacao-e-desenho">Animação e desenho</a></h2>
+    <ul>
+<li><a href="../../repos/12-animacao-e-desenho/mg-styles-15.html">15 Motion Design Styles (mg-styles-15)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/anidoodle.html">Anidoodle</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cpp-3d-styles.html">C++ 3D Styles</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/cinematic-skill.html">Cinematic Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animated-shorts.html">Claude Animated Shorts</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-animation-base.html">Claude Animation Base</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/claude-drawing-skill.html">Claude Drawing Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/explainer-video.html">Explainer Video</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/gsap-skills.html">GSAP Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/handdraw-skill.html">HandDraw Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/huashu-art-motion.html">Huashu Art Motion</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/humanoit.html">Humanoit</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/img2threejs.html">img2threejs</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/javascript-animation-skills.html">JavaScript Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/lemo-opuscar.html">Lemo-Opuscar</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/line-art-animation.html">Line Art Animation</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/manim-skill.html">Manim Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/awesome-skills-manim-skill.html">Manim Skill (awesome-skills)</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motion-design-skill.html">Motion Design Skill</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/motionmaxxing.html">motionmaxxing</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/reanimate.html">reanimate</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/remotion-skills.html">Remotion Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/threejs-skills.html">Three.js Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/webgl-animation-skills.html">WebGL Animation Skills</a></li>
+<li><a href="../../repos/12-animacao-e-desenho/whiteboard-video-skill.html">Whiteboard Video</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 26/12/2026. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>
