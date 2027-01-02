@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToysRust · Repositórios favoritos</title>
+<meta name="description" content="Substituto leve do Microsoft PowerToys reescrito em Rust: os 42 utilitários do Windows (FancyZones, Color Picker, PowerRename, Command Palette e outros) num único processo de ~3 MB, usando as mesmas configurações e atalhos do PowerToys.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>ToysRust</h1>
+    <p class="lead">Substituto leve do Microsoft PowerToys reescrito em Rust: os 42 utilitários do Windows (FancyZones, Color Picker, PowerRename, Command Palette e outros) num único processo de ~3 MB, usando as mesmas configurações e atalhos do PowerToys.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/iagoesteevezz/toysRust">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">iagoesteevezz/toysRust</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/iagoesteevezz/toysRust">iagoesteevezz/toysRust</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://toysrust.iagoestevez.com/">toysrust.iagoestevez.com</a> · <a href="https://github.com/iagoesteevezz/toysRust/blob/main/docs/utilities.md">Guia dos utilitários</a> · <a href="https://github.com/iagoesteevezz/toysRust/blob/main/docs/readme/README.pt-BR.md">README em português</a></dd></div>
+<div><dt>Linguagem</dt><dd>Rust</dd></div>
+<div><dt>Licença</dt><dd>MIT (partes portadas do PowerToys, também MIT)</dd></div>
+<div><dt>Estrelas</dt><dd>~1,6k (jan/2027)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O ToysRust é uma reescrita em Rust do PowerToys, o pacote de utilitários da Microsoft para Windows. A ideia é ter os mesmos recursos gastando uma fração da memória: segundo as medições do autor, com 15 utilitários ligados ele usa <strong>3,6 MB</strong> de memória privada num único processo, contra 254 MB do PowerToys em vários processos. Ocupa 9 MB em disco, contra 1.062 MB.</p>
+<p>É um substituto direto: lê e grava os mesmos arquivos de configuração do PowerToys (<code>%LOCALAPPDATA%\Microsoft\PowerToys</code>). Você fecha o PowerToys, abre o ToysRust e suas zonas, atalhos e teclas remapeadas continuam lá. Se quiser voltar ao PowerToys, as configurações também continuam.</p>
+<p>Um utilitário desligado não consome nada. Janelas como Configurações e editores rodam como processos separados e devolvem a memória ao fechar. A interface é desenhada com Direct2D, sem .NET, WinUI nem navegador.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Os 42 utilitários</strong>, em 17 idiomas (incluindo português).</li>
+<li><strong>Janelas:</strong> FancyZones, Always On Top, Workspaces, Crop And Lock, Window Hopper, Grab And Move.</li>
+<li><strong>Ferramentas:</strong> Command Palette, PowerToys Run (inclusive plugins da comunidade em C#), Color Picker, Text Extractor (OCR), Screen Ruler, ZoomIt, Awake, Light Switch, Power Display.</li>
+<li><strong>Teclado e mouse:</strong> Keyboard Manager, Quick Accent, Advanced Paste, Mouse Without Borders, Find My Mouse e outros.</li>
+<li><strong>Arquivos:</strong> Peek, PowerRename, Image Resizer, File Locksmith, New+, complementos do Explorador de Arquivos.</li>
+<li><strong>Sistema:</strong> editores de Hosts e variáveis de ambiente, Registry Preview, Command Not Found.</li>
+<li><strong>Cinco utilitários exclusivos:</strong> Hot Corners (ações nos cantos da tela), Mute Microphone (muta todos os microfones), Audio Switch (troca a saída de som), Active Window (borda na janela ativa) e Keys On Screen (mostra os atalhos na tela).</li>
+<li><strong>Sem conta, sem anúncios e sem telemetria</strong>; janelas com Mica, acrílico ou vidro ajustáveis; modo portátil para pendrive.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Windows 11 64 bits</strong> (x64 ou ARM64). Não foi testado no Windows 10.</li>
+<li>Não precisa de permissão de administrador.</li>
+<li>Opcional: WebView2 (para o Peek mostrar HTML, Markdown, PDF e SVG) e .NET (baixado da Microsoft na primeira vez que você adiciona um plugin da comunidade ao PowerToys Run).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<ol>
+<li>Baixe <code>toysrust-…-x64.exe</code> (ou <code>-arm64</code> para PC com processador ARM) da <a href="https://github.com/iagoesteevezz/toysRust/releases/latest">última release</a>.</li>
+<li>Feche o PowerToys pelo ícone da bandeja, se tiver. Os dois não rodam juntos.</li>
+<li>Abra o arquivo. Para mantê-lo instalado, escolha <strong>Install on this computer</strong> em <strong>Settings › Updates</strong>.</li>
+</ol>
+<p>O Windows pode mostrar &quot;O Windows protegeu o computador&quot; (SmartScreen): escolha <strong>Mais informações › Executar assim mesmo</strong> se baixou da página oficial.</p>
+<p>Ele instala só para o seu usuário em <code>%LOCALAPPDATA%\Programs\ToysRust</code>, com atalho no menu Iniciar, e procura atualizações uma vez por dia (pergunta antes de instalar).</p>
+<p><strong>Vindo do PowerToys:</strong> pode desinstalar o PowerToys, a pasta de configurações fica. Só as configurações do Command Palette vão junto. Para mantê-las, copie antes o conteúdo de <code>%LOCALAPPDATA%\Packages\Microsoft.CommandPalette_8wekyb3d8bbwe\LocalState</code> para <code>%LOCALAPPDATA%\Microsoft.CmdPal</code>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-powershell">toysrust.exe --install           # instala pelo terminal
+toysrust.exe --install --quiet   # instala sem perguntas
+toysrust.exe --uninstall         # remove (as configurações ficam)
+
+# conferir que o download foi compilado no GitHub a partir do repositório
+gh attestation verify toysrust-0.8.2-x64.exe --repo iagoesteevezz/toysRust
+</code></pre>
+<p>No dia a dia, o ToysRust fica na área de notificação. Um clique no ícone abre o <strong>Quick Access</strong>, com os utilitários e seus botões de ligar/desligar; as <strong>Configurações</strong> estão a um clique dali. Idioma, material das janelas, cor de destaque e animações mudam em Settings. Para levar num pendrive, não instale: ligue o <strong>Portable mode</strong> em <strong>Settings › Backup and restore</strong>.</p>
+<p>Os atalhos são os mesmos do PowerToys (ex.: o Command Palette, o Color Picker e o FancyZones respondem aos atalhos que você já usava).</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Ter os utilitários do PowerToys em PCs com pouca memória ou em que o PowerToys pesa.</li>
+<li>Trocar o PowerToys sem reconfigurar zonas, atalhos e remapeamentos.</li>
+<li>Usar os utilitários exclusivos (cantos ativos, mutar todos os microfones, trocar saída de áudio).</li>
+<li>Levar os utilitários num pendrive com o modo portátil.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Projeto muito novo:</strong> criado em dez/2026, com um mantenedor principal e releases quase diárias (v0.8.2 em jan/2027). Espere mudanças e bugs.</li>
+<li><strong>Projeto independente</strong>, sem vínculo com a Microsoft. Boa parte do código foi escrita com o Claude Code a partir do código do PowerToys e conferida contra respostas gravadas do programa original (mais de 400 testes automáticos).</li>
+<li><strong>Baixe só das <a href="https://github.com/iagoesteevezz/toysRust/releases">releases oficiais</a></strong>: o GitHub mostra o SHA-256 de cada arquivo, cada versão é analisada no VirusTotal (relatórios nas notas da release) e os executáveis são assinados pela SignPath Foundation.</li>
+<li><strong>Privacidade:</strong> não envia telemetria. Só se conecta para buscar atualizações no GitHub e quando você pede (Mouse Without Borders, busca na web, o serviço de IA que você escolher no Advanced Paste, desligado por padrão).</li>
+<li>O <a href="pasteplus.html">PastePlus</a> cobre outra parte do dia a dia no Windows e no macOS: histórico da área de transferência, captura de tela e gravação.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/iagoesteevezz/toysRust/releases/latest">Releases (downloads)</a></li>
+<li><a href="https://github.com/iagoesteevezz/toysRust/blob/main/docs/utilities.md">Guia dos utilitários</a></li>
+<li><a href="https://github.com/iagoesteevezz/toysRust/blob/main/docs/readme/README.pt-BR.md">README em português</a></li>
+<li><a href="https://github.com/iagoesteevezz/toysRust/blob/main/CHANGELOG.md">CHANGELOG</a></li>
+<li><a href="https://toysrust.iagoestevez.com/">Site oficial</a></li>
+<li><a href="https://github.com/microsoft/PowerToys">PowerToys (original)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/documenso.html">Documenso</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/formbricks.html">Formbricks</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/listmonk.html">listmonk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openpost.html">OpenPost</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/posthog.html">PostHog</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

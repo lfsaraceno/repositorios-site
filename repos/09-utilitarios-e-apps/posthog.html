@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostHog · Repositórios favoritos</title>
+<meta name="description" content="Plataforma de produto completa: analytics de produto e de site, gravação de sessões, mapas de calor, feature flags, testes A/B, pesquisas, rastreamento de erros, logs, data warehouse e observabilidade de IA, com MCP para agentes. Nuvem com plano grátis generoso ou self-hosted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>PostHog</h1>
+    <p class="lead">Plataforma de produto completa: analytics de produto e de site, gravação de sessões, mapas de calor, feature flags, testes A/B, pesquisas, rastreamento de erros, logs, data warehouse e observabilidade de IA, com MCP para agentes. Nuvem com plano grátis generoso ou self-hosted.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/PostHog/posthog">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">PostHog/posthog</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/PostHog/posthog">PostHog/posthog</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://posthog.com">posthog.com</a> · <a href="https://posthog.com/docs">Documentação</a> · <a href="https://posthog.com/llms.txt">llms.txt</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python, TypeScript</dd></div>
+<div><dt>Licença</dt><dd>MIT, exceto a pasta <code>ee</code> (licença própria); <a href="https://github.com/PostHog/posthog-foss">posthog-foss</a> é 100% livre</dd></div>
+<div><dt>Estrelas</dt><dd>~42k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O PostHog junta num só lugar as ferramentas que normalmente ficam espalhadas: analytics (tipo Google Analytics e Mixpanel), gravação de sessões e mapas de calor (tipo Hotjar), feature flags e testes A/B, pesquisas, rastreamento de erros (tipo Sentry) e logs. Como todos os dados ficam juntos, dá para ver, por exemplo, a gravação da sessão de quem teve um erro ou desistiu no checkout.</p>
+<p>Ele se posiciona como &quot;camada de contexto do produto&quot; para agentes de IA: o servidor MCP deixa o Claude Code, o Cursor e outros consultarem os dados, criarem insights e acharem gravações. O recurso &quot;Self-driving&quot; transforma sinais (erros, cliques de raiva, consultas com falha) em relatórios e pull requests para você revisar.</p>
+<p>O caminho recomendado é a <strong>nuvem</strong> (EUA ou UE), com cota grátis mensal em cada produto. O self-hosted &quot;hobby&quot; roda tudo numa máquina Ubuntu, mas sem suporte e para volumes pequenos.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Analytics:</strong> de produto (eventos com autocaptura, SQL), de site (painel tipo GA, conversão, web vitals, receita) e por grupo (contas com vários usuários).</li>
+<li><strong>Gravação de sessões</strong> de site e app mobile, <strong>mapas de calor</strong> e Replay Vision (a IA assiste as gravações e gera observações pesquisáveis).</li>
+<li><strong>Observabilidade:</strong> rastreamento de erros com alertas, logs e tracing distribuído.</li>
+<li><strong>Feature flags, experimentos (A/B)</strong> e acesso antecipado a recursos beta.</li>
+<li><strong>Pesquisas</strong> no-code, <strong>suporte</strong> com widget de chat e inbox, <strong>workflows</strong> de mensagens disparadas por dados do produto.</li>
+<li><strong>Dados:</strong> data warehouse com 120+ fontes e editor SQL, pipelines para 25+ ferramentas ou webhooks, endpoints de API próprios.</li>
+<li><strong>IA:</strong> observabilidade de LLM (traces, custo, latência, avaliação com LLM-as-a-judge), analytics de servidores MCP, PostHog AI para perguntar aos dados.</li>
+<li><strong>SDKs</strong> para JavaScript, Next.js, React, Vue, React Native, Android, iOS, Flutter, Python, Node, PHP, Ruby, Go, .NET, Django, Angular, WordPress, Webflow e outros.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Nuvem:</strong> criar conta em <a href="https://us.posthog.com/signup">PostHog Cloud US</a> ou <a href="https://eu.posthog.com/signup">PostHog Cloud EU</a>; não pede cartão.</li>
+<li><strong>Self-hosted (hobby):</strong> Ubuntu com Docker, <strong>8 GB de RAM ou mais</strong> e um domínio com registro DNS A apontando para a máquina.</li>
+<li><strong>Setup no app e MCP:</strong> Node.js (para o <code>npx</code>).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="nuvem-recomendado">Nuvem (recomendado)</h3>
+<p>Crie a conta em <a href="https://us.posthog.com/signup">us.posthog.com/signup</a> ou <a href="https://eu.posthog.com/signup">eu.posthog.com/signup</a>. Cota grátis mensal: 1 milhão de eventos, 5 mil gravações, 1 milhão de requisições de flags, 100 mil exceções, 10 GB de logs e 1.500 respostas de pesquisa. Acima disso, paga por uso.</p>
+<h3 id="self-hosted-hobby-ubuntu">Self-hosted (hobby, Ubuntu)</h3>
+<pre><code class="language-bash">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/deploy-hobby)&quot;
+</code></pre>
+<p>Sem perguntas interativas:</p>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/deploy-hobby -o deploy-hobby
+bash deploy-hobby latest posthog.example.com  # versão e domínio cujo registro A aponta para esta máquina
+</code></pre>
+<h3 id="instalar-no-seu-app">Instalar no seu app</h3>
+<pre><code class="language-bash">npx -y @posthog/wizard@latest   # assistente que instala e configura o PostHog no seu projeto
+</code></pre>
+<p>Ou use o snippet JavaScript, um dos SDKs ou a API (<a href="https://posthog.com/docs/getting-started/install">guia</a>).</p>
+<h3 id="mcp-para-agentes">MCP para agentes</h3>
+<pre><code class="language-bash">npx @posthog/wizard mcp add   # instala o MCP no Claude Code, Cursor, Codex, VS Code, Zed ou PostHog Desktop
+</code></pre>
+<p>O servidor remoto é <code>https://mcp.posthog.com/mcp</code> e escolhe a região (EUA ou UE) no login.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Exemplos de prompt com o MCP conectado:</p>
+<pre><code class="language-text">How many users signed up last week, and what's the conversion rate from signup to first purchase?
+</code></pre>
+<pre><code class="language-text">Find session recordings of users who hit an error on the checkout page in the last 7 days.
+</code></pre>
+<pre><code class="language-text">Create a feature flag &quot;new-pricing-page&quot; rolled out to 10% of users.
+</code></pre>
+<p>O PostHog também pode ser comandado pelo <a href="https://posthog.com/slack">Slack</a>, pela web e pelo <a href="https://posthog.com/desktop">PostHog Desktop</a>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Entender onde os usuários desistem (funis) e assistir às sessões para descobrir o porquê.</li>
+<li>Lançar recursos aos poucos com feature flags e medir o impacto com testes A/B.</li>
+<li>Juntar analytics, erros e logs para investigar um problema de ponta a ponta.</li>
+<li>Medir custo, latência e qualidade de um app com LLM.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Self-hosted limitado:</strong> o deploy hobby aguenta cerca de <strong>100 mil eventos por mês</strong>. O PostHog <strong>não dá suporte nem garantias</strong> para instalações open source e recomenda migrar para a nuvem acima disso.</li>
+<li><strong>Licença:</strong> o repositório é MIT, mas a pasta <code>ee</code> tem licença proprietária. Para código 100% livre, use o <a href="https://github.com/PostHog/posthog-foss">posthog-foss</a>.</li>
+<li><strong>LGPD e gravação de sessões:</strong> a gravação pode capturar dados pessoais digitados na tela. Mascare campos sensíveis (senhas, documentos, cartão), informe na política de privacidade e colete o consentimento de cookies quando exigido. Para dados no Brasil/Europa, considere a região UE da nuvem.</li>
+<li><strong>Custo na nuvem</strong> cresce com o volume acima da cota grátis; configure limites de gasto por produto.</li>
+<li>Relacionados no catálogo: o <a href="umami.html">Umami</a> é bem mais leve e só faz analytics de site, sem cookies. O <a href="microsoft-clarity.html">Microsoft Clarity</a> faz gravação de sessões e mapas de calor de graça. O <a href="formbricks.html">Formbricks</a> é mais completo só para pesquisas.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://posthog.com/docs">Documentação</a> · <a href="https://posthog.com/llms.txt">llms.txt para agentes</a></li>
+<li><a href="https://posthog.com/pricing">Preços</a></li>
+<li><a href="https://posthog.com/docs/model-context-protocol">MCP</a></li>
+<li><a href="https://posthog.com/docs/self-host">Self-hosting</a> · <a href="https://posthog.com/docs/self-host/open-source/disclaimer">Aviso sobre o open source</a></li>
+<li><a href="https://posthog.com/docs/getting-started/install">SDKs e instalação</a></li>
+<li><a href="https://posthog.com/handbook">Handbook da empresa (aberto)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/documenso.html">Documenso</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/formbricks.html">Formbricks</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/listmonk.html">listmonk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openpost.html">OpenPost</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/toysrust.html">ToysRust</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPost · Repositórios favoritos</title>
+<meta name="description" content="Agendador de redes sociais open source com editores de imagem e vídeo no navegador: escreve, adapta, agenda e acompanha posts em 19 redes (Instagram, LinkedIn, X, TikTok, YouTube, Bluesky e outras), com inbox, analytics, links rastreados, automações e MCP/CLI para agentes. Hospedado (pago) ou self-hosted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>OpenPost</h1>
+    <p class="lead">Agendador de redes sociais open source com editores de imagem e vídeo no navegador: escreve, adapta, agenda e acompanha posts em 19 redes (Instagram, LinkedIn, X, TikTok, YouTube, Bluesky e outras), com inbox, analytics, links rastreados, automações e MCP/CLI para agentes. Hospedado (pago) ou self-hosted.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/getopenpost/openpost">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">getopenpost/openpost</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/getopenpost/openpost">getopenpost/openpost</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://openpo.st">openpo.st</a> · <a href="https://openpo.st/docs">openpo.st/docs</a> · <a href="https://app.openpo.st">app.openpo.st</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (SvelteKit), Go, PostgreSQL, Expo</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0-only</dd></div>
+<div><dt>Estrelas</dt><dd>~1,3k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O OpenPost junta num app só o trabalho que normalmente fica espalhado entre um agendador (tipo Buffer), um editor de vídeo (tipo CapCut), um editor de imagem (tipo Photoshop) e um encurtador de links (tipo Bitly). Você escreve um post ou thread uma vez, ajusta texto e imagem para cada conta, vê a prévia em cada rede e agenda num calendário ou fila.</p>
+<p>Os editores de imagem e vídeo rodam no navegador: dá para montar carrossel, remover fundo, cortar vídeo editando a transcrição e gravar a tela. Também tem inbox de comentários e mensagens, analytics, sugestões de quem seguir (Bluesky e Mastodon), automações visuais e workspaces separados por marca ou cliente, com papéis e aprovações.</p>
+<p>Pode ser usado na versão <strong>hospedada</strong> (teste grátis de 14 dias, exige cartão) ou <strong>self-hosted</strong> com Docker Compose, num único container com PostgreSQL embutido. Tem app Android e web app para iPhone.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>19 redes:</strong> Instagram, Facebook Pages, LinkedIn, X, TikTok, YouTube, Threads, Bluesky, Mastodon, Pixelfed, PeerTube, Lemmy, PieFed, Discord, Telegram, Pinterest, Google Business, Slack e WhatsApp Business (só respostas). Os recursos variam por rede.</li>
+<li><strong>Compositor por plataforma</strong> com prévia; <strong>Social Sets</strong> para grupos de contas usados juntos.</li>
+<li><strong>Calendário e filas</strong> com próximo horário livre e aviso quando a fila está acabando; <strong>repost automático</strong> com atraso e regras de engajamento.</li>
+<li><strong>Editores de imagem e vídeo</strong> no navegador, gravador de tela, gerador de memes e biblioteca de mídia (imagens, vídeos e fontes) com coleções e tags.</li>
+<li><strong>Workflows:</strong> transforma releases do GitHub, itens de RSS ou prompts agendados em rascunhos, num canvas visual.</li>
+<li><strong>Links rastreados e QR codes</strong> no seu próprio domínio, com cliques e sites de origem por post.</li>
+<li><strong>IA para ideias e rascunhos</strong>, com configuração própria no self-hosted.</li>
+<li><strong>Automação:</strong> API REST, SDK TypeScript (<code>@getopenpost/sdk</code>), CLI (<code>@getopenpost/cli</code>), nós do n8n (<code>@getopenpost/n8n-nodes-openpost</code>), servidor <strong>MCP</strong> e skill <code>openpost-cli</code> para agentes.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Self-hosted (Docker Compose):</strong> servidor <code>amd64</code> ou <code>arm64</code> com Docker e o plugin Compose.</li>
+<li><strong>Binário:</strong> máquina compatível e um PostgreSQL 17 externo (o binário não traz banco).</li>
+<li><strong>Instância pública:</strong> domínio e proxy reverso HTTPS na frente da porta <code>8080</code>.</li>
+<li><strong>CLI:</strong> Linux, macOS Apple Silicon ou Windows x64; Node.js 20+ só para instalar pelo npm.</li>
+<li>Para cada rede, um app de desenvolvedor no provedor (ou conexão via Zernio, ver Observações).</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="self-hosted-com-docker-compose">Self-hosted com Docker Compose</h3>
+<ol>
+<li>Crie a pasta e o <code>.env</code> com segredos novos:</li>
+</ol>
+<pre><code class="language-sh">mkdir -p openpost &amp;&amp; cd openpost
+cat &gt; .env &lt;&lt;EOF
+OPENPOST_APP_URL=http://localhost:8080
+OPENPOST_JWT_SECRET=$(openssl rand -base64 32)
+OPENPOST_ENCRYPTION_KEY=$(openssl rand -base64 32)
+EOF
+chmod 600 .env
+</code></pre>
+<p>Numa instância pública, troque a URL pela sua origem HTTPS (ex.: <code>https://post.example.com</code>) <strong>antes</strong> de conectar as redes.</p>
+<ol start="2">
+<li>Crie o <code>docker-compose.yml</code>:</li>
+</ol>
+<pre><code class="language-yaml">services:
+  openpost:
+    image: ghcr.io/getopenpost/openpost:latest
+    container_name: openpost
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - &quot;8080:8080&quot;
+    volumes:
+      - ./data:/data
+    stop_grace_period: 30s
+</code></pre>
+<ol start="3">
+<li>Suba e confira:</li>
+</ol>
+<pre><code class="language-sh">docker compose up -d
+curl -fsS http://localhost:8080/api/v1/ready   # espere &quot;status&quot;:&quot;ready&quot; e &quot;database&quot;:&quot;ok&quot;
+</code></pre>
+<ol start="4">
+<li>Abra o app e registre-se: a <strong>primeira conta vira administradora</strong> e o cadastro público fecha depois dela (convites continuam funcionando).</li>
+</ol>
+<p>Em produção, troque <code>latest</code> por uma tag de <a href="https://github.com/getopenpost/openpost/releases">release</a> (a mais recente em dez/2026 era <code>v9.48.0</code>). Também há guias para Coolify, Dokploy, Portainer, Dockge, CasaOS, ZimaOS, umbrelOS, NixOS e binário no Ubuntu. Para usar PostgreSQL próprio, defina <code>OPENPOST_DATABASE_URL</code> (<a href="https://openpo.st/docs/self-hosting">docs</a>).</p>
+<h3 id="hospedado">Hospedado</h3>
+<p>Crie a conta em <a href="https://app.openpo.st">app.openpo.st</a> (planos em <a href="https://openpo.st/pricing">openpo.st/pricing</a>).</p>
+<h3 id="mcp-no-claude-code">MCP no Claude Code</h3>
+<pre><code class="language-sh"># versão hospedada; no self-hosted troque pela sua origem HTTPS, mantendo /mcp
+claude mcp add --transport http --scope user openpost https://app.openpo.st/mcp
+</code></pre>
+<p>Depois rode <code>/mcp</code> no Claude Code, escolha <code>openpost</code> e faça o login no navegador. No Claude web, adicione um conector personalizado com a URL <code>https://app.openpo.st/mcp</code>.</p>
+<h3 id="cli-e-skill-para-agentes">CLI e skill para agentes</h3>
+<pre><code class="language-sh">npm install -g @getopenpost/cli                         # instala o CLI (Node.js 20+)
+openpost auth login https://app.openpo.st               # login pelo navegador (troque pela sua URL no self-hosted)
+
+# skill openpost-cli (ajuste o caminho para ~/.claude/skills se for o caso)
+mkdir -p ~/.agents/skills/openpost-cli
+curl -fsSL https://openpo.st/.well-known/agent-skills/openpost-cli.tar.gz | tar -xz -C ~/.agents/skills/openpost-cli
+</code></pre>
+<p><strong>Windows:</strong> o CLI tem binário <code>.exe</code> (x64) nos <a href="https://github.com/getopenpost/openpost/releases">releases</a>; o script <code>install-cli.sh</code> é só para Linux e macOS.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-sh"># Conferir login, instância e workspaces
+openpost auth status --json
+openpost workspace list --json
+openpost instance diagnostics --json
+
+# Login sem navegador (servidor) ou com token em CI
+openpost auth login https://app.openpo.st --device
+printf '%s\n' &quot;$OPENPOST_TOKEN&quot; | openpost auth login https://app.openpo.st --with-token
+</code></pre>
+<p><code>openpost post</code> cria posts, rascunhos, links, imagens, carrosséis e vídeos; <code>openpost thread create</code> cria uma thread a partir de um Markdown com posts separados por <code>---</code> (referência completa em <a href="https://openpo.st/docs/automate/cli/reference">CLI reference</a>).</p>
+<p>Exemplos de prompt com o MCP ou a skill:</p>
+<pre><code class="language-text">List my OpenPost workspaces.
+</code></pre>
+<pre><code class="language-text">Turn these release notes into a two-post thread for Bluesky and a shorter LinkedIn post. Save both as drafts for review.
+</code></pre>
+<pre><code class="language-text">Use the openpost-cli skill to create an unpublished LinkedIn link-share post in the Company workspace. Check readiness and capabilities, validate the saved post, and stop before scheduling.
+</code></pre>
+<p>No MCP, o escopo <code>mcp:read</code> só lê agendas; sem escopo, o OAuth usa <code>mcp:full</code>, que também edita e publica. A skill cria rascunho não publicado por padrão e só agenda ou publica quando você pede.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Agência ou social media que gerencia várias marcas/clientes e quer workspaces separados com aprovação.</li>
+<li>Quem quer agendar, editar imagem/vídeo e encurtar links no mesmo lugar, sem pagar várias ferramentas.</li>
+<li>Publicar no fediverso (Mastodon, Bluesky, Pixelfed, PeerTube, Lemmy) junto com as redes comerciais.</li>
+<li>Deixar um agente de IA rascunhar e agendar posts via MCP ou CLI, a partir de releases, RSS ou notas.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença AGPL-3.0-only:</strong> se você modificar e oferecer o OpenPost como serviço para terceiros, precisa disponibilizar o código-fonte das modificações.</li>
+<li><strong>Guarde os dois segredos do <code>.env</code>:</strong> perder <code>OPENPOST_ENCRYPTION_KEY</code> obriga a reconectar todas as contas (os tokens ficam ilegíveis); perder <code>OPENPOST_JWT_SECRET</code> desloga todo mundo. Faça backup do <code>.env</code> (ou de <code>/data/secrets/instance.json</code>, se o app gerou os segredos) junto com os dados.</li>
+<li><strong>Cada rede exige um app de desenvolvedor</strong> no self-hosted (Meta, LinkedIn, X, TikTok etc.), com URL pública para callbacks. Alternativa: o <a href="https://openpo.st/docs/self-hosting/integrations/zernio">Zernio</a>, serviço de terceiros que conecta várias redes com uma chave só (o link do README é de afiliado).</li>
+<li><strong>MCP no Claude web/Desktop</strong> só alcança instâncias com URL HTTPS pública; para instância privada, use a ponte local <code>openpost-mcp</code>.</li>
+<li><strong>Duplicidade:</strong> a publicação roda em segundo plano; confira se a primeira tentativa funcionou antes de repetir pela API, SDK ou n8n.</li>
+<li><strong>Versão hospedada</strong> é paga; o teste de 14 dias exige cartão.</li>
+<li><strong>Comparação:</strong> o <a href="postiz.html">Postiz</a> é o concorrente direto, mais maduro e popular (~43k estrelas, 30+ redes), também AGPL. O OpenPost é mais novo (mar/2026) e se diferencia pelos editores de imagem e vídeo embutidos, links rastreados, workflows visuais e foco no fediverso.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://openpo.st/docs">Documentação</a></li>
+<li><a href="https://openpo.st/docs/self-hosting">Self-hosting</a> · <a href="https://openpo.st/docs/self-hosting/integrations">Integrações por rede</a> · <a href="https://openpo.st/docs/self-hosting/maintenance">Backup e upgrade</a></li>
+<li><a href="https://openpo.st/docs/mcp">Assistentes de IA (MCP)</a> · <a href="https://openpo.st/docs/mcp/skills">Skill openpost-cli</a></li>
+<li><a href="https://openpo.st/docs/automate/cli">CLI</a> · <a href="https://openpo.st/docs/api-reference">API reference</a> · <a href="https://openpo.st/docs/automate">Automação (SDK, n8n)</a></li>
+<li><a href="https://github.com/getopenpost/openpost/releases">Releases (app Android, binários)</a></li>
+<li><a href="https://www.youtube.com/watch?v=_mZf3HzQaN8">Tour em vídeo</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/documenso.html">Documenso</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/formbricks.html">Formbricks</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/listmonk.html">listmonk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/posthog.html">PostHog</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/toysrust.html">ToysRust</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

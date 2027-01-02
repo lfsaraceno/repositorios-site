@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>listmonk · Repositórios favoritos</title>
+<meta name="description" content="Gerenciador de newsletter e listas de e-mail self-hosted, num único binário com PostgreSQL: listas com opt-in duplo, segmentação por atributos, campanhas, e-mails transacionais, templates, estatísticas, API e servidor MCP para agentes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>listmonk</h1>
+    <p class="lead">Gerenciador de newsletter e listas de e-mail self-hosted, num único binário com PostgreSQL: listas com opt-in duplo, segmentação por atributos, campanhas, e-mails transacionais, templates, estatísticas, API e servidor MCP para agentes.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/knadh/listmonk">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">knadh/listmonk</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/knadh/listmonk">knadh/listmonk</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://listmonk.app">listmonk.app</a> · <a href="https://listmonk.app/docs">Documentação</a> · <a href="https://demo.listmonk.app">Demo</a></dd></div>
+<div><dt>Linguagem</dt><dd>Go (painel em Vue)</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0</dd></div>
+<div><dt>Estrelas</dt><dd>~25k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O listmonk é um gerenciador de mailing list &quot;de mão única&quot;: você manda campanhas para os inscritos, eles não respondem para a lista. É a alternativa self-hosted a Mailchimp e similares, mantida pela Zerodha.</p>
+<p>Vem num binário só, e a única dependência é um PostgreSQL. Ele <strong>não entrega e-mail sozinho</strong>: envia pelo SMTP que você configurar (Amazon SES, Brevo, Postmark, um servidor próprio etc.). Por isso o custo por e-mail fica no provedor de SMTP, não no listmonk.</p>
+<p>Os inscritos podem ter atributos livres em JSON (cidade, plano, interesses) usados para segmentar listas e personalizar o conteúdo.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Listas</strong> com opt-in simples ou duplo (o inscrito confirma por e-mail).</li>
+<li><strong>Inscritos com atributos JSON</strong> e segmentação por consultas SQL sobre esses atributos.</li>
+<li><strong>Campanhas</strong> para uma ou mais listas, com estatísticas (pixel de rastreamento e cliques).</li>
+<li><strong>Templates</strong> HTML reutilizáveis com expressões de Go template.</li>
+<li><strong>E-mails transacionais</strong> pela API (boas-vindas, confirmação de pedido, recuperação de senha).</li>
+<li><strong>Messengers:</strong> além do SMTP, manda a campanha para um webservice seu que repassa por SMS, push (FCM) etc.</li>
+<li>Tratamento de <strong>bounces</strong>, arquivo público de campanhas, papéis e permissões, login por OIDC.</li>
+<li><strong>API REST</strong> e <strong>servidor MCP</strong> embutido (<code>/api/mcp</code>) com 26 ferramentas para agentes.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Docker</strong> com Docker Compose, ou o binário com um <strong>PostgreSQL 12+</strong>.</li>
+<li>Uma conta de <strong>SMTP</strong> para envio (SES, Brevo, Postmark, Mailgun ou servidor próprio).</li>
+<li>Domínio de envio com SPF, DKIM e DMARC configurados, para os e-mails não caírem no spam.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="docker-compose">Docker Compose</h3>
+<pre><code class="language-shell"># baixa o compose para a pasta atual
+curl -LO https://github.com/knadh/listmonk/raw/master/docker-compose.yml
+
+# revise as credenciais do banco no arquivo e suba os serviços
+docker compose up -d
+</code></pre>
+<p>Acesse <code>http://localhost:9000</code> e crie o usuário Super Admin. Para definir o admin sem a tela (só na primeira vez):</p>
+<pre><code class="language-shell">LISTMONK_ADMIN_USER=myuser LISTMONK_ADMIN_PASSWORD=xxxxx docker compose up -d
+</code></pre>
+<h3 id="binario">Binário</h3>
+<ol>
+<li>Baixe a <a href="https://github.com/knadh/listmonk/releases">última release</a> e extraia o binário (<code>amd64</code> para Intel/AMD 64 bits).</li>
+<li>Gere e edite a configuração:</li>
+</ol>
+<pre><code class="language-shell">./listmonk --new-config   # cria o config.toml
+./listmonk --install      # cria as tabelas no Postgres (ou --upgrade para atualizar)
+./listmonk                # acesse http://localhost:9000
+</code></pre>
+<p>Também há um chart Helm mantido pela comunidade e provedores de hospedagem de terceiros (<a href="https://listmonk.app/docs/installation">docs</a>).</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>No painel: <strong>Settings → SMTP</strong> para ligar o provedor de envio; <strong>Lists</strong> para criar listas; <strong>Subscribers</strong> para importar CSV; <strong>Campaigns</strong> para escrever e agendar.</p>
+<p>Conectar o MCP ao Claude Code (crie antes um usuário do tipo API em <strong>Users → New</strong>, com um papel de permissões limitadas):</p>
+<pre><code class="language-shell">claude mcp add --transport http listmonk https://listmonk.yoursite.com/api/mcp \
+  --header &quot;Authorization: token api_user:token&quot;
+</code></pre>
+<p>O MCP cobre inscritos, listas, campanhas, templates, bounces e mensagens transacionais. Alteração de templates, mídia, importações, configurações e usuários <strong>não</strong> passam por ele.</p>
+<p>Exemplos de prompt:</p>
+<pre><code class="language-text">Create a list called &quot;Clientes 2026&quot; with double opt-in.
+</code></pre>
+<pre><code class="language-text">Draft a campaign to the &quot;Newsletter&quot; list announcing our new plan, but don't send it.
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Newsletter ou e-mail marketing para listas grandes sem pagar por contato.</li>
+<li>Disparar e-mails transacionais do seu sistema por uma API só.</li>
+<li>Segmentar clientes por atributos (plano, cidade, interesse) e mandar campanhas específicas.</li>
+<li>Deixar um agente de IA montar rascunhos de campanha e gerenciar inscritos via MCP.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Licença AGPL-3.0:</strong> se modificar e oferecer como serviço para terceiros, publique o código modificado.</li>
+<li><strong>LGPD e opt-in:</strong> prefira listas com opt-in duplo, guarde o consentimento e mantenha o link de descadastro em todo e-mail. Comprar lista ou importar contatos sem consentimento pode gerar sanção e bloqueio no provedor de SMTP.</li>
+<li><strong>Entregabilidade</strong> depende do SMTP e do domínio (SPF, DKIM, DMARC, aquecimento de IP), não do listmonk.</li>
+<li><strong>MCP:</strong> o agente pode fazer tudo o que as permissões do usuário de API permitem, inclusive ações destrutivas. Crie um papel restrito para ele.</li>
+<li>Relacionados no catálogo: o <a href="millionsend.html">MillionSend</a> é uma plataforma de envio compatível com a API do Resend que usa sua conta AWS SES, e pode servir de SMTP para o listmonk. A <a href="../02-skills-para-agentes/email-marketing-bible.html">Email Marketing Bible</a> ajuda a planejar e escrever as campanhas.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://listmonk.app/docs">Documentação</a></li>
+<li><a href="https://listmonk.app/docs/installation">Instalação</a> · <a href="https://listmonk.app/docs/configuration">Configuração</a></li>
+<li><a href="https://listmonk.app/docs/querying-and-segmentation/">Segmentação e consultas</a></li>
+<li><a href="https://listmonk.app/docs/apis/apis/">API</a> · <a href="https://listmonk.app/docs/apis/mcp/">MCP</a></li>
+<li><a href="https://github.com/knadh/listmonk/releases">Releases</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/documenso.html">Documenso</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/formbricks.html">Formbricks</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openpost.html">OpenPost</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/posthog.html">PostHog</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/toysrust.html">ToysRust</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

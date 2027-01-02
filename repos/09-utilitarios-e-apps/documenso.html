@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documenso · Repositórios favoritos</title>
+<meta name="description" content="Plataforma open source de assinatura eletrônica de documentos (alternativa ao DocuSign): envia PDFs para assinatura, cria templates, sela o documento final com certificado digital e tem API, webhooks e incorporação; na nuvem ou self-hosted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Documenso</h1>
+    <p class="lead">Plataforma open source de assinatura eletrônica de documentos (alternativa ao DocuSign): envia PDFs para assinatura, cria templates, sela o documento final com certificado digital e tem API, webhooks e incorporação; na nuvem ou self-hosted.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/documenso/documenso">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">documenso/documenso</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/documenso/documenso">documenso/documenso</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://documenso.com">documenso.com</a> · <a href="https://docs.documenso.com">docs.documenso.com</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (React Router, Hono, Prisma, tRPC)</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0 (recursos Enterprise exigem chave de licença)</dd></div>
+<div><dt>Estrelas</dt><dd>~16k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Documenso permite mandar um documento para uma ou mais pessoas assinarem online. Quem assina recebe um e-mail, abre o PDF no navegador, preenche os campos e assina. Ao final, o documento é <strong>selado com um certificado X.509</strong>, o que mostra que ele não foi alterado depois da assinatura.</p>
+<p>A proposta é ser uma infraestrutura de confiança auditável: como o código é aberto, você pode hospedar e conferir como a assinatura funciona. Há uma versão em nuvem em <a href="https://documenso.com">documenso.com</a> e um plano Enterprise para organizações grandes.</p>
+<p>Para desenvolvedores, há API REST, webhooks e incorporação (embed) da tela de assinatura no seu sistema.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Envio para assinatura</strong> com vários signatários e campos posicionados no PDF.</li>
+<li><strong>Templates</strong> reutilizáveis para contratos recorrentes.</li>
+<li><strong>Selo criptográfico</strong> de todo documento assinado, com certificado próprio, HSM do Google Cloud ou provedor de serviços de confiança (CSC); servidor de carimbo de tempo opcional.</li>
+<li><strong>Equipes e organizações</strong> no app web.</li>
+<li><strong>API REST, webhooks e embed</strong> para integrar a assinatura no seu produto.</li>
+<li>Conversão de documentos (Gotenberg, opcional), armazenamento no PostgreSQL ou em S3, login com Google, Microsoft ou OIDC.</li>
+<li>Conformidade declarada com ESIGN/UETA (EUA) e assinatura eletrônica simples (SES) do eIDAS (UE).</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Nuvem:</strong> só criar a conta em <a href="https://documenso.com">documenso.com</a>.</li>
+<li><strong>Self-hosted:</strong> Docker 20.10+ e Docker Compose v2, pelo menos 2 GB de RAM, domínio próprio e credenciais de <strong>SMTP</strong> (sem e-mail, ninguém recebe o convite para assinar).</li>
+<li><strong>Certificado de assinatura</strong> <code>.p12</code> (autoassinado ou comprado de uma autoridade certificadora).</li>
+<li><strong>Desenvolvimento:</strong> Node.js 24+ e PostgreSQL.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="teste-local-docker-compose">Teste local (Docker Compose)</h3>
+<pre><code class="language-bash">git clone https://github.com/documenso/documenso.git
+cd documenso
+cp .env.example .env
+docker compose -f docker/development/compose.yml up -d
+</code></pre>
+<p>Abra <code>http://localhost:3000</code>. Nesse modo os e-mails não são enviados: o link de verificação aparece nos logs (<code>docker compose -f docker/development/compose.yml logs -f</code>) e na caixa local do Inbucket em <code>http://localhost:9000</code>. <strong>Não use em produção</strong>: não tem HTTPS e usa um certificado gerado na hora.</p>
+<h3 id="producao-docker-compose">Produção (Docker Compose)</h3>
+<pre><code class="language-bash">mkdir documenso &amp;&amp; cd documenso
+curl -O https://raw.githubusercontent.com/documenso/documenso/release/docker/production/compose.yml
+touch .env
+</code></pre>
+<p>Preencha o <code>.env</code> com as variáveis obrigatórias da <a href="https://docs.documenso.com/docs/self-hosting/deployment/docker-compose">documentação</a>: usuário e senha do Postgres, <code>NEXTAUTH_SECRET</code>, <code>NEXT_PRIVATE_ENCRYPTION_KEY</code>, <code>NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY</code>, <code>NEXT_PUBLIC_WEBAPP_URL</code>, a URL do banco e o SMTP. Gere os segredos com <code>openssl rand -base64 32</code>. O compose monta o certificado em <code>/opt/documenso/cert.p12</code>.</p>
+<p>A própria documentação avisa que o <code>compose.yml</code> do repositório pode estar desatualizado: confira as variáveis na página de configuração.</p>
+<p>Também há deploy em um clique no Railway, Render, Koyeb e Elestio, além de guias para Kubernetes e instalação manual.</p>
+<h3 id="gerar-um-certificado-autoassinado">Gerar um certificado autoassinado</h3>
+<pre><code class="language-bash">openssl genrsa -out private.key 2048                                          # chave privada
+openssl req -new -x509 -key private.key -out certificate.crt -days 365        # certificado de 1 ano
+openssl pkcs12 -export -out certificate.p12 -inkey private.key -in certificate.crt   # junta em .p12
+</code></pre>
+<p>Defina uma <strong>senha</strong> no <code>.p12</code> (sem senha a assinatura falha com &quot;Failed to get private key bags&quot;) e coloque-a em <code>NEXT_PRIVATE_SIGNING_PASSPHRASE</code>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash"># ver logs do ambiente de teste
+docker compose -f docker/development/compose.yml logs -f
+
+# parar o ambiente de teste
+docker compose -f docker/development/compose.yml down
+
+# tornar um usuário administrador (ambiente de teste)
+docker compose -f docker/development/compose.yml exec database \
+  psql -U documenso -d documenso -c &quot;UPDATE \&quot;User\&quot; SET roles = '{ADMIN}' WHERE email = 'your@email.com';&quot;
+</code></pre>
+<p>No app: <strong>enviar documento → subir o PDF → adicionar signatários → posicionar campos de assinatura, nome e data → enviar</strong>. Para contratos recorrentes, salve como template.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Contratos de prestação de serviço, propostas comerciais, termos de adesão e NDAs com clientes e fornecedores.</li>
+<li>Evitar a cobrança por envelope dos serviços pagos de assinatura.</li>
+<li>Incorporar a assinatura no seu sistema (ex.: o cliente assina o contrato no fim do cadastro) via API e embed.</li>
+<li>Manter contratos e dados dos signatários no seu servidor.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Validade jurídica no Brasil:</strong> o Documenso faz <strong>assinatura eletrônica simples</strong> (a mesma ideia do SES europeu; as assinaturas avançada e qualificada do eIDAS ainda estão &quot;planejadas&quot;). No Brasil, a MP 2.200-2/2001 (art. 10, § 2º) admite outros meios de comprovar a autoria quando as partes aceitam o meio, e a Lei 14.063/2020 define os níveis simples, avançada e qualificada. Atos que exigem <strong>certificado ICP-Brasil</strong> (assinatura qualificada), como alguns atos com órgãos públicos e cartórios, <strong>não</strong> são atendidos pelo certificado autoassinado. Para casos sensíveis, confirme com um advogado.</li>
+<li><strong>Certificado autoassinado</strong> prova que o documento não foi alterado, mas leitores de PDF podem mostrar a assinatura como &quot;não confiável&quot;. Um certificado de autoridade certificadora evita isso.</li>
+<li><strong>Recursos Enterprise</strong> exigem chave de licença: assinatura via CSC (AES/QES), SSO, embed sem a marca Documenso e conformidade 21 CFR Part 11.</li>
+<li><strong>AGPL-3.0:</strong> se modificar e oferecer como serviço para terceiros, publique o código modificado.</li>
+<li><strong>Guarde os segredos e o certificado</strong> (<code>NEXT_PRIVATE_ENCRYPTION_KEY</code>, a chave secundária e o <code>.p12</code>) junto com o backup do banco.</li>
+<li>O projeto <strong>não aceita mais pull requests externos</strong>, salvo de um grupo de colaboradores convidados; contribuições são por issues.</li>
+<li><strong>LGPD:</strong> documentos e dados dos signatários (nome, e-mail, IP) ficam no seu banco. Defina por quanto tempo guarda e quem acessa.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://docs.documenso.com">Documentação</a></li>
+<li><a href="https://docs.documenso.com/docs/self-hosting/getting-started/quick-start">Início rápido</a> · <a href="https://docs.documenso.com/docs/self-hosting/deployment/docker-compose">Docker Compose</a></li>
+<li><a href="https://docs.documenso.com/docs/self-hosting/configuration/signing-certificate">Certificado de assinatura</a></li>
+<li><a href="https://docs.documenso.com/docs/compliance/signature-levels">Níveis de assinatura e conformidade</a></li>
+<li><a href="https://docs.documenso.com/docs/self-hosting/maintenance/troubleshooting">Solução de problemas</a></li>
+<li><a href="https://documen.so/discord">Discord</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/formbricks.html">Formbricks</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/listmonk.html">listmonk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openpost.html">OpenPost</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/posthog.html">PostHog</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/toysrust.html">ToysRust</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

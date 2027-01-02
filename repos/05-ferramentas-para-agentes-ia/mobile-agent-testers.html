@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Agent Testers · Repositórios favoritos</title>
+<meta name="description" content="Testadores de IA que usam seu app iOS/Android como usuários reais: até 20 agentes do Claude Code, cada um num emulador ou Simulator com uma persona diferente, em paralelo no GitHub Actions, gerando relatórios de bugs com screenshots.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#05-ferramentas-para-agentes-ia"><span aria-hidden="true">🛠️</span> Ferramentas para agentes de IA</a>
+    </nav>
+    <h1>Mobile Agent Testers</h1>
+    <p class="lead">Testadores de IA que usam seu app iOS/Android como usuários reais: até 20 agentes do Claude Code, cada um num emulador ou Simulator com uma persona diferente, em paralelo no GitHub Actions, gerando relatórios de bugs com screenshots.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/pierridotite/mobile-agent-testers">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">pierridotite/mobile-agent-testers</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/pierridotite/mobile-agent-testers">pierridotite/mobile-agent-testers</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://pierridotite.github.io/mobile-agent-testers/">Dashboard de demonstração</a> · <a href="https://pierridotite.github.io/explore-compile-replay/">Explore-Compile-Replay</a> · <a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/i18n/pt-BR/README.md">README em português</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~5,7k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>Um template de repositório que faz testes exploratórios de apps mobile com agentes de IA. Cada testador é um agente do Claude Code com seu próprio emulador Android (runners Linux) ou iOS Simulator (runners macOS) no GitHub Actions. O agente assume uma <strong>persona</strong> (iPhone SE em sueco com a maior fonte, Pixel 7 com texto a 200%, iPad em alemão, árabe da direita para a esquerda etc.), usa o app como um usuário novo ou segue a funcionalidade indicada, e escreve um relatório de bugs com screenshots numerados.</p>
+<p>O foco é achar o que ninguém pensou em testar: fluxos quebrados, falhas silenciosas, traduções faltando, layout com fonte grande, modo escuro e acessibilidade. Funciona com Flutter, React Native, Expo, Kotlin e Swift nativos, Kotlin Multiplatform, Capacitor e .NET MAUI (NativeScript e MAUI em beta), ou qualquer app que você mesmo compile.</p>
+<p>O próprio README diz o que ele <strong>não</strong> é: não substitui testes E2E de pagamento, login ou integridade de dados (as execuções não são determinísticas e um achado pode estar errado), não garante cobertura, não testa desempenho nem segurança do app e exige manutenção dos briefs e traces.</p>
+<p>Nos testes publicados, 20 aparelhos em 14 idiomas acharam 46 bugs distintos no <a href="https://github.com/localsend/localsend">LocalSend</a> em 69 minutos, por US$ 4,62 de uso de modelo.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>20 personas prontas</strong> em <code>personas.json</code>: 14 idiomas, RTL, tablets, tamanhos de fonte até o máximo de acessibilidade, alto contraste, movimento reduzido, filtro de daltonismo e rede instável. Dá para criar as suas.</li>
+<li><strong>Seis usos:</strong> explorar como usuário novo (padrão), percorrer uma funcionalidade de ponta a ponta, reproduzir um bug report, gerar relatório de melhorias, comparar duas versões e testar um site no navegador do celular.</li>
+<li><strong>Checagem de acessibilidade</strong> em cada tela: controles sem nome e alvos de toque menores que 48 dp (Android) ou 44 pt (iOS).</li>
+<li><strong>Relatórios criptografados</strong> com sua chave pública no runner; o log público mostra só contagens e status. Hosts de analytics são bloqueados dentro dos aparelhos.</li>
+<li><strong>Dashboard local</strong> com o mapa de todas as telas, o caminho de cada testador em uma cor e mapa de calor dos toques.</li>
+<li><strong>Bug vira teste</strong> (Android, experimental): o caminho do agente é gravado no formato Explore-Compile-Replay (ECR) e compilado em um fluxo <a href="https://maestro.dev">Maestro</a> que roda sem modelo.</li>
+<li><strong>Qualquer modelo compatível com a API da Anthropic</strong> (Haiku, OpenRouter, DeepSeek, Kimi, GLM, MiniMax, Qwen), além de Codex CLI, Gemini CLI e OpenCode.</li>
+<li><strong>Plugin do Claude Code</strong> com a skill <code>setup</code>, que aponta o repositório de testes para o seu app.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><a href="https://cli.github.com/">GitHub CLI</a> (<code>gh</code>) autenticado.</li>
+<li>Assinatura do Claude ou chave de API (ou chave de outro provedor compatível).</li>
+<li><strong>Não precisa de Mac:</strong> Android roda em runners Linux e iOS em runners macOS do GitHub.</li>
+<li>Repositório <strong>público</strong> para runners gratuitos. Em repositório privado os minutos de macOS contam 10 vezes.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="pelo-template-inicio-rapido">Pelo template (início rápido)</h3>
+<pre><code class="language-bash">gh repo create my-testers --public --template pierridotite/mobile-agent-testers --clone
+cd my-testers &amp;&amp; ./setup.sh           # par de chaves + secrets + token do Claude
+gh workflow run agent-testers.yml     # demo: 2 testadores Android + 2 iOS, ~20 min
+bash scripts/collect.sh &lt;run id&gt;      # descriptografa os relatórios e gera runs/&lt;id&gt;/SUMMARY.md
+</code></pre>
+<p><strong>Windows:</strong> troque <code>./setup.sh</code> por <code>.\setup.ps1</code>.</p>
+<p>O <code>setup.sh</code> cria o par de chaves dos resultados, configura o repositório, envia a chave pública e pede o login do Claude direto no terminal.</p>
+<h3 id="pelo-plugin-do-claude-code">Pelo plugin do Claude Code</h3>
+<pre><code>/plugin marketplace add pierridotite/mobile-agent-testers
+/plugin install mobile-agent-testers@mobile-agent-testers
+</code></pre>
+<p>Depois peça ao Claude: <code>set up mobile agent testers for my app</code>. O plugin não baixa nem roda código do template: você mesmo cria o repositório de testes pelo início rápido acima, e a skill <code>setup</code> aponta o repositório para o seu app, escreve personas para o seu público e roda o primeiro lote. Ela nunca lê suas credenciais.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash"># Testar o seu app: repositório, id do pacote/bundle e personas por plataforma
+gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app \
+  -f android_personas=anna,malik -f ios_personas=clara,jonas
+
+# Gastar menos com um modelo mais barato
+gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app -f model=haiku
+
+# Android: repetir o caminho do agente logo depois, sem modelo (experimental)
+gh workflow run agent-testers.yml -f source_repo=you/app -f app_id=com.you.app -f replay_path=true
+
+# Baixar e descriptografar os relatórios de uma execução
+bash scripts/collect.sh &lt;run id&gt;
+
+# Abrir o dashboard (mapa de telas) na sua máquina
+python3 scripts/dashboard.py runs/&lt;id&gt;
+
+# Pré-visualizar uma issue do GitHub por achado do SUMMARY.md
+python3 scripts/draft_issues.py runs/&lt;id&gt;
+# ...e abrir as que você confirmar
+python3 scripts/draft_issues.py runs/&lt;id&gt; --create --repo OWNER/REPO
+</code></pre>
+<p>Entradas mais úteis do workflow (lista completa em <a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/configuration.md">docs/configuration.md</a>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source_repo</code>, <code>ref</code></td>
+<td>Repositório e branch do app. Repo privado: secret <code>SOURCE_REPO_TOKEN</code> somente leitura</td>
+</tr>
+<tr>
+<td><code>android_personas</code>, <code>ios_personas</code></td>
+<td>Ids de <code>personas.json</code>, <code>all</code> ou <code>none</code> para pular a plataforma</td>
+</tr>
+<tr>
+<td><code>brief</code></td>
+<td>Instruções do agente: <code>AGENT_BRIEF.md</code> (explorar), <code>briefs/improve.md</code>, <code>briefs/map.md</code> ou um seu</td>
+</tr>
+<tr>
+<td><code>bug_report</code></td>
+<td>Bug a reproduzir: issue (<code>owner/repo#123</code>) ou passos em texto</td>
+</tr>
+<tr>
+<td><code>web_personas</code>, <code>web_url</code></td>
+<td>Testar um site no navegador do celular (<code>tom</code>, <code>amelie</code>, <code>lena</code>, <code>arjun</code>)</td>
+</tr>
+<tr>
+<td><code>model</code>, <code>llm_base_url</code></td>
+<td><code>sonnet</code> (padrão), <code>haiku</code>, API compatível, <code>codex:&lt;model&gt;</code>, <code>gemini:&lt;model&gt;</code> ou <code>opencode:&lt;provider&gt;/&lt;model&gt;</code></td>
+</tr>
+<tr>
+<td><code>android_build</code> + <code>apk_path</code>, <code>ios_build</code> + <code>ios_app_path</code></td>
+<td>Seu próprio comando de build ou um app pré-compilado</td>
+</tr>
+<tr>
+<td><code>build_args</code></td>
+<td>Argumentos extras de build; chaves vão no secret <code>BUILD_ARGS</code></td>
+</tr>
+<tr>
+<td><code>block_hosts</code></td>
+<td>Hosts de analytics bloqueados durante os testes</td>
+</tr>
+<tr>
+<td><code>record_video</code></td>
+<td>Grava a tela de cada aparelho (criptografado)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Adoção sugerida pelo autor: <strong>1)</strong> rodar à parte, sem bloquear o pipeline, e avaliar se os relatórios valem o custo; <strong>2)</strong> manter as personas que acharam problemas reais e escrever briefs para as funcionalidades-chave; <strong>3)</strong> transformar bugs confirmados em fluxos Maestro (Android).</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Antes de um release, para achar bugs de tradução, layout com fonte grande, RTL, tablet e acessibilidade que os testes roteirizados não cobrem.</li>
+<li>Reproduzir um bug report em vários aparelhos e idiomas ao mesmo tempo.</li>
+<li>Comparar duas versões do app com as mesmas personas.</li>
+<li>Gerar um relatório de usabilidade (onde cada persona hesitou e o que esperava).</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Custo de modelo</strong> (medido em 30 agentes Sonnet): mediana de US$ 0,27 por aparelho, máximo de US$ 0,56; limites de US$ 3 e 400 turnos por agente. Numa assinatura Claude Pro/Max, 20 agentes ao mesmo tempo gastaram a janela de 5 horas em ~15 minutos: rode lotes de 6 a 10.</li>
+<li><strong>Termos do GitHub:</strong> runners hospedados são para o projeto do próprio repositório. Puxar um app fechado para um repo público só para usar Macs grátis é zona cinzenta; para app fechado, use repositório privado ou seu próprio Mac.</li>
+<li><strong>Logs públicos:</strong> em repo público os logs são públicos. Relatórios, screenshots e vídeos são criptografados, mas use <strong>contas de teste</strong>, nunca contas reais. O <code>BUILD_ARGS</code> pode ser lido pelo código de build do app: use chave temporária ou de staging.</li>
+<li><strong>Resultados não determinísticos:</strong> duas execuções não seguem o mesmo caminho e o agente às vezes interpreta mal a tela. Confira os screenshots antes de abrir issues e mantenha os testes E2E (Maestro, Appium) para regressões.</li>
+<li><strong>Replay é experimental e só Android:</strong> no LocalSend 4 de 10 caminhos repetiram de primeira; no AnkiDroid, 0 de 10.</li>
+<li><strong>Versão hospedada para equipes</strong> está em estudo pelo autor; o workflow do repositório continua gratuito e completo.</li>
+<li>Para testar <strong>sites</strong> em navegadores desktop e mobile, o mesmo autor tem o <a href="https://github.com/pierridotite/web-agent-testers">web-agent-testers</a>, que transforma cada caminho em teste Playwright. Para automação de navegador avulsa pelo agente, veja <a href="playwright-cli.html">Playwright CLI</a> e <a href="playwright-mcp.html">Playwright MCP</a>.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers#readme">README</a> · <a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/i18n/pt-BR/README.md">README em português</a></li>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/configuration.md">Configuração (todas as entradas)</a></li>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/faq.md">FAQ</a> · <a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/scope.md">Escopo</a></li>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/examples.md">Exemplos de execuções reais</a></li>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/docs/compare.md">Comparação com Maestro, Appium e outros</a></li>
+<li><a href="https://github.com/pierridotite/mobile-agent-testers/blob/main/personas.json">Personas</a></li>
+<li><a href="https://pierridotite.github.io/mobile-agent-testers/">Dashboard de demonstração</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.24565285">Artigo do ECR (Zenodo)</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#05-ferramentas-para-agentes-ia">Ferramentas para agentes de IA</a></h2>
+    <ul>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/agent-browser.html">Agent Browser</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/api-anything.html">API Anything</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/beads.html">Beads (bd)</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/cc-switch.html">CC Switch</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/chrome-devtools-mcp.html">Chrome DevTools MCP</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/claude-code-router.html">Claude Code Router (CCR)</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/claude-hud.html">Claude HUD</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/claude-mem.html">Claude-Mem</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/context7.html">Context7</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/dspy.html">DSPy</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/firecrawl.html">Firecrawl</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/free-claude-code.html">Free Claude Code (FCC)</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/github-mcp-server.html">GitHub MCP Server</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/graphify.html">Graphify</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/headroom.html">Headroom</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/kiln.html">Kiln</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/markitdown.html">MarkItDown</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/omniroute.html">OmniRoute</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/pdf-oxide.html">PDFOxide (pdf_oxide)</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/playwright-cli.html">Playwright CLI</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/playwright-mcp.html">Playwright MCP</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/repomix.html">Repomix</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/rtk.html">RTK</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/search-console-mcp.html">Search Console MCP</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/serena.html">Serena</a></li>
+<li><a href="../../repos/05-ferramentas-para-agentes-ia/t3code.html">T3 Code</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

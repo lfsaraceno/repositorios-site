@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Skills · Repositórios favoritos</title>
+<meta name="description" content="Cinco skills que consertam a escrita do Claude para conteúdo de redes sociais: dumbify (linguagem simples), storytelling (roteiro que segura até o fim), viral-hooks (gancho de abertura), anti-ai-writing (tira os vícios de texto de IA) e voice-dna (guia para o Claude escrever com a sua voz).">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#02-skills-para-agentes"><span aria-hidden="true">🧩</span> Skills para agentes</a>
+    </nav>
+    <h1>Content Skills</h1>
+    <p class="lead">Cinco skills que consertam a escrita do Claude para conteúdo de redes sociais: <strong>dumbify</strong> (linguagem simples), <strong>storytelling</strong> (roteiro que segura até o fim), <strong>viral-hooks</strong> (gancho de abertura), <strong>anti-ai-writing</strong> (tira os vícios de texto de IA) e <strong>voice-dna</strong> (guia para o Claude escrever com a sua voz).</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/artemnovitckii/content-skills">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">artemnovitckii/content-skills</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/artemnovitckii/content-skills">artemnovitckii/content-skills</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://github.com/artemnovitckii/content-skills#readme">README</a> · <a href="https://github.com/artemnovitckii/content-skills/blob/master/voice-dna/README.md">Guia do voice-dna</a></dd></div>
+<div><dt>Linguagem</dt><dd>Markdown (skills)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~0,3k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O autor parte de um diagnóstico: o Claude escreve bem, mas de forma genérica. Ele enrola, explica demais, usa &quot;não é só X, é Y&quot; e não soa como você. Cada skill corrige um desses defeitos, numa sequência: <strong>simples → prende → gancho → sem cara de IA → com a sua voz.</strong></p>
+<p>Cada skill é uma pasta com um <code>SKILL.md</code>. O Claude lê a descrição e aplica a skill sozinho quando o assunto aparece. Todas têm modo de escrita (rascunho novo) e modo de auditoria (dar nota a um texto pronto).</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>dumbify</strong></td>
+<td>Reescreve no nível de leitura de um aluno do 8º ano (6º nos ganchos) sem empobrecer a ideia: corta jargão, uma ideia por frase, palavra comum no lugar da difícil. Rende mais em conteúdo explicativo e técnico.</td>
+</tr>
+<tr>
+<td><strong>storytelling</strong></td>
+<td>Estrutura roteiros de vídeo e posts como história, com tensão, virada e desfecho. O gancho segura os primeiros segundos; esta skill segura o resto. Proíbe inventar biografia ou números.</td>
+</tr>
+<tr>
+<td><strong>viral-hooks</strong></td>
+<td>Audita a abertura contra os quatro defeitos que matam um gancho (o primeiro é o assunto chegar tarde) e reescreve. Serve para reels, slide 1 de carrossel, assunto de newsletter e primeira linha de post.</td>
+</tr>
+<tr>
+<td><strong>anti-ai-writing</strong></td>
+<td>Filtro final: tira as marcas de texto de IA (paralelismo negativo, palavras repetidas, excesso de travessão) e troca por exemplo concreto, ritmo e opinião. Passada completa em texto escrito; versão leve em roteiro falado.</td>
+</tr>
+<tr>
+<td><strong>voice-dna</strong></td>
+<td>Não é uma skill pronta: é um guia com um prompt. Você manda de 10 a 20 textos ou transcrições seus e o Claude monta um <code>voice-dna.md</code> com o seu jeito de escrever, que as outras skills usam.</td>
+</tr>
+</tbody>
+</table></div>
+<p>As skills foram feitas para não brigar entre si. O storytelling passa a primeira frase para o viral-hooks. O anti-ai-writing só aceita o contraste &quot;A versus B&quot; do viral-hooks quando a conclusão é concreta.</p>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Qualquer plano do Claude para colar a skill no chat.</li>
+<li>Plano Pro ou Max, com execução de código ativada, para enviar a skill ao app.</li>
+<li>Claude Code para instalar na pasta de skills.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>Claude Code:</strong> copie as pastas <code>dumbify/</code>, <code>storytelling/</code>, <code>viral-hooks/</code> e <code>anti-ai-writing/</code> para <code>~/.claude/skills/</code> e abra uma sessão nova. Por exemplo:</p>
+<pre><code class="language-bash">git clone https://github.com/artemnovitckii/content-skills.git
+cp -r content-skills/dumbify content-skills/storytelling content-skills/viral-hooks content-skills/anti-ai-writing ~/.claude/skills/
+</code></pre>
+<p>Ou peça ao próprio Claude Code (prompt do README):</p>
+<pre><code class="language-text">Install the writing skills from this repo into my Claude Code skills directory
+(~/.claude/skills/): https://github.com/artemnovitckii/content-skills
+Then tell me how to restart so they're picked up.
+</code></pre>
+<p><strong>App do Claude (Pro/Max):</strong> em <strong>Settings → Capabilities</strong>, ative <strong>Code execution and file creation</strong>. Depois, em <strong>Settings → Customize → Skills → Upload</strong>, envie cada pasta zipada, uma por vez.</p>
+<p><strong>Sem instalar:</strong> copie o <code>SKILL.md</code> e cole no chat junto com o seu rascunho.</p>
+<p><strong>voice-dna:</strong> siga o <a href="https://github.com/artemnovitckii/content-skills/blob/master/voice-dna/README.md">guia</a>. Cole uns 20 textos seus com o prompt do guia e salve o resultado em <code>~/.claude/skills/voice-dna/SKILL.md</code>, usando o modelo que o guia traz.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Não precisa chamar pelo nome: peça para escrever ou revisar e a skill certa entra. Fluxo completo sugerido pelo autor:</p>
+<ol>
+<li>Rascunho.</li>
+<li><strong>storytelling</strong> e <strong>viral-hooks</strong> para a estrutura e a abertura.</li>
+<li><strong>dumbify</strong> para simplificar.</li>
+<li><strong>anti-ai-writing</strong> como filtro final.</li>
+<li>Tudo na voz do <strong>voice-dna</strong>.</li>
+</ol>
+<p>Para colar no chat (do README):</p>
+<pre><code class="language-text">Use the writing rules below to rewrite my draft. Then list what you changed and why.
+
+[PASTE THE SKILL HERE]
+
+My draft:
+[PASTE YOUR CAPTION / SCRIPT / POST HERE]
+</code></pre>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Legendas, carrosséis, roteiros de reels e posts de LinkedIn que saem genéricos.</li>
+<li>Explicar assunto técnico para quem não é da área.</li>
+<li>Revisar um texto escrito por IA antes de publicar.</li>
+<li>Fazer o Claude escrever com a voz de uma pessoa ou marca.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li>As regras e exemplos são em inglês. Funcionam em português, mas algumas marcas de IA citadas são próprias do inglês.</li>
+<li>O nível de leitura do dumbify segue a escala escolar americana.</li>
+<li>Projeto pequeno: sem atualização desde jun/2026.</li>
+<li>Relacionados no catálogo:
+<ul>
+<li><a href="humanizer.html">Humanizer</a>, que também tira a cara de IA dos textos;</li>
+<li><a href="marketingskills.html">Marketing Skills</a>, com as skills <code>copywriting</code> e <code>social</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://www.skool.com/artemis-1201/about">Skool do autor</a></li>
+<li><a href="https://github.com/artemnovitckii/content-skills/blob/master/LICENSE">Licença</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#02-skills-para-agentes">Skills para agentes</a></h2>
+    <ul>
+<li><a href="../../repos/02-skills-para-agentes/agentic-awesome-skills.html">Agentic Awesome Skills (AAS Core)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/anthropic-skills.html">Anthropic Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/antigravity-skills.html">Antigravity Skill Vault</a></li>
+<li><a href="../../repos/02-skills-para-agentes/app-store-compliance.html">App Store Compliance</a></li>
+<li><a href="../../repos/02-skills-para-agentes/archify.html">Archify</a></li>
+<li><a href="../../repos/02-skills-para-agentes/awesome-genmedia-skills.html">Awesome Genmedia Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/blender-skills.html">Blender Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/brand-building-skills.html">Brand Building Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/caveman.html">Caveman</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-plugins-official.html">Claude Code Plugins Directory (oficial)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-seo.html">Claude SEO</a></li>
+<li><a href="../../repos/02-skills-para-agentes/cloudflare-skills.html">Cloudflare Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/diagram-design.html">Diagram Design</a></li>
+<li><a href="../../repos/02-skills-para-agentes/earshot.html">earshot</a></li>
+<li><a href="../../repos/02-skills-para-agentes/email-marketing-bible.html">Email Marketing Bible</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ffmpeg-skill.html">FFmpeg Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/first-customer-finder.html">First Customer Finder</a></li>
+<li><a href="../../repos/02-skills-para-agentes/floorplan.html">Floorplan</a></li>
+<li><a href="../../repos/02-skills-para-agentes/founder-skill.html">Founder Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/frontend-slides.html">Frontend Slides</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-optimizer.html">GEO Optimizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/geo-seo-claude.html">GEO-SEO Claude</a></li>
+<li><a href="../../repos/02-skills-para-agentes/higgsfield-skills.html">Higgsfield Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/humanizer.html">Humanizer</a></li>
+<li><a href="../../repos/02-skills-para-agentes/i-have-adhd.html">i-have-adhd</a></li>
+<li><a href="../../repos/02-skills-para-agentes/instagram-agent-skill.html">Instagram Agent Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/juridico-open.html">Jurídico Open</a></li>
+<li><a href="../../repos/02-skills-para-agentes/karpathy-skills.html">Karpathy Skills (Karpathy-Inspired Claude Code Guidelines)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/knowledge-work-plugins.html">Knowledge Work Plugins</a></li>
+<li><a href="../../repos/02-skills-para-agentes/lgpd-skills.html">LGPD Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/marketingskills.html">Marketing Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mengto-skills.html">MengTo Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/opendata-skills.html">OpenData Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/claude-ads.html">Paid Ads (Claude Ads)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/planning-with-files.html">Planning with Files</a></li>
+<li><a href="../../repos/02-skills-para-agentes/ponytail.html">Ponytail</a></li>
+<li><a href="../../repos/02-skills-para-agentes/prompt-master.html">Prompt Master</a></li>
+<li><a href="../../repos/02-skills-para-agentes/proxmox-skill.html">Proxmox Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/replica-skill.html">Replica Skill</a></li>
+<li><a href="../../repos/02-skills-para-agentes/res.html">RES (Reverse Engineering SaaS)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-craft.html">Scroll Craft</a></li>
+<li><a href="../../repos/02-skills-para-agentes/scroll-world.html">Scroll World</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-skills-cli.html">Skills CLI (npx skills) + find-skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/patricio0312rev-skills.html">Skills Collection (patricio0312rev)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/mattpocock-skills.html">Skills For Real Engineers (mattpocock/skills)</a></li>
+<li><a href="../../repos/02-skills-para-agentes/social-media-research-skills.html">Social Media Research Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/story-loop-skill.html">Story Loop</a></li>
+<li><a href="../../repos/02-skills-para-agentes/teardown.html">Teardown</a></li>
+<li><a href="../../repos/02-skills-para-agentes/text-to-cad.html">Text-to-CAD</a></li>
+<li><a href="../../repos/02-skills-para-agentes/vercel-agent-skills.html">Vercel Agent Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wondelai-skills.html">Wondel.ai Skills</a></li>
+<li><a href="../../repos/02-skills-para-agentes/wshobson-agents.html">wshobson Agents</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

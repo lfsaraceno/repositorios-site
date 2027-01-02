@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decepticon · Repositórios favoritos</title>
+<meta name="description" content="Agente autônomo de Red Team: executa cadeias de ataque reais (reconhecimento, exploração, escalada de privilégio, movimento lateral e C2) dentro de um sandbox Kali isolado, com 16 agentes especialistas. Resolveu 102 dos 104 desafios do benchmark de validação da XBOW. Tem CLI própria e servidor MCP para usar no Claude Code e no Codex.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#06-seguranca"><span aria-hidden="true">🛡️</span> Segurança</a>
+    </nav>
+    <h1>Decepticon</h1>
+    <p class="lead">Agente autônomo de Red Team: executa cadeias de ataque reais (reconhecimento, exploração, escalada de privilégio, movimento lateral e C2) dentro de um sandbox Kali isolado, com 16 agentes especialistas. Resolveu 102 dos 104 desafios do benchmark de validação da XBOW. Tem CLI própria e servidor MCP para usar no Claude Code e no Codex.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/BitterSecurity/Decepticon">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">BitterSecurity/Decepticon</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://decepticon.red">decepticon.red</a> · <a href="https://docs.decepticon.red">Documentação</a> · <a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/getting-started.md">Primeiros passos</a></dd></div>
+<div><dt>Linguagem</dt><dd>Python (versão instalável; port para Rust em andamento)</dd></div>
+<div><dt>Licença</dt><dd>Apache 2.0</dd></div>
+<div><dt>Estrelas</dt><dd>~28k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#benchmark">Benchmark</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Decepticon faz um teste de invasão autônomo. Você aprova o alvo e as regras do engajamento (RoE), e os agentes seguem um plano de operação (OPPLAN) como um invasor real faria. Ele não para num scan com relatório: muda de caminho, encadeia técnicas e entra em outras máquinas a partir da primeira.</p>
+<p>Cada comando roda dentro de um sandbox Kali Linux numa rede separada (<code>sandbox-net</code>), isolada da rede de gerenciamento. Ferramentas interativas como <code>msfconsole</code>, <code>sliver-client</code> e <code>evil-winrm</code> rodam em sessões tmux persistentes. Assim o agente consegue responder aos prompts dessas ferramentas.</p>
+<p>Versão instalável atual: <strong>v2.2.2</strong> (out/2026). O app de desktop ainda não foi lançado (há lista de espera) e não existe app de celular.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>16 agentes especialistas</strong>, organizados por fase do ataque:
+<ul>
+<li>orquestração, reconhecimento, exploração e pós-exploração;</li>
+<li>pesquisa de vulnerabilidades;</li>
+<li>especialistas em Active Directory, nuvem, smart contracts, engenharia reversa e análise.</li>
+</ul>
+</li>
+<li><strong>Modo Plan</strong> opcional: discute o engajamento e gera sete documentos de planejamento.</li>
+<li><strong>Modo Blue</strong> (<code>/mode blue</code>): investigação defensiva com monitoramento local.</li>
+<li><strong>Serviços sob demanda:</strong> BloodHound CE, Sliver C2 e REA/Ghidra sobem só quando o orquestrador pede.</li>
+<li><strong>Grafo de conhecimento</strong> em Neo4j com as descobertas e a cadeia de ataque.</li>
+<li><strong>Vários provedores de modelo</strong>, com fallback automático:
+<ul>
+<li>Anthropic, OpenAI, Gemini, DeepSeek, Mistral, OpenRouter e Ollama (local), entre outros;</li>
+<li>login por assinatura (Claude Pro/Max, ChatGPT Plus/Pro e outras).</li>
+</ul>
+</li>
+<li><strong>Perfis de custo:</strong> <code>eco</code> (padrão), <code>max</code> (todos os agentes no modelo mais forte) e <code>test</code>.</li>
+<li><strong>SDK em Python</strong> (<code>pip install decepticon</code>) para montar produtos ou pesquisas em cima dos agentes.</li>
+</ul>
+<h2 id="benchmark">Benchmark</h2>
+<p>No <a href="https://github.com/BitterSecurity/xbow-validation-benchmarks">benchmark de validação da XBOW</a> (104 desafios web), segundo o próprio projeto:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fácil</td>
+<td>45 / 45 (100%)</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>50 / 51 (98%)</td>
+</tr>
+<tr>
+<td>Difícil</td>
+<td>7 / 8 (87,5%)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>102 / 104 (98,1%)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para comparar, a XBOW publicou 85% para o agente comercial dela e 85% para um pentester sênior trabalhando 40 horas. A <a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/benchmark-comparison.md">comparação com outros agentes</a> (Strix, PentestGPT, MAPTA e outros) está no repositório, com os traces de cada desafio.</p>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li>Docker com Compose v2, rodando.</li>
+<li>macOS, Linux, WSL2 ou Windows (PowerShell).</li>
+<li>Chave de API ou assinatura de um provedor de modelo, ou Ollama local.</li>
+<li><strong>Autorização por escrito</strong> do dono de cada sistema testado.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<p><strong>macOS, Linux e WSL2:</strong></p>
+<pre><code class="language-bash">curl -fsSL https://decepticon.red/install | bash
+decepticon onboard
+decepticon
+</code></pre>
+<p><strong>Windows (PowerShell):</strong></p>
+<pre><code class="language-powershell">irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon
+</code></pre>
+<p>O <code>onboard</code> configura o modelo e a chave de API. Para instalar manualmente, siga o <a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/setup-guide.md">guia de instalação</a>.</p>
+<p><strong>No Claude Code ou no Codex</strong>, com o Decepticon rodando:</p>
+<pre><code class="language-bash">claude mcp add --scope user decepticon -- decepticon mcp serve
+codex mcp add decepticon -- decepticon mcp serve
+decepticon skill install
+</code></pre>
+<p>O último comando instala o guia do operador como skill nos dois agentes.</p>
+<p><strong>Como biblioteca:</strong></p>
+<pre><code class="language-bash">pip install decepticon
+pip install &quot;decepticon[neo4j]&quot;   # com as ferramentas do grafo de ataque
+</code></pre>
+<p>O SDK precisa dos serviços de modelo e de sandbox rodando (a stack Docker ou equivalentes).</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>Dentro da CLI, digite <code>/</code> para ver os comandos:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code>, <code>/shortcuts</code></td>
+<td>Comandos e atalhos de teclado</td>
+</tr>
+<tr>
+<td><code>/model</code>, <code>/status</code></td>
+<td>Escolher o modelo ou ver as conexões da sessão</td>
+</tr>
+<tr>
+<td><code>/plan</code></td>
+<td>Entrar no modo de planejamento</td>
+</tr>
+<tr>
+<td><code>/mode red</code>, <code>/mode blue</code></td>
+<td>Ataque ou investigação defensiva</td>
+</tr>
+<tr>
+<td><code>/new</code></td>
+<td>Nova conversa no mesmo engajamento</td>
+</tr>
+<tr>
+<td><code>/sessions</code>, <code>/resume</code></td>
+<td>Ver conversas salvas ou continuar um trabalho pausado</td>
+</tr>
+<tr>
+<td><code>/quit</code></td>
+<td>Sair do chat (os serviços continuam rodando)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esc pausa o trabalho em andamento; <code>/resume</code> continua. Diagnóstico seguro para compartilhar: <code>decepticon doctor --share</code>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Pentest autorizado em sistemas da sua empresa ou de clientes com contrato.</li>
+<li>Laboratórios e CTFs para estudar cadeias de ataque.</li>
+<li>Validar se uma correção fechou mesmo a falha (atacar, corrigir, atacar de novo).</li>
+<li>Pesquisa sobre agentes ofensivos de IA.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Use só com autorização por escrito.</strong> Atacar sistema sem permissão é crime (no Brasil, Lei 12.737/2012). O agente executa ataques de verdade, inclusive C2 e movimento lateral: delimite bem o escopo e a RoE.</li>
+<li><strong>Benchmark:</strong> o resultado foi publicado pelo próprio projeto. Os desafios da XBOW são públicos, e o número não garante o mesmo desempenho no seu ambiente.</li>
+<li><strong>Instalador:</strong> <code>curl | bash</code> e <code>irm | iex</code> rodam um script da internet direto. Leia o script antes ou use a instalação manual.</li>
+<li>O sandbox usa o socket do Docker. Rode numa máquina ou VM dedicada, não no seu computador de trabalho.</li>
+<li>Não compartilhe logs, credenciais, alvos nem descobertas em público.</li>
+<li>O projeto está migrando para Rust e para um novo runtime (Quantum Agent). O código em <code>main</code> pode diferir da versão instalada.</li>
+<li>Relacionados no catálogo: <a href="pentagi.html">PentAGI</a> (pentest autônomo multiagente), <a href="raptor.html">RAPTOR</a>, <a href="rea.html">REA</a> e <a href="ghidra.html">Ghidra</a> (engenharia reversa usada pelo Decepticon).</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://docs.decepticon.red">Documentação</a></li>
+<li><a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/cli-reference.md">Referência da CLI</a></li>
+<li><a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/integrations/external-agents.md">Uso no Claude Code e Codex</a></li>
+<li><a href="https://github.com/BitterSecurity/Decepticon/blob/main/docs/architecture.md">Arquitetura</a></li>
+<li><a href="https://github.com/BitterSecurity/Decepticon/blob/main/benchmark/results/README.md">Resultados do benchmark</a></li>
+<li><a href="https://discord.gg/TZUYsZgrRG">Discord</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#06-seguranca">Segurança</a></h2>
+    <ul>
+<li><a href="../../repos/06-seguranca/anthropic-cybersecurity-skills.html">Anthropic Cybersecurity Skills</a></li>
+<li><a href="../../repos/06-seguranca/claude-bughunter.html">Claude BugHunter</a></li>
+<li><a href="../../repos/06-seguranca/craft-anything.html">Craft Anything</a></li>
+<li><a href="../../repos/06-seguranca/ghidra.html">Ghidra</a></li>
+<li><a href="../../repos/06-seguranca/pentagi.html">PentAGI</a></li>
+<li><a href="../../repos/06-seguranca/phoneintel.html">PhoneIntel</a></li>
+<li><a href="../../repos/06-seguranca/raptor.html">RAPTOR</a></li>
+<li><a href="../../repos/06-seguranca/rea.html">REA (Reverse Engineer Anything)</a></li>
+<li><a href="../../repos/06-seguranca/security-audit-skill.html">Security Audit Skill (Cloudflare)</a></li>
+<li><a href="../../repos/06-seguranca/trailofbits-skills.html">Trail of Bits Skills</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

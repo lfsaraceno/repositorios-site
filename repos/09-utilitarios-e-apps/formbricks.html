@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formbricks · Repositórios favoritos</title>
+<meta name="description" content="Plataforma open source de pesquisas (alternativa ao Qualtrics): pesquisas dentro do app, no site, por link e por e-mail, com segmentação de público, lógica avançada, integrações e opção de nuvem com plano grátis ou self-hosted.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#09-utilitarios-e-apps"><span aria-hidden="true">🧰</span> Utilitários e apps</a>
+    </nav>
+    <h1>Formbricks</h1>
+    <p class="lead">Plataforma open source de pesquisas (alternativa ao Qualtrics): pesquisas dentro do app, no site, por link e por e-mail, com segmentação de público, lógica avançada, integrações e opção de nuvem com plano grátis ou self-hosted.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/formbricks/formbricks">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">formbricks/formbricks</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/formbricks/formbricks">formbricks/formbricks</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://formbricks.com">formbricks.com</a> · <a href="https://formbricks.com/docs">Documentação</a></dd></div>
+<div><dt>Linguagem</dt><dd>TypeScript (Next.js, Prisma)</dd></div>
+<div><dt>Licença</dt><dd>AGPL-3.0 (núcleo) + licença Enterprise (pasta <code>apps/web/modules/ee</code>)</dd></div>
+<div><dt>Estrelas</dt><dd>~13,5k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Formbricks coleta feedback em qualquer ponto da jornada do usuário. A pesquisa pode aparecer <strong>dentro do seu app ou site</strong> (um pop-up disparado por uma ação, para um grupo específico de usuários), ser enviada <strong>por link</strong> ou ficar <strong>embutida num e-mail</strong>.</p>
+<p>O editor é no-code, com vários tipos de pergunta, templates prontos e lógica condicional. A segmentação permite mostrar a pesquisa só para quem atende a certos critérios, sem mudar o código do app depois que o SDK está instalado.</p>
+<p>O núcleo é AGPL e já inclui pesquisas ilimitadas, respostas e usuários. Recursos de empresa (SSO, 2FA, equipes, remover a marca, IA, contatos e segmentos) exigem chave de licença Enterprise.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Tipos de pesquisa:</strong> dentro do app, no site, por link e embutida em e-mail.</li>
+<li><strong>Editor no-code</strong> com todos os tipos de pergunta, templates, lógica avançada, estilo e CSS próprios.</li>
+<li><strong>Segmentação</strong> de público para pesquisas no app e no site.</li>
+<li>Pesquisas <strong>multi-idioma</strong>, respostas parciais, upload de arquivo, links de uso único e proteção por PIN.</li>
+<li><strong>Integrações</strong> com Slack, Notion, Zapier, n8n, Airtable e Google Sheets, além de webhooks.</li>
+<li><strong>API completa</strong> e SDKs.</li>
+<li><strong>Colaboração</strong> entre membros da organização.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Nuvem:</strong> só criar a conta em <a href="https://app.formbricks.com/auth/signup">app.formbricks.com</a> (há plano grátis).</li>
+<li><strong>Self-hosted:</strong> Docker Engine com Docker Compose V2, <code>curl</code>, <code>openssl</code> e um shell POSIX. O one-click roda em Debian 12/13 ou Ubuntu, com domínio apontado para o servidor e portas 80 e 443 abertas.</li>
+<li><strong>Servidor:</strong> mínimo de 2 vCPU, 4 GB de RAM e 20 GB SSD para avaliação; 4 vCPU e 8 GB para pouca carga. HTTPS é obrigatório.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="nuvem">Nuvem</h3>
+<p>Crie a conta em <a href="https://app.formbricks.com/auth/signup">app.formbricks.com</a>.</p>
+<h3 id="self-hosted-com-um-comando-debian-ubuntu">Self-hosted com um comando (Debian/Ubuntu)</h3>
+<pre><code class="language-bash">curl -fsSL https://raw.githubusercontent.com/formbricks/formbricks/stable/docker/formbricks.sh -o formbricks.sh &amp;&amp; chmod +x formbricks.sh &amp;&amp; ./formbricks.sh install
+</code></pre>
+<p>O script instala o Docker se precisar e configura Postgres, SpiceDB, Traefik e o certificado SSL (Let's Encrypt). As credenciais geradas ficam em <code>./formbricks/.env</code> (permissão <code>0600</code>): guarde esse arquivo no backup. Ao abrir o domínio, a tela de setup pede um token impresso nos logs; o script mostra o comando para lê-lo.</p>
+<h3 id="docker-compose-manual">Docker Compose manual</h3>
+<p>Para servidores próprios, proxy reverso customizado ou outros sistemas, siga o <a href="https://formbricks.com/docs/self-hosting/setup/docker">guia de Docker</a>: ele baixa o <code>docker-compose.yml</code> da branch <code>stable</code>, os arquivos do Cube e o script de bootstrap do SpiceDB, e cria o <code>.env</code>. Para alta disponibilidade, há guia de <a href="https://formbricks.com/docs/self-hosting/setup/kubernetes">Kubernetes</a> com Helm.</p>
+<h3 id="desenvolvimento-local">Desenvolvimento local</h3>
+<pre><code class="language-bash">pnpm install   # instala as dependências
+pnpm go        # sobe a stack Docker (Postgres, SpiceDB, MailHog, Valkey, RustFS, Hub, Cube) e o app
+</code></pre>
+<p>Abra <code>http://localhost:3000</code>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<p>O uso é pela interface: <strong>criar pesquisa → escolher template ou começar do zero → definir tipo (app, site, link ou e-mail) → público e gatilho → publicar</strong>. Para pesquisas no app ou site, instale o SDK do Formbricks no seu frontend (instruções no painel e na documentação).</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Medir NPS e satisfação (CSAT) dentro do produto.</li>
+<li>Perguntar por que o usuário cancelou ou desistiu de uma etapa, no momento em que isso acontece.</li>
+<li>Pesquisa de mercado ou formulário público por link, sem depender do Google Forms.</li>
+<li>Manter as respostas no seu servidor por exigência de privacidade.</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Open core:</strong> o núcleo AGPL cobre o essencial. <strong>2FA, SSO (OIDC/SAML), equipes e papéis, logs de auditoria, proteção contra spam, remover a marca Formbricks, vários workspaces, contatos e segmentos, recursos de IA, dashboards e workflows</strong> exigem licença Enterprise. O código Enterprise já vem nas imagens Docker, mas fica travado sem a chave.</li>
+<li><strong>AGPL:</strong> dá para usar de graça, inclusive comercialmente. Mas se você modificar e oferecer a instância a terceiros, precisa publicar o código sob AGPL; manter modificações privadas exige a licença Enterprise. Não há licença white-label para revenda.</li>
+<li><strong>Stack pesada no self-hosted:</strong> além do app, sobe PostgreSQL, Redis/Valkey, SpiceDB, Hub e Cube. 4 GB de RAM é o piso. A IA self-hosted pede muito mais recursos (só os embeddings pedem 4 vCPU e 8 GB).</li>
+<li><strong>LGPD:</strong> pesquisas coletam dados pessoais. Informe a finalidade e não peça mais dados do que precisa.</li>
+<li>Contribuições de código externas são aceitas só como exceção; o caminho principal é abrir issues.</li>
+<li>O <a href="posthog.html">PostHog</a> também tem pesquisas no-code, junto com analytics e gravação de sessões. O Formbricks é mais completo como ferramenta de pesquisa.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://formbricks.com/docs">Documentação</a></li>
+<li><a href="https://formbricks.com/docs/self-hosting/overview">Self-hosting: visão geral</a> · <a href="https://formbricks.com/docs/self-hosting/setup/one-click">One-click</a> · <a href="https://formbricks.com/docs/self-hosting/setup/docker">Docker</a></li>
+<li><a href="https://formbricks.com/docs/self-hosting/advanced/license">Licença: o que é grátis e o que é Enterprise</a></li>
+<li><a href="https://formbricks.com/pricing">Preços</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#09-utilitarios-e-apps">Utilitários e apps</a></h2>
+    <ul>
+<li><a href="../../repos/09-utilitarios-e-apps/9drive.html">9Drive</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/anyps5.html">AnyPS5</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/appflowy.html">AppFlowy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cal-diy.html">Cal.diy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/calculadora-rtc-receita-federal.html">Calculadora de Tributos RTC (Receita Federal)</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/cap.html">Cap</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/corvo-nfse.html">Corvo NFS-e</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/doaide-debloat.html">DoAide Debloat</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/documenso.html">Documenso</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/duplicati.html">Duplicati</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/emissor-nfse-nacional.html">Emissor de NFS-e Nacional</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/fleetbase.html">Fleetbase</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/ipvio-stream.html">IPVIO Stream</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/listmonk.html">listmonk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/local-deep-research.html">Local Deep Research</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mailflare.html">Mailflare</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/meshcentral.html">MeshCentral</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/microsoft-clarity.html">Microsoft Clarity</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/millionsend.html">MillionSend</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/mimik.html">Mimik</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/nectarlink.html">NectarLink</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/opengym.html">openGym</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openpost.html">OpenPost</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openproject.html">OpenProject</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/open-seo.html">OpenSEO</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/openwhispr.html">OpenWhispr</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/pasteplus.html">PastePlus</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/phonebox.html">PhoneBox</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/posthog.html">PostHog</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/postiz.html">Postiz</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/recordly.html">Recordly</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rtc-calculadora-offline.html">RTC Calculadora Offline</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/rustdesk.html">RustDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/scrcpy.html">scrcpy</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/social-media-agent.html">Social Media Agent</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/stirling-pdf.html">Stirling PDF</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/toysrust.html">ToysRust</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/twindesk.html">TwinDesk</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/umami.html">Umami</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/wireless-battery.html">Wireless Battery</a></li>
+<li><a href="../../repos/09-utilitarios-e-apps/xtool.html">xtool</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>

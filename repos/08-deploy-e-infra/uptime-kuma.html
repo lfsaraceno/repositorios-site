@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Kuma · Repositórios favoritos</title>
+<meta name="description" content="Monitor de disponibilidade self-hosted, com interface bonita: checa sites, APIs, portas, DNS e containers a cada 20 segundos, avisa por Telegram, Discord, e-mail e mais de 90 serviços quando algo cai, e publica páginas de status.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a3461f'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../app.js" defer></script>
+</head>
+<body class="page-ficha">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html">Repositórios favoritos</a>
+    <form class="search" role="search" action="../../index.html">
+      <label class="visually-hidden" for="q">Buscar projetos</label>
+      <input id="q" name="q" type="search" placeholder="Buscar projetos…" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<main id="conteudo" class="layout-ficha">
+  <div class="ficha-head">
+    <nav class="crumbs" aria-label="Você está em">
+      <a href="../../index.html">Catálogo</a><span aria-hidden="true">/</span><a href="../../index.html#08-deploy-e-infra"><span aria-hidden="true">🚀</span> Deploy e infra</a>
+    </nav>
+    <h1>Uptime Kuma</h1>
+    <p class="lead">Monitor de disponibilidade self-hosted, com interface bonita: checa sites, APIs, portas, DNS e containers a cada 20 segundos, avisa por Telegram, Discord, e-mail e mais de 90 serviços quando algo cai, e publica páginas de status.</p>
+    <div class="head-actions"><a class="btn btn-primary" href="https://github.com/louislam/uptime-kuma">Abrir no GitHub<span aria-hidden="true"> ↗</span></a><span class="item-repo">louislam/uptime-kuma</span></div>
+  </div>
+  <aside class="ficha-aside">
+    <dl class="meta">
+<div><dt>Repositório</dt><dd><a href="https://github.com/louislam/uptime-kuma">louislam/uptime-kuma</a></dd></div>
+<div><dt>Site / Docs</dt><dd><a href="https://uptime.kuma.pet">uptime.kuma.pet</a> · <a href="https://github.com/louislam/uptime-kuma/wiki">Wiki</a> · <a href="https://demo.kuma.pet/start-demo">Demo</a></dd></div>
+<div><dt>Linguagem</dt><dd>JavaScript (Node.js, Vue 3)</dd></div>
+<div><dt>Licença</dt><dd>MIT</dd></div>
+<div><dt>Estrelas</dt><dd>~96k (dez/2026)</dd></div>
+    </dl>
+    <nav class="toc" aria-label="Nesta página">
+      <h2>Nesta página</h2>
+      <ul>
+<li><a href="#o-que-e">O que é</a></li>
+<li><a href="#principais-recursos">Principais recursos</a></li>
+<li><a href="#pre-requisitos">Pré-requisitos</a></li>
+<li><a href="#instalacao">Instalação</a></li>
+<li><a href="#comandos-e-uso">Comandos e uso</a></li>
+<li><a href="#quando-usar">Quando usar</a></li>
+<li><a href="#observacoes">Observações</a></li>
+<li><a href="#links-uteis">Links úteis</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <article class="prose">
+<h2 id="o-que-e">O que é</h2>
+<p>O Uptime Kuma é a alternativa self-hosted ao Uptime Robot. Você cadastra o que quer vigiar (um site, uma API, uma porta TCP, um servidor de jogo, um container Docker) e ele checa em intervalos de até 20 segundos. Quando algo cai ou volta, manda alerta pelo canal que você escolher.</p>
+<p>Também gera <strong>páginas de status</strong> públicas, que podem ficar num domínio próprio (ex.: <code>status.suaempresa.com.br</code>), para clientes acompanharem incidentes.</p>
+<p>Roda num container Docker ou direto com Node.js, inclusive no Windows.</p>
+<h2 id="principais-recursos">Principais recursos</h2>
+<ul>
+<li><strong>Tipos de monitor:</strong> HTTP(s), TCP, HTTP(s) com palavra-chave, HTTP(s) com consulta JSON, WebSocket, Ping, registro DNS, Push (o serviço avisa que está vivo), servidor de jogo Steam e containers Docker.</li>
+<li><strong>Alertas</strong> por Telegram, Discord, Gotify, Slack, Pushover, e-mail (SMTP) e mais de 90 serviços.</li>
+<li>Intervalo mínimo de <strong>20 segundos</strong>.</li>
+<li><strong>Várias páginas de status</strong>, cada uma podendo ter seu domínio.</li>
+<li>Gráfico de ping e informações do certificado SSL.</li>
+<li>Suporte a proxy, 2FA e vários idiomas.</li>
+</ul>
+<h2 id="pre-requisitos">Pré-requisitos</h2>
+<ul>
+<li><strong>Docker</strong> (recomendado), ou:</li>
+<li><strong>Sem Docker:</strong> Linux (Debian, Ubuntu, Fedora, Arch etc.) ou Windows 10 x64 / Windows Server 2012 R2 x64 ou superior, com Node.js &gt;= 20.4, Git e pm2. FreeBSD, OpenBSD, NetBSD, Replit e Heroku <strong>não</strong> são suportados.</li>
+<li>Disco local ou volume: sistemas de arquivos de rede como <strong>NFS não são suportados</strong>.</li>
+</ul>
+<h2 id="instalacao">Instalação</h2>
+<h3 id="docker-compose">Docker Compose</h3>
+<pre><code class="language-bash">mkdir uptime-kuma
+cd uptime-kuma
+curl -o compose.yaml https://raw.githubusercontent.com/louislam/uptime-kuma/master/compose.yaml
+docker compose up -d
+</code></pre>
+<p>Acesse <code>http://localhost:3001</code> (ou <code>http://seu-ip:3001</code>).</p>
+<h3 id="docker-comando-unico">Docker (comando único)</h3>
+<pre><code class="language-bash">docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2
+</code></pre>
+<p>Para expor só no localhost (atrás de um proxy reverso), use <code>-p 127.0.0.1:3001:3001</code>.</p>
+<h3 id="sem-docker-linux-ou-windows">Sem Docker (Linux ou Windows)</h3>
+<pre><code class="language-bash">git clone https://github.com/louislam/uptime-kuma.git
+cd uptime-kuma
+npm run setup
+
+# testar
+node server/server.js
+
+# (recomendado) rodar em segundo plano com PM2
+npm install pm2 -g &amp;&amp; pm2 install pm2-logrotate
+pm2 start server/server.js --name uptime-kuma
+</code></pre>
+<p>Para proxy reverso e outras opções, veja o <a href="https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install">guia de instalação na wiki</a>.</p>
+<h2 id="comandos-e-uso">Comandos e uso</h2>
+<pre><code class="language-bash">pm2 monit                  # ver a saída do console (instalação sem Docker)
+pm2 startup &amp;&amp; pm2 save    # iniciar junto com o sistema
+</code></pre>
+<p>No painel, o uso é todo pela interface: <strong>Add New Monitor</strong>, escolha o tipo, a URL/host e o intervalo; em <strong>Settings → Notifications</strong> configure Telegram, e-mail etc.; em <strong>Status Pages</strong> monte a página pública.</p>
+<p>Para atualizar, siga o <a href="https://github.com/louislam/uptime-kuma/wiki/%F0%9F%86%99-How-to-Update">guia de atualização</a>.</p>
+<h2 id="quando-usar">Quando usar</h2>
+<ul>
+<li>Saber antes do cliente que o site, a API ou o WhatsApp da empresa caiu.</li>
+<li>Vigiar vencimento de certificado SSL e registros DNS.</li>
+<li>Publicar uma página de status para clientes.</li>
+<li>Checar se rotinas agendadas rodaram, com o monitor Push (a rotina chama a URL; se parar de chamar, você recebe o alerta).</li>
+</ul>
+<h2 id="observacoes">Observações</h2>
+<ul>
+<li><strong>Site falso:</strong> o README avisa que <code>uptimekuma.co</code>, que aparece no topo do Google, <strong>não é o site oficial</strong>. Use o repositório no GitHub ou <a href="https://uptime.kuma.pet">uptime.kuma.pet</a>.</li>
+<li>Monitore de <strong>fora</strong> do servidor vigiado: se o Uptime Kuma roda na mesma VPS que caiu, ele cai junto e não avisa.</li>
+<li>O autor não dá suporte por e-mail; dúvidas vão para as Issues do GitHub ou o <a href="https://www.reddit.com/r/UptimeKuma/">r/UptimeKuma</a>.</li>
+<li>O <a href="setup-orion.html">Setup Orion</a> já instala o Uptime Kuma junto com o resto da stack. No <a href="coolify.html">Coolify</a> ou no <a href="caprover.html">CapRover</a> ele sobe como qualquer container.</li>
+</ul>
+<h2 id="links-uteis">Links úteis</h2>
+<ul>
+<li><a href="https://github.com/louislam/uptime-kuma/wiki">Wiki (instalação avançada, proxy reverso)</a></li>
+<li><a href="https://github.com/louislam/uptime-kuma/tree/master/src/components/notifications">Lista de serviços de notificação</a></li>
+<li><a href="https://github.com/louislam/uptime-kuma/releases">Releases (inclui betas)</a></li>
+<li><a href="https://hub.docker.com/r/louislam/uptime-kuma">Docker Hub</a></li>
+</ul>
+
+  </article>
+  <nav class="siblings" aria-labelledby="outros">
+    <h2 id="outros">Outros em <a href="../../index.html#08-deploy-e-infra">Deploy e infra</a></h2>
+    <ul>
+<li><a href="../../repos/08-deploy-e-infra/caprover.html">CapRover</a></li>
+<li><a href="../../repos/08-deploy-e-infra/coolify.html">Coolify</a></li>
+<li><a href="../../repos/08-deploy-e-infra/floci.html">Floci</a></li>
+<li><a href="../../repos/08-deploy-e-infra/kiri.html">Kiri</a></li>
+<li><a href="../../repos/08-deploy-e-infra/setup-orion.html">SetupOrion</a></li>
+<li><a href="../../repos/08-deploy-e-infra/slim.html">SlimToolkit (Slim, ex-DockerSlim)</a></li>
+    </ul>
+  </nav>
+</main>
+<footer class="footer">
+  <p>Catálogo pessoal, gerado a partir das fichas em <code>repos/</code> · atualizado em 02/01/2027. Estrelas e versões refletem a data de coleta de cada ficha.</p>
+</footer>
+</body>
+</html>
